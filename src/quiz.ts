@@ -165,24 +165,62 @@ function wordsBefore(lesson: Lesson, count: number): Pair[] {
   return out.slice(0, count);
 }
 
-/**
- * The questions for a lesson's quiz, in a random order: a few hand-written ones, a matching
- * question, a few grammar drills, then word questions both ways, with two typed answers. A
- * lesson with few words of its own borrows from the lessons before it.
- */
-export function quizQuestions(lesson: Lesson, random: () => number = Math.random): Question[] {
+/** What a quiz can ask about: words, grammar drills and hand-written questions. */
+export interface Pool {
+  words: Pair[];
+  drills: Drill[];
+  handWritten: Question[];
+}
+
+/** What a chapter's quiz asks about. A chapter with few words of its own borrows from the chapters before it. */
+export function quizPool(lesson: Lesson): Pool {
   let words = quizWords(lesson);
   if (words.length < QUIZ_LENGTH) words = [...words, ...wordsBefore(lesson, QUIZ_LENGTH * 2)];
+  return { words, drills: quizDrills(lesson), handWritten: lesson.questions ?? [] };
+}
+
+/** Several chapters' pools as one, each word once. */
+export function reviewPool(lessons: readonly Lesson[]): Pool {
+  const seen = new Set<string>();
+  const words: Pair[] = [];
+  const pool: Pool = { words, drills: [], handWritten: [] };
+  for (const l of lessons) {
+    const p = quizPool(l);
+    for (const w of p.words) {
+      const key = normalize(`${w[0]}|${w[1]}`);
+      if (!seen.has(key)) {
+        seen.add(key);
+        words.push(w);
+      }
+    }
+    pool.drills.push(...p.drills);
+    pool.handWritten.push(...p.handWritten);
+  }
+  return pool;
+}
+
+/** A chapter's quiz: see questionsFrom. */
+export const quizQuestions = (lesson: Lesson, random: () => number = Math.random): Question[] => questionsFrom(quizPool(lesson), random);
+
+/** A review of the chapters whose quizzes are done: questions from all of them, mixed. */
+export const reviewQuestions = (lessons: readonly Lesson[], random: () => number = Math.random): Question[] =>
+  questionsFrom(reviewPool(lessons), random);
+
+/**
+ * Up to ten questions from a pool, in a random order: a few hand-written ones, a matching
+ * question, a few grammar drills, then word questions both ways, with two typed answers.
+ */
+export function questionsFrom({ words, drills, handWritten }: Pool, random: () => number = Math.random): Question[] {
   // Hand-written questions, no two asking the same thing.
   const out: Question[] = [];
-  for (const q of shuffle(lesson.questions ?? [], random)) {
+  for (const q of shuffle(handWritten, random)) {
     if (out.length === HAND_WRITTEN) break;
     if (q.prompt && out.some((o) => normalize(o.prompt) === normalize(q.prompt))) continue;
     out.push(q);
   }
   const matching = matchingFromWords(words, random);
   if (matching) out.push(matching);
-  for (const d of shuffle(quizDrills(lesson), random)) {
+  for (const d of shuffle(drills, random)) {
     if (out.length >= QUIZ_LENGTH || out.filter((q) => q.instruction === 'Choose the form').length === DRILLS) break;
     const q = choiceFromDrill(d, random);
     if (q) out.push(q);

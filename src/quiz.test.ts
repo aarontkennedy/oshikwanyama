@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { findChapter, findLesson, LESSONS, lessonLabel, type Lesson } from './book';
 import type { FillBlank, Question } from './data';
-import { inOrder, instruction, mixedUp, normalize, QUIZ_LENGTH, quizDrills, quizQuestions, quizWords, sameAnswer, shuffle, typedRight, variants } from './quiz';
+import { inOrder, instruction, mixedUp, normalize, QUIZ_LENGTH, quizDrills, quizPool, quizQuestions, quizWords, reviewPool, reviewQuestions, sameAnswer, shuffle, typedRight, variants } from './quiz';
 
 /** A repeatable stand-in for Math.random. */
 function seeded(seed = 1) {
@@ -103,6 +103,32 @@ describe('every quiz', () => {
     expect(asked.length).toBeGreaterThan(0);
     for (const w of asked) expect(nearest).toContain(w);
     expect(quizQuestions(findLesson('44')!, seeded())).toHaveLength(QUIZ_LENGTH);
+  });
+});
+
+describe('the Review', () => {
+  it('asks about the finished chapters only, each word once', () => {
+    const done = [findLesson('1')!, findLesson('4')!];
+    const pool = reviewPool(done);
+    const fromDone = new Set(done.flatMap((l) => quizPool(l).words).map((w) => w.join('|')));
+    expect(pool.words.length).toBe(fromDone.size);
+    expect(pool.handWritten.length).toBe(done.reduce((n, l) => n + (l.questions?.length ?? 0), 0));
+    // The same chapter twice adds nothing new.
+    expect(reviewPool([done[0], done[0]]).words).toEqual(quizPool(done[0]).words);
+    for (let seed = 1; seed <= 5; seed++) {
+      const qs = reviewQuestions(done, seeded(seed));
+      expect(qs).toHaveLength(QUIZ_LENGTH);
+      for (const q of qs) {
+        if (pool.handWritten.includes(q)) continue; // the chapters' own hand-written questions
+        if (q.type === 'fill-blank') expect(fromDone.has(`${q.prompt}|${q.answer}`)).toBe(true);
+        if (q.type === 'matching') for (const p of q.pairs) expect(fromDone.has(`${p.English}|${p.Oshikwanyama}`)).toBe(true);
+      }
+    }
+  });
+
+  it('includes grammar drills from finished grammar chapters', () => {
+    const qs = reviewQuestions([findLesson('5')!, findLesson('6')!], seeded());
+    expect(qs.some((q) => q.instruction === 'Choose the form')).toBe(true);
   });
 });
 

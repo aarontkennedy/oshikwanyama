@@ -1,10 +1,38 @@
-// A chapter's quiz, one question at a time: answer, Check, see if it was right, Next. At the
-// end, the score, saved if it's the chapter's best.
+// A quiz, one question at a time: answer, Check, see if it was right, Next. At the end, the
+// score, saved if it's a chapter's best. The same page runs a chapter's quiz and the Review.
 import { lessonLabel, type Lesson } from './book';
 import type { FillBlank, Matching, MultipleChoice, Ordering, Question } from './data';
 import { backLink, esc } from './html';
-import { inOrder, instruction, mixedUp, quizQuestions, shuffle, typedRight } from './quiz';
+import { inOrder, instruction, mixedUp, quizQuestions, reviewQuestions, shuffle, typedRight } from './quiz';
 import { bestScore, saveScore } from './progress';
+
+/** What a quiz page asks, and where it leads. */
+export interface QuizSet {
+  /** "Quiz: Verbs", "Review". */
+  eyebrow: string;
+  back: { href: string; label: string };
+  /** Where a low score sends you back to look. */
+  lookOver: string;
+  /** Saves the best score under this chapter, if it's a chapter's quiz. */
+  scoreId?: string;
+  questions: (random: () => number) => Question[];
+}
+
+export const chapterQuiz = (l: Lesson): QuizSet => ({
+  eyebrow: `Quiz: ${l.title}`,
+  back: { href: `#/chapter/${l.id}`, label: lessonLabel(l) },
+  lookOver: 'Look over the chapter and try again.',
+  scoreId: l.id,
+  questions: (random) => quizQuestions(l, random),
+});
+
+/** The Review: questions from every chapter in `lessons` (the ones whose quizzes are done). */
+export const reviewQuiz = (lessons: readonly Lesson[]): QuizSet => ({
+  eyebrow: 'Review',
+  back: { href: '#/', label: 'Contents' },
+  lookOver: 'Look over those chapters and try again.',
+  questions: (random) => reviewQuestions(lessons, random),
+});
 
 const UP = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
 const DOWN = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
@@ -26,16 +54,16 @@ export class QuizPage {
 
   constructor(
     private readonly root: HTMLElement,
-    private readonly lesson: Lesson,
+    private readonly set: QuizSet,
     private readonly random: () => number = Math.random,
-    /** The questions to ask, for tests; normally picked fresh each time (quizQuestions). */
+    /** The questions to ask, for tests; normally picked fresh each time (QuizSet.questions). */
     private readonly fixed?: Question[],
   ) {
     this.start();
   }
 
   start(): void {
-    this.questions = this.fixed ?? quizQuestions(this.lesson, this.random);
+    this.questions = this.fixed ?? this.set.questions(this.random);
     this.index = 0;
     this.right = 0;
     this.show();
@@ -55,9 +83,9 @@ export class QuizPage {
     if (q.type === 'ordering') this.order = mixedUp(q.items, this.random);
     const n = this.questions.length;
     const hint = q.type === 'fill-blank' && q.hint.trim() ? `<p class="hint">Hint: ${esc(q.hint)}</p>` : '';
-    this.root.innerHTML = `${backLink(`#/chapter/${this.lesson.id}`, lessonLabel(this.lesson))}
+    this.root.innerHTML = `${backLink(this.set.back.href, this.set.back.label)}
 <main class="page quiz">
-  <p class="eyebrow">Quiz: ${esc(this.lesson.title)}</p>
+  <p class="eyebrow">${esc(this.set.eyebrow)}</p>
   <p class="progress-text">Question ${this.index + 1} of ${n}</p>
   <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${this.index}"><span style="width: ${(100 * this.index) / n}%"></span></div>
   <p class="instruction">${instruction(q)}</p>
@@ -273,18 +301,19 @@ export class QuizPage {
 
   private finish(): void {
     const total = this.questions.length;
-    const before = bestScore(this.lesson.id);
-    const best = saveScore(this.lesson.id, { correct: this.right, total });
-    const message =
-      this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : 'Look over the chapter and try again.';
-    this.root.innerHTML = `${backLink(`#/chapter/${this.lesson.id}`, lessonLabel(this.lesson))}
+    const id = this.set.scoreId;
+    const before = id ? bestScore(id) : undefined;
+    const best = id ? saveScore(id, { correct: this.right, total }) : false;
+    const message = this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : this.set.lookOver;
+    const { href, label } = this.set.back;
+    this.root.innerHTML = `${backLink(href, label)}
 <main class="page quiz done">
-  <p class="eyebrow">Quiz: ${esc(this.lesson.title)}</p>
+  <p class="eyebrow">${esc(this.set.eyebrow)}</p>
   <h1>You got ${this.right} of ${total} right</h1>
   <p class="summary">${message}${best && before ? ' That’s your best score yet.' : ''}</p>
   <div class="stack">
     <button type="button" class="btn wide" data-again>Try again</button>
-    <a class="btn wide secondary" href="#/chapter/${this.lesson.id}">Back to the chapter</a>
+    ${id ? `<a class="btn wide secondary" href="${href}">Back to the chapter</a>` : ''}
     <a class="btn wide secondary" href="#/">Contents</a>
   </div>
 </main>`;

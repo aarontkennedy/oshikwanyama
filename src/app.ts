@@ -3,8 +3,8 @@
 // # so the back button and links just work.
 import { findChapter, findLesson, LESSONS, lessonsOf, type Lesson } from './book';
 import { lessonHtml, proverbsHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
-import { esc } from './html';
-import { QuizPage } from './quizPage';
+import { backLink, esc } from './html';
+import { chapterQuiz, QuizPage, reviewQuiz } from './quizPage';
 import { bestScore } from './progress';
 import { mountAbout } from './about';
 import { BACK_ICON, GEAR_ICON, INFO_ICON, SEARCH_ICON, SHARE_ICON } from './icons';
@@ -43,8 +43,28 @@ function homeHtml(): string {
   <ul class="cards look-up">
     ${moreCard('#/proverbs', 'Proverbs', 'Sayings and meanings')}
   </ul>
+  ${reviewBar()}
 </main>`;
 }
+
+/** The chapters whose quizzes are done, in order: what the Review asks about. */
+const finished = (): Lesson[] => LESSONS.filter((l) => bestScore(l.id));
+
+/** The Review button, kept at the bottom of the screen; it waits until a chapter's quiz is done. */
+function reviewBar(): string {
+  const n = finished().length;
+  return `<div class="quiz-bar review-bar">${
+    n
+      ? `<a class="btn" href="#/review">Review</a><p class="best">Questions from the ${n === 1 ? 'chapter' : `${n} chapters`} you’ve finished</p>`
+      : '<button type="button" class="btn" disabled>Review</button><p class="best">Finish a chapter’s quiz to review it here</p>'
+  }</div>`;
+}
+
+const nothingToReviewHtml = () => `${backLink('#/', 'Contents')}
+<main class="page">
+  <h1>Review</h1>
+  <p class="summary">Finish a chapter’s quiz, and its questions will come back here for review.</p>
+</main>`;
 
 /** Share: the phone's share sheet, or text and email links where there isn't one. */
 function setUpShare(root: HTMLElement): void {
@@ -119,7 +139,12 @@ export function startApp(root: HTMLElement): () => void {
       setUpLesson(root);
     } else if (lesson) {
       document.title = `Quiz: ${lesson.title} - Oshikwanyama`;
-      new QuizPage(root, lesson);
+      new QuizPage(root, chapterQuiz(lesson));
+    } else if (location.hash === '#/review') {
+      document.title = 'Review - Oshikwanyama';
+      const done = finished();
+      if (done.length) new QuizPage(root, reviewQuiz(done));
+      else root.innerHTML = nothingToReviewHtml();
     } else if (location.hash === '#/words') {
       document.title = 'All the words - Oshikwanyama';
       root.innerHTML = wordsHtml();

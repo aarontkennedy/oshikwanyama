@@ -34,13 +34,20 @@ test('reads a chapter, goes on to the next, and takes its quiz to the end', asyn
   await expect(page.getByRole('heading', { name: new RegExp(`You got \\d+ of ${total} right`) })).toBeVisible();
   await page.getByRole('link', { name: 'Contents' }).click();
   await expect(page.locator('.card-best').first()).toContainText('Best quiz score');
+  // With a quiz done, the Review at the bottom of the screen opens.
+  const review = page.getByRole('link', { name: 'Review' });
+  await expect(review).toBeInViewport();
+  await review.click();
+  await expect(page.locator('.eyebrow')).toHaveText('Review');
+  await expect(page.locator('.progress-text')).toContainText('Question 1 of');
+  expect(await noSideways(page)).toBeLessThanOrEqual(0);
 });
 
 test('every page fits the phone screen without sideways scrolling', async ({ page }) => {
   await page.goto('./');
   expect(await noSideways(page), 'contents').toBeLessThanOrEqual(0);
   const links = await page.locator('.cards a').evaluateAll((els) => els.map((e) => e.getAttribute('href')!));
-  for (const href of [...links, '#/settings', '#/about']) {
+  for (const href of [...links, '#/review', '#/settings', '#/about']) {
     await page.goto(`./${href}`);
     await expect(page.locator('main')).toBeVisible();
     expect(await noSideways(page), href).toBeLessThanOrEqual(0);

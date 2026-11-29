@@ -16,7 +16,7 @@ framework), an offline PWA on GitHub Pages.
 ## Pages
 
 Addresses after `#` pick the page, so the back button works: `#/` (contents),
-`#/chapter/<n>` (1 to 47), `#/quiz/<n>`, `#/words`, `#/proverbs`, `#/settings`,
+`#/chapter/<n>` (1 to 47), `#/quiz/<n>`, `#/review`, `#/words`, `#/proverbs`, `#/settings`,
 `#/about`. Older addresses (`#/chapter/3/verbs`, `#/lesson/3.2`, `#/lesson/a`) go to
 the matching chapter.
 
@@ -29,6 +29,10 @@ the matching chapter.
   quiz score), then Proverbs. A chapter whose title doesn't say what
   it covers ("Verbs", "Questions") has a subtitle that does ("Where, when, who, why, what,
   how and how many"), so any grammar topic can be found from the list.
+- **Review**: a button kept at the bottom of the contents, like Start the quiz on a chapter.
+  It asks ten questions drawn from every chapter whose quiz you've finished (their word
+  lists, including any each borrows, grammar drills and hand-written questions), and saves
+  no score. Until a chapter's quiz is done it's greyed out, with a note saying why.
 - **Chapter**: its number, title and subtitle (where it is in the book, "In Hai ti!: Owa dja peni?
   (page 13)", is behind the (i) in the top bar), then its blocks: word lists
   first (English, then Oshikwanyama in bold), then dialogues, grammar tables (a person's + and

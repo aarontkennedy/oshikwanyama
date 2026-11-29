@@ -3,7 +3,7 @@ import { startApp } from './app';
 import { findLesson, LESSONS, PROVERBS, WORDS } from './book';
 import { blockHtml } from './chapter';
 import type { Question } from './data';
-import { QuizPage } from './quizPage';
+import { chapterQuiz, QuizPage, reviewQuiz } from './quizPage';
 import { bestScore, saveScore } from './progress';
 
 let stop = () => {};
@@ -60,6 +60,39 @@ describe('the contents', () => {
     expect(cards[3].getAttribute('href')).toBe('#/chapter/4');
     expect(cards[3].textContent).toContain('Food, needs and polite requests');
     expect(cards.slice(-1).map((a) => a.getAttribute('href'))).toEqual(['#/proverbs']);
+  });
+
+  it('keeps a Review button at the bottom, waiting until a chapter’s quiz is done', () => {
+    stop = startApp(root());
+    const review = $<HTMLButtonElement>('.review-bar .btn');
+    expect(review.tagName).toBe('BUTTON');
+    expect(review.disabled).toBe(true);
+    expect(text('.review-bar .best')).toBe('Finish a chapter’s quiz to review it here');
+    // Last on the page, so it stays at the bottom of the screen.
+    expect($('main').lastElementChild!.classList.contains('review-bar')).toBe(true);
+    saveScore('1', { correct: 7, total: 10 });
+    go('#/about');
+    go('#/');
+    expect($('.review-bar a').getAttribute('href')).toBe('#/review');
+    expect(text('.review-bar .best')).toBe('Questions from the chapter you’ve finished');
+    saveScore('4', { correct: 3, total: 10 });
+    go('#/about');
+    go('#/');
+    expect(text('.review-bar .best')).toBe('Questions from the 2 chapters you’ve finished');
+  });
+
+  it('opens the Review, or says there’s nothing to review yet', () => {
+    stop = startApp(root());
+    go('#/review');
+    expect(document.title).toBe('Review - Oshikwanyama');
+    expect(text('h1')).toBe('Review');
+    expect($('[data-action]')).toBeNull();
+    saveScore('1', { correct: 7, total: 10 });
+    go('#/about');
+    go('#/review');
+    expect(text('.eyebrow')).toBe('Review');
+    expect(text('.progress-text')).toBe('Question 1 of 10');
+    expect($('.back').getAttribute('href')).toBe('#/');
   });
 
   it('offers text and email links when the phone has no share sheet', async () => {
@@ -278,7 +311,7 @@ describe('a quiz', () => {
   };
   const order: Question = { type: 'ordering', prompt: '', items: ['Imwe', 'Mbali', 'Nhatu'] };
 
-  const quiz = (questions: Question[]) => new QuizPage(root(), findLesson('4')!, Math.random, questions);
+  const quiz = (questions: Question[]) => new QuizPage(root(), chapterQuiz(findLesson('4')!), Math.random, questions);
   const action = () => $<HTMLButtonElement>('[data-action]');
 
   it('starts from the chapter, and comes back to it', () => {
@@ -400,6 +433,18 @@ describe('a quiz', () => {
     expect(text('.summary')).toBe('Every one right. Well done! That’s your best score yet.');
     click('[data-again]');
     expect(text('.progress-text')).toBe('Question 1 of 1');
+  });
+
+  it('finishes a Review without saving a score, and leads back to the contents', () => {
+    new QuizPage(root(), reviewQuiz([findLesson('1')!]), Math.random, [choice]);
+    expect(text('.eyebrow')).toBe('Review');
+    click('[data-option="1"]');
+    action().click();
+    action().click();
+    expect(text('h1')).toBe('You got 0 of 1 right');
+    expect(text('.summary')).toBe('Look over those chapters and try again.');
+    expect($$('.stack a').map((a) => a.getAttribute('href'))).toEqual(['#/']);
+    expect(localStorage.getItem('oshikwanyama:scores')).toBeNull();
   });
 
   it('suggests another look at the chapter after a low score', () => {
