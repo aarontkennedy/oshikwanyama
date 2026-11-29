@@ -1,7 +1,7 @@
 // The book's pages: a chapter (its blocks, then its quiz button), and the pages that gather
 // things from every chapter (Grammar Corners, all the words, the proverbs, and the grammar
 // reference).
-import { chapterLabel, GRAMMAR, LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
+import { GRAMMAR, LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
 import { REFERENCE } from './book/reference';
 import { backLink, breakable, esc, osh, rich } from './html';
 import { INFO_ICON } from './icons';
@@ -97,8 +97,8 @@ export function blockHtml(b: Block): string {
   }
 }
 
-/** Where a chapter is in the book: "In chapter 3 of the book (page 13): Owa dja peni?". */
-export const fromBook = (c: Chapter): string => `In ${chapterLabel(c).replace(/^\w/, (ch) => ch.toLowerCase())} of the book (page ${c.page}): ${osh(c.title, 'span')}`;
+/** Where a chapter is in the book, by the book's own title for it: "In Hai ti!: Owa dja peni? (page 13)". */
+export const fromBook = (c: Chapter): string => `In <cite>Hai ti!</cite>: ${osh(c.title, 'span')} (page ${c.page})`;
 
 
 export function lessonHtml(l: Lesson): string {

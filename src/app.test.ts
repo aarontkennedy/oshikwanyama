@@ -97,7 +97,7 @@ describe('a chapter', () => {
     info.click();
     expect($('#book-ref').hidden).toBe(false);
     expect(info.getAttribute('aria-expanded')).toBe('true');
-    expect(text('.book-ref')).toBe('In chapter 3 of the book (page 13): Owa dja peni?');
+    expect(text('.book-ref')).toBe('In Hai ti!: Owa dja peni? (page 13)');
     info.click();
     expect($('#book-ref').hidden).toBe(true);
     expect(info.getAttribute('aria-expanded')).toBe('false');
@@ -154,7 +154,7 @@ describe('a chapter', () => {
     expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
     go('#/chapter/48');
     expect(text('.eyebrow')).toBe('Chapter 48');
-    expect(text('.book-ref')).toBe('In appendix C of the book (page 83): Efe nge!');
+    expect(text('.book-ref')).toBe('In Hai ti!: Efe nge! (page 83)');
     expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/47']);
     expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 47');
   });
