@@ -47,8 +47,9 @@ test('every page fits the phone screen without sideways scrolling', async ({ pag
   }
 });
 
-test('searches all the words', async ({ page }) => {
-  await page.goto('./#/words');
+test('searches all the words, from the magnifying glass', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('link', { name: 'Search the words' }).click();
   await page.getByRole('searchbox', { name: 'Search the words' }).fill('grandmother');
   await expect(page.locator('[data-count]')).toHaveText('1 match');
   await page.getByRole('link', { name: /Me\(m\)ekulu/ }).click();

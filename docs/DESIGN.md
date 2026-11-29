@@ -24,8 +24,9 @@ Addresses after `#` pick the page, so the back button works: `#/` (contents),
   (its own material, and each Grammar Corner) is a chapter of its own, and so is each
   appendix, numbered 1 to 49 in the book's order (Appendix D, the grammar reference, is
   49). No page needs a list of what's in it.
-- **Contents**: one list of every chapter (number, title, subtitle and best quiz score),
-  then the look-up pages (All the words, Proverbs). A chapter whose title doesn't say what
+- **Contents**: a top bar of icons only (search the words, Share, Settings, About), then
+  the title, Oshikwanyama, over one list of every chapter (number, title, subtitle and best
+  quiz score), then Proverbs. A chapter whose title doesn't say what
   it covers ("Verbs", "Questions") has a subtitle that does ("Where, when, who, why, what,
   how and how many"), so any grammar topic can be found from the list.
 - **Chapter**: its number, title and subtitle (where it is in the book, "In Hai ti!: Owa dja peni?

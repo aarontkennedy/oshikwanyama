@@ -38,7 +38,13 @@ describe('the contents', () => {
     // The book is introduced on the About page, not here.
     expect($('.summary')).toBeNull();
     const cards = $$<HTMLAnchorElement>('.cards a');
-    expect(cards).toHaveLength(LESSONS.length + 2);
+    expect(cards).toHaveLength(LESSONS.length + 1);
+    // The title heads the list; the top bar has only icons, search first.
+    expect(text('main h1')).toBe('Oshikwanyama');
+    expect($('main h1').getAttribute('lang')).toBe('kj');
+    expect($('.topbar h1')).toBeNull();
+    expect($$('.topbar .top-icon').map((el) => el.getAttribute('aria-label'))).toEqual(['Search the words', 'Share', 'Settings', 'About']);
+    expect($('[aria-label="Search the words"]').getAttribute('href')).toBe('#/words');
     expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/chapter/1', '#/chapter/2', '#/chapter/3']);
     expect(cards.slice(0, LESSONS.length).map((a) => a.querySelector('.card-num')!.textContent)).toEqual(LESSONS.map((_, i) => String(i + 1)));
     // The appendices are chapters like the rest, the grammar reference last.
@@ -52,7 +58,7 @@ describe('the contents', () => {
     expect(cards[1].querySelector('.card-best')!.textContent).toBe('Best quiz score: 8 of 10');
     expect(cards[3].getAttribute('href')).toBe('#/chapter/4');
     expect(cards[3].textContent).toContain('Food, needs and polite requests');
-    expect(cards.slice(-2).map((a) => a.getAttribute('href'))).toEqual(['#/words', '#/proverbs']);
+    expect(cards.slice(-1).map((a) => a.getAttribute('href'))).toEqual(['#/proverbs']);
   });
 
   it('offers text and email links when the phone has no share sheet', async () => {
@@ -81,7 +87,7 @@ describe('the contents', () => {
     go('#/chapter/99/verbs');
     expect(document.title).toBe('Oshikwanyama');
     go('#/nowhere');
-    expect($$('.cards a')).toHaveLength(LESSONS.length + 2);
+    expect($$('.cards a')).toHaveLength(LESSONS.length + 1);
   });
 });
 

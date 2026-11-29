@@ -1,13 +1,13 @@
 // The app: the book's contents, each chapter and its quiz, and the pages that gather things
 // from every chapter (words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { findChapter, findLesson, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
+import { findChapter, findLesson, LESSONS, lessonsOf, PROVERBS, type Lesson } from './book';
 import { lessonHtml, proverbsHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
 import { esc } from './html';
 import { QuizPage } from './quizPage';
 import { bestScore } from './progress';
 import { mountAbout } from './about';
-import { BACK_ICON, GEAR_ICON, INFO_ICON, SHARE_ICON } from './icons';
+import { BACK_ICON, GEAR_ICON, INFO_ICON, SEARCH_ICON, SHARE_ICON } from './icons';
 import { openShareSheet, shareLinks } from './share';
 import { getAppearance, setAppearance, type Appearance } from './theme';
 
@@ -27,8 +27,8 @@ const moreCard = (href: string, titleText: string, sub: string) =>
 
 function homeHtml(): string {
   const links = shareLinks();
-  return `<header class="topbar">
-  <h1 lang="kj">Oshikwanyama</h1>
+  return `<header class="topbar icons-only">
+  <a class="top-action top-icon" href="#/words" aria-label="Search the words">${SEARCH_ICON}</a>
   <button type="button" class="top-action top-icon" data-share aria-label="Share" aria-expanded="false">${SHARE_ICON}</button>
   <a class="top-action top-icon" href="#/settings" aria-label="Settings">${GEAR_ICON}</a>
   <a class="top-action top-icon" href="#/about" aria-label="About">${INFO_ICON}</a>
@@ -38,11 +38,10 @@ function homeHtml(): string {
   <a class="btn secondary" href="${links.email}">Send an email</a>
 </div>
 <main class="page">
-  <h2 class="list-label">Chapters</h2>
+  <h1 lang="kj" class="home-title">Oshikwanyama</h1>
   <ul class="cards">${LESSONS.map(lessonCard).join('')}</ul>
   <h2 class="list-label look-up">Look things up</h2>
   <ul class="cards">
-    ${moreCard('#/words', 'All the words', `${WORDS.length} words and phrases, searchable`)}
     ${moreCard('#/proverbs', 'Proverbs', `${PROVERBS.length} sayings and what they mean`)}
   </ul>
 </main>`;
