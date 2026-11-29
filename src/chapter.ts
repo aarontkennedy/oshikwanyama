@@ -96,7 +96,7 @@ export function blockHtml(b: Block): string {
 }
 
 /** Where a chapter is in the book, by the book's own title for it: "In Hai ti!: Owa dja peni? (page 13)". */
-export const fromBook = (c: Chapter): string => `In <cite>Hai ti!</cite>: ${c.titleInEnglish ? esc(c.title) : osh(c.title, 'span')} (page ${c.page})`;
+export const fromBook = (c: Chapter): string => `In <cite>Hai ti!</cite>: ${osh(c.title, 'span')} (page ${c.page})`;
 
 
 export function lessonHtml(l: Lesson): string {
@@ -179,9 +179,7 @@ export function proverbsHtml(): string {
     (p) => `<li class="card">
     ${osh(p.oshikwanyama, 'p', 'proverb-text')}
     <p class="translation">${esc(p.english)}</p>
-    <p class="explanation">(${esc(p.meaning)})</p>
-    <a class="where" href="#/chapter/${p.lesson.id}">${lessonLabel(p.lesson)}: ${esc(p.lesson.title)}</a>
-  </li>`,
+    <p class="explanation">(${esc(p.meaning)})</p>  </li>`,
   ).join('')}</ul>
 </main>`;
 }

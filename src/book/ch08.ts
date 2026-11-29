@@ -313,7 +313,7 @@ export const ch08: Chapter = {
     {
       slug: 'object-pronouns',
       title: 'Object Pronouns',
-      subtitle: 'Me, you, him, her, us and them',
+      subtitle: 'Me, you, him, her, us and them, with a table',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Like in English, personal pronouns have special object pronouns:' },

@@ -56,9 +56,8 @@ export interface Part {
 export interface Chapter {
   /** "1" to "12" for chapters, "a" to "c" for the appendices. */
   id: string;
-  /** The book's title for it, in Oshikwanyama (or English, for Appendix D: titleInEnglish). */
+  /** The book's title for it, in Oshikwanyama. */
   title: string;
-  titleInEnglish?: boolean;
   /** What it's about, in English. */
   english: string;
   /** The page it starts on in the book. */

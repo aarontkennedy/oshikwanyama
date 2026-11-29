@@ -1,7 +1,7 @@
 // "Hai ti! A Beginner's Guide to Oshikwanyama" by Thera Crane, Karl Lindgren-Streicher and Andy
 // Wingo (2004), under the Creative Commons Attribution-ShareAlike licence. Its text is
 // transcribed here, chapter by chapter, with small changes listed in docs/CONTENT.md.
-import { appendixA, appendixB, appendixC, appendixD } from './appendices';
+import { appendixA, appendixB, appendixC } from './appendices';
 import { ch01 } from './ch01';
 import { ch02 } from './ch02';
 import { ch03 } from './ch03';
@@ -30,7 +30,7 @@ export const BOOK = {
 };
 
 export const CHAPTERS: Chapter[] = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12];
-export const APPENDICES: Chapter[] = [appendixA, appendixB, appendixC, appendixD];
+export const APPENDICES: Chapter[] = [appendixA, appendixB, appendixC];
 /** Every chapter and appendix, in the book's order. */
 export const ALL: Chapter[] = [...CHAPTERS, ...APPENDICES];
 

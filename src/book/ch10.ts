@@ -81,7 +81,7 @@ export const ch10: Chapter = {
     {
       slug: 'adjectives',
       title: 'Adjectives',
-      subtitle: 'Good, bad, small, hot, and how they agree with nouns',
+      subtitle: 'Good, bad, small, hot, with the adjective prefix table',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Some common adjectives, other than the colors, include the following:' },

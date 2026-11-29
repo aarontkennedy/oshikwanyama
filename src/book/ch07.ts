@@ -156,7 +156,7 @@ export const ch07: Chapter = {
     {
       slug: 'subject-concords',
       title: 'Noun Classes: Subject Concords',
-      subtitle: 'Linking verbs to things, not just people',
+      subtitle: 'Concord table for things, not just people',
       grammar: true,
       blocks: [
         {

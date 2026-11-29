@@ -5,7 +5,7 @@ const noSideways = (page: import('@playwright/test').Page) => page.evaluate(() =
 test('reads a chapter, goes on to the next, and takes its quiz to the end', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Oshikwanyama' })).toBeVisible();
-  await page.getByRole('link', { name: /^Verbs How a verb/ }).click();
+  await page.getByRole('link', { name: /^Verbs Concord tables/ }).click();
   await expect(page.getByRole('heading', { name: 'Verbs', level: 1 })).toBeVisible();
   await expect(page.getByText('Chapter 6', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Next: Chapter 7' }).click();

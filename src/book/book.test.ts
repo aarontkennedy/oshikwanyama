@@ -4,7 +4,6 @@ import { describe, expect, it } from 'vitest';
 import type { Question } from '../data';
 import { ALL, allBlocks, FURTHER_READING, APPENDICES, chapterLabel, CHAPTERS, findChapter, findLesson, LESSONS, lessonLabel, lessonsOf, PROVERBS, WORDS, wordsFirst, type Block } from '.';
 import questions from './questions.json';
-import { REFERENCE } from './reference';
 
 const filled = (s: unknown) => typeof s === 'string' && s.trim().length > 0;
 
@@ -69,9 +68,9 @@ function questionProblems(q: Question): string[] {
 }
 
 describe('the book', () => {
-  it('has twelve chapters and four appendices, in page order', () => {
+  it('has twelve chapters and three appendices, in page order', () => {
     expect(CHAPTERS.map((c) => c.id)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
-    expect(APPENDICES.map((c) => c.id)).toEqual(['a', 'b', 'c', 'd']);
+    expect(APPENDICES.map((c) => c.id)).toEqual(['a', 'b', 'c']);
     const pages = ALL.map((c) => c.page);
     expect(pages).toEqual([...pages].sort((a, b) => a - b));
   });
@@ -115,7 +114,9 @@ describe('the book', () => {
     // A book chapter or appendix all in one part is named for its subject.
     expect(lessonsOf(findChapter('2')!).map((l) => [l.id, l.title])).toEqual([['4', 'Food, needs and polite requests']]);
     expect(lessonsOf(findChapter('a')!).map((l) => [l.id, l.title])).toEqual([['45', 'In the classroom']]);
-    expect(lessonsOf(findChapter('d')!).map((l) => [l.id, l.title])).toEqual([['48', 'Grammar reference']]);
+    // The grammar reference (Appendix D) only repeated the chapters' tables, so it isn't one.
+    expect(findChapter('d')).toBeUndefined();
+    expect(LESSONS).toHaveLength(47);
     // Further Reading is on the About page, not a chapter.
     expect(LESSONS.map((l) => l.title)).not.toContain('Further Reading');
     expect(lessonLabel(findLesson('6')!)).toBe('Chapter 6');
@@ -152,8 +153,7 @@ describe('the book', () => {
     expect(findChapter('99')).toBeUndefined();
   });
 
-  it('has the grammar reference tables and the further reading in shape', () => {
-    for (const b of REFERENCE) expect(problems(b)).toEqual([]);
+  it('has the further reading in shape', () => {
     for (const b of FURTHER_READING) {
       expect(problems(b)).toEqual([]);
       expect(['text', 'heading', 'list']).toContain(b.type);

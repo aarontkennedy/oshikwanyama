@@ -124,7 +124,7 @@ export const ch06: Chapter = {
     {
       slug: 'counting',
       title: 'Counting',
-      subtitle: 'Numbers that agree with what you’re counting',
+      subtitle: 'Table of numbers that agree with what you count',
       grammar: true,
       blocks: [
         {

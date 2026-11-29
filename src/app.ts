@@ -1,7 +1,7 @@
 // The app: the book's contents, each chapter and its quiz, and the pages that gather things
 // from every chapter (words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { findChapter, findLesson, LESSONS, lessonsOf, PROVERBS, type Lesson } from './book';
+import { findChapter, findLesson, LESSONS, lessonsOf, type Lesson } from './book';
 import { lessonHtml, proverbsHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
 import { esc } from './html';
 import { QuizPage } from './quizPage';
@@ -40,9 +40,8 @@ function homeHtml(): string {
 <main class="page">
   <h1 lang="kj" class="home-title">Oshikwanyama</h1>
   <ul class="cards">${LESSONS.map(lessonCard).join('')}</ul>
-  <h2 class="list-label look-up">Look things up</h2>
-  <ul class="cards">
-    ${moreCard('#/proverbs', 'Proverbs', `${PROVERBS.length} sayings and what they mean`)}
+  <ul class="cards look-up">
+    ${moreCard('#/proverbs', 'Proverbs', 'Sayings and meanings')}
   </ul>
 </main>`;
 }
@@ -90,12 +89,10 @@ function showSettings(root: HTMLElement): void {
 }
 
 /**
- * Where an older address now goes: #/chapter/3/verbs (a part of the book's chapter 3),
- * #/lesson/3.2 or #/lesson/a (from when the book's numbering was kept), and #/reference (the
- * grammar reference, before it was a chapter).
+ * Where an older address now goes: #/chapter/3/verbs (a part of the book's chapter 3), and
+ * #/lesson/3.2 or #/lesson/a (from when the book's numbering was kept).
  */
 function movedTo(hash: string): Lesson | undefined {
-  if (hash === '#/reference') return lessonsOf(findChapter('d')!)[0];
   const [, book, slug] = /^#\/chapter\/([a-z0-9]+)\/([\w-]+)$/.exec(hash) ?? [];
   if (book) {
     const from = findChapter(book);

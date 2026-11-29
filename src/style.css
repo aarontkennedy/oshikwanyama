@@ -433,29 +433,6 @@ a {
   margin-bottom: var(--space-1);
 }
 
-.links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: var(--space-1);
-}
-
-.link-row {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  min-height: var(--tap);
-  padding: var(--space-1) var(--space-3);
-  border: 0;
-  border-radius: 10px;
-  background: var(--tint);
-  color: var(--on-tint);
-  font: 600 var(--text-sm) var(--font);
-  text-align: left;
-  text-decoration: none;
-}
-
 .chapter h2 {
   margin: var(--space-4) 0 var(--space-2);
   font-size: var(--text-lg);
@@ -795,14 +772,6 @@ thead th {
   margin-top: var(--space-1);
   color: var(--muted);
   font-size: var(--text-sm);
-}
-
-.where {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--tap);
-  font-size: var(--text-sm);
-  font-weight: 600;
 }
 
 /* --- Quiz --- */

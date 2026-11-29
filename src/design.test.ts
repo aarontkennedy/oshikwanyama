@@ -11,7 +11,7 @@ describe('readable text', () => {
 
   it('makes every button at least a thumb tall', () => {
     expect(css).toMatch(/--tap: 44px/);
-    for (const name of ['btn', 'option,\n.tile', 'segmented button', 'link-card', 'text-answer', 'link-row', 'practice summary', 'where', 'word-list a']) {
+    for (const name of ['btn', 'option,\n.tile', 'segmented button', 'link-card', 'text-answer', 'practice summary', 'word-list a']) {
       const block = css.match(new RegExp(`\\.${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{[^}]*\\}`))?.[0];
       expect(block, name).toMatch(/min-height: (var\(--tap\)|calc\(var\(--tap\))/);
     }

@@ -16,14 +16,14 @@ framework), an offline PWA on GitHub Pages.
 ## Pages
 
 Addresses after `#` pick the page, so the back button works: `#/` (contents),
-`#/chapter/<n>` (1 to 48), `#/quiz/<n>`, `#/words`, `#/proverbs`, `#/settings`,
-`#/about`. Older addresses (`#/chapter/3/verbs`, `#/lesson/3.2`, `#/lesson/a`,
-`#/reference`) go to the matching chapter.
+`#/chapter/<n>` (1 to 47), `#/quiz/<n>`, `#/words`, `#/proverbs`, `#/settings`,
+`#/about`. Older addresses (`#/chapter/3/verbs`, `#/lesson/3.2`, `#/lesson/a`) go to
+the matching chapter.
 
 - **Short chapters, numbered straight through**: each part of one of the book's chapters
   (its own material, and each Grammar Corner) is a chapter of its own, and so is each
-  appendix, numbered 1 to 48 in the book's order (Appendix D, the grammar reference, is
-  48; Further Reading is on the About page). No page needs a list of what's in it.
+  appendix A to C, numbered 1 to 47 in the book's order (Further Reading is on the About
+  page; Appendix D's tables are in the chapters, whose subtitles say so). No page needs a list of what's in it.
 - **Contents**: a top bar of icons only (search the words, Share, Settings, About), then
   the title, Oshikwanyama, over one list of every chapter (number, title, subtitle and best
   quiz score), then Proverbs. A chapter whose title doesn't say what
@@ -37,7 +37,7 @@ Addresses after `#` pick the page, so the back button works: `#/` (contents),
   boxes. Back and Next go between chapters; Start the quiz stays at the bottom of the screen.
 - **All the words**: every word list row, searchable in either language, each linking to
   its chapter.
-- **Proverbs**: every "Omukwanyama ta ti", with its chapter.
+- **Proverbs**: every "Omukwanyama ta ti", with what it says and means.
 - **Quiz**: ten questions, one at a time, then Check and Next. Made from the chapter's word
   lists both ways, a matching question, drills on its grammar tables ("Subject Concords for
   Active Verbs: Ame (positive), Past"), two typed answers (any spelling the word list gives counts:

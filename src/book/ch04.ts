@@ -162,7 +162,7 @@ export const ch04: Chapter = {
     {
       slug: 'habitual',
       title: 'Habitual Actions',
-      subtitle: 'Saying what you usually do',
+      subtitle: 'Saying what you usually do, with its concord table',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Observe the following translations:' },
@@ -180,6 +180,27 @@ export const ch04: Chapter = {
         {
           type: 'text',
           text: 'Like in English, the present simple tense in Oshikwanyama is used to talk about actions that are ongoing. This kind of subject concord is formed from the normal present tense, but replacing the first _t_ with an _h_ when applicable.',
+        },
+        {
+          // From the book's Grammar Reference (Appendix D), which isn't shown as a chapter.
+          type: 'table',
+          title: 'Subject Concords for Habitual Actions',
+          drill: { labels: 2 },
+          head: ['Person', '', 'Present Habitual'],
+          rows: [
+            ['Ame', '+', 'Ohandi'],
+            ['Ame', '−', 'Ihandi'],
+            ['Ove', '+', 'Oho'],
+            ['Ove', '−', 'Iho'],
+            ['Ye', '+', 'Oha'],
+            ['Ye', '−', 'Iha'],
+            ['Fye', '+', 'Ohatu'],
+            ['Fye', '−', 'Ihatu'],
+            ['Nye', '+', 'Ohamu'],
+            ['Nye', '−', 'Ihamu'],
+            ['Vo', '+', 'Ohava'],
+            ['Vo', '−', 'Ihava'],
+          ],
         },
         {
           type: 'practice',

@@ -87,7 +87,7 @@ export const ch05: Chapter = {
     {
       slug: 'noun-classes',
       title: 'Noun Classes: Singular and Plural',
-      subtitle: 'The kinds of nouns, and how to make them plural',
+      subtitle: 'Table of the kinds of nouns and their plurals',
       grammar: true,
       blocks: [
         {
@@ -203,7 +203,7 @@ export const ch05: Chapter = {
     {
       slug: 'possessives',
       title: 'Noun Classes: Possessives',
-      subtitle: 'My, your, his and her, for every kind of noun',
+      subtitle: 'My, your, his and her: table for every kind of noun',
       grammar: true,
       blocks: [
         {

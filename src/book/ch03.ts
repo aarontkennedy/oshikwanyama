@@ -58,7 +58,7 @@ export const ch03: Chapter = {
     {
       slug: 'verbs',
       title: 'Verbs',
-      subtitle: 'How a verb agrees with who’s doing it',
+      subtitle: 'Concord tables and common active and stative verbs',
       grammar: true,
       blocks: [
         {
