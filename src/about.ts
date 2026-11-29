@@ -24,26 +24,14 @@ function furtherHtml(b: Block): string {
 }
 
 const html = `
-  <p>A companion to the book <cite>${BOOK.title}</cite>: the whole book, Grammar Corners
-  and appendices included, in short chapters with a quiz for each, and every word searchable.
+  <p>A companion to the book <cite>${BOOK.title}</cite> by ${BOOK.authors}.
+  They made it free for everyone under the <a href="${BOOK.licenseUrl}">Creative Commons
+  Attribution-ShareAlike 2.0 licence</a>.
   No ads, no accounts and no tracking. After your first visit it works without an internet
   connection.</p>
 
-  <h2>The book</h2>
-  <p><cite>${BOOK.title}</cite> is by ${BOOK.authors}, who wrote it in ${BOOK.year} while
-  teaching in Owambo as volunteers. They made it free for everyone under the
-  <a href="${BOOK.licenseUrl}">Creative Commons Attribution-ShareAlike 2.0 licence</a>.</p>
-  <p>The chapters in this app are their book, adapted for a phone: each part of a chapter, and
-  each appendix, is a short chapter of its own, numbered straight through, with its word
-  lists before the dialogues and examples that use them, laid out for a small screen, with the quizzes made from its word lists and tables. The exercises are here to
-  practise with a friend; the book’s answers aren’t included. A few small changes are
-  noted where they matter, such as the drawings to label, which aren’t included.</p>
-  <p>The book thanks, among others, Aaron Cooper and his English class at Elombe JSS for the
-  proverbs, translated by Meme Feni Haipinge and Tate Julius Hamunyela (a few are from Paavo
-  Hasheela’s <cite>Omishe di dule eyovi</cite>), and Laura Veuve for <cite>Efe nge!</cite></p>
-
   <h2>Further reading</h2>
-  <p>The book’s own list of other books about Oshiwambo:</p>
+  <p>From the book:</p>
   ${FURTHER_READING.map(furtherHtml).join('\n  ')}
 
   <h2>Add it to your phone</h2>
@@ -80,7 +68,7 @@ const html = `
 
   <h2>Privacy</h2>
   <p>Your settings and best quiz scores are saved only on this device. The app doesn’t
-  collect or send anything. Its files are delivered by GitHub Pages, like any website.</p>
+  collect or send anything. Files are delivered by GitHub Pages, like any website.</p>
 
   <h2>Copyright and licences</h2>
   <p>The chapters, words, Grammar Corners, proverbs and quizzes are adapted from

@@ -20,7 +20,7 @@ describe('the About page', () => {
   it('covers installing, feedback, privacy and copyright', () => {
     const main = mount();
     const headings = [...main.querySelectorAll('h2')].map((h) => h.textContent);
-    expect(headings).toEqual(['The book', 'Further reading', 'Add it to your phone', 'Feedback', 'Privacy', 'Copyright and licences', 'Third-party software']);
+    expect(headings).toEqual(['Further reading', 'Add it to your phone', 'Feedback', 'Privacy', 'Copyright and licences', 'Third-party software']);
     expect(main.textContent).toContain(`© 2026 ${OWNER}`);
     // The book's further reading, moved here from the end of its chapter 12.
     expect([...main.querySelectorAll('h3')].map((h) => h.textContent)).toEqual(expect.arrayContaining(['Grammars', 'Dictionaries', 'Grade School Texts']));
