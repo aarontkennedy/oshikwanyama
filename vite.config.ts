@@ -3,7 +3,7 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { themeChoice } from './scripts/theme-choice.mjs';
 
 export default defineConfig({
-  // Relative base so the build works at any path (e.g. username.github.io/Oshikwanyama/).
+  // Relative base so the build works at any path (e.g. username.github.io/oshikwanyama/).
   base: './',
   server: { host: true }, // reachable from your phone on the same Wi-Fi
   // Dark blocks also follow the Appearance choice (scripts/theme-choice.mjs).

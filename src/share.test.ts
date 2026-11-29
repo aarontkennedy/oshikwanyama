@@ -7,13 +7,13 @@ afterEach(() => {
 
 describe('sharing', () => {
   it('shares the app’s address without the lesson in the URL', () => {
-    history.replaceState(null, '', '/Oshikwanyama/#/lesson/2');
-    expect(appUrl()).toBe(`${location.origin}/Oshikwanyama/`);
+    history.replaceState(null, '', '/oshikwanyama/#/lesson/2');
+    expect(appUrl()).toBe(`${location.origin}/oshikwanyama/`);
   });
 
   it('builds text and email links with the message and address filled in', () => {
-    const { text, email } = shareLinks('https://example.com/Oshikwanyama/');
-    const body = encodeURIComponent(`${SHARE_TEXT} https://example.com/Oshikwanyama/`);
+    const { text, email } = shareLinks('https://example.com/oshikwanyama/');
+    const body = encodeURIComponent(`${SHARE_TEXT} https://example.com/oshikwanyama/`);
     expect(text).toBe(`sms:?&body=${body}`);
     expect(email).toBe(`mailto:?subject=${encodeURIComponent('An Oshikwanyama app for your phone')}&body=${body}`);
   });
