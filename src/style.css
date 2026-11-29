@@ -455,8 +455,7 @@ a {
   text-decoration: none;
 }
 
-.chapter h2,
-.reference h2 {
+.chapter h2 {
   margin: var(--space-4) 0 var(--space-2);
   font-size: var(--text-lg);
 }

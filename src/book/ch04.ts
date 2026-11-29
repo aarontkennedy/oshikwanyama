@@ -92,6 +92,7 @@ export const ch04: Chapter = {
     {
       slug: 'infinitives-commands',
       title: 'Infinitives and Commands',
+      subtitle: '“To eat”, and telling someone to do something',
       grammar: true,
       blocks: [
         { type: 'heading', text: 'Infinitives' },
@@ -161,6 +162,7 @@ export const ch04: Chapter = {
     {
       slug: 'habitual',
       title: 'Habitual Actions',
+      subtitle: 'Saying what you usually do',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Observe the following translations:' },
@@ -217,6 +219,7 @@ export const ch04: Chapter = {
     {
       slug: 'talking',
       title: 'Talking about Talking',
+      subtitle: 'Asking how to say something, and what a word means',
       grammar: true,
       blocks: [
         {
@@ -281,6 +284,7 @@ export const ch04: Chapter = {
     {
       slug: 'in-on-at',
       title: 'In / On / At',
+      subtitle: 'Saying where things are with mo, po and ko',
       grammar: true,
       blocks: [
         {

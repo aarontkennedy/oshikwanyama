@@ -1,10 +1,12 @@
-// Appendix D: Grammar Reference, the book's one-page summary of the tables.
+// Appendix D: Grammar Reference, the book's one-page summary of the tables (a chapter in the
+// app: appendixD). The person and noun-class tables are drilled in its quiz.
 import type { Block } from './types';
 
 export const REFERENCE: Block[] = [
   {
     type: 'table',
     title: 'People',
+    drill: { labels: 3 },
     head: ['English', 'Kwanyama', '', 'Past Active', 'Present Active', 'Future Active', 'Present Stative', 'Present Habitual', 'Possess. Suffix', 'Object Pronoun'],
     rows: [
       ['I', 'Ame', '+', 'Onda', 'Ohandi', 'Ohandi ka', 'Ondi', 'Ohandi', '-ange', 'nge'],
@@ -71,6 +73,7 @@ export const REFERENCE: Block[] = [
   {
     type: 'table',
     title: 'Things',
+    drill: { labels: 1 },
     head: ['Noun Prefix', 'Possessive Prefix', 'Numerical Prefix', 'Adjective Prefix', 'Present Active', 'Present Stative', 'Object Pronoun'],
     rows: [
       ['omu- (things)', 'w-', 'u-', 'u-', 'otau', 'ou', 'u'],

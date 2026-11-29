@@ -16,22 +16,24 @@ framework), an offline PWA on GitHub Pages.
 ## Pages
 
 Addresses after `#` pick the page, so the back button works: `#/` (contents),
-`#/chapter/<n>` (1 to 48), `#/quiz/<n>`, `#/grammar`, `#/reference`, `#/words`,
-`#/proverbs`, `#/settings`, `#/about`. Older addresses (`#/chapter/3/verbs`,
-`#/lesson/3.2`, `#/lesson/a`) go to the matching chapter.
+`#/chapter/<n>` (1 to 49), `#/quiz/<n>`, `#/words`, `#/proverbs`, `#/settings`,
+`#/about`. Older addresses (`#/chapter/3/verbs`, `#/lesson/3.2`, `#/lesson/a`,
+`#/reference`) go to the matching chapter.
 
 - **Short chapters, numbered straight through**: each part of one of the book's chapters
   (its own material, and each Grammar Corner) is a chapter of its own, and so is each
-  appendix, numbered 1 to 48 in the book's order. No page needs a list of what's in it.
-- **Contents**: one list of every chapter (number, title and best quiz score), then
-  the look-up pages.
-- **Chapter**: its number and title (where it is in the book, "In Hai ti!: Owa dja peni?
+  appendix, numbered 1 to 49 in the book's order (Appendix D, the grammar reference, is
+  49). No page needs a list of what's in it.
+- **Contents**: one list of every chapter (number, title, subtitle and best quiz score),
+  then the look-up pages (All the words, Proverbs). A chapter whose title doesn't say what
+  it covers ("Verbs", "Questions") has a subtitle that does ("Where, when, who, why, what,
+  how and how many"), so any grammar topic can be found from the list.
+- **Chapter**: its number, title and subtitle (where it is in the book, "In Hai ti!: Owa dja peni?
   (page 13)", is behind the (i) in the top bar), then its blocks: word lists
   first (English, then Oshikwanyama in bold), then dialogues, grammar tables (a person's + and
   − rows joined), worked examples (side by side, stacked on a narrow phone), Quick Tips and
   cultural notes in tinted boxes, proverbs, songs, and the exercises as collapsed Practice
   boxes. Back and Next go between chapters; Start the quiz stays at the bottom of the screen.
-- **Grammar Corners**: every one, in order, and the Grammar Reference (Appendix D).
 - **All the words**: every word list row, searchable in either language, each linking to
   its chapter.
 - **Proverbs**: every "Omukwanyama ta ti", with its chapter.

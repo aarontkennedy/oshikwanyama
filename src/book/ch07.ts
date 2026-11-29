@@ -97,6 +97,7 @@ export const ch07: Chapter = {
     {
       slug: 'coming-going',
       title: 'Coming and Going',
+      subtitle: 'Come, go, come back, go back and arrive',
       grammar: true,
       blocks: [
         { type: 'text', text: '“To come” and “to go” are expressed with similar verbs:' },
@@ -155,6 +156,7 @@ export const ch07: Chapter = {
     {
       slug: 'subject-concords',
       title: 'Noun Classes: Subject Concords',
+      subtitle: 'Linking verbs to things, not just people',
       grammar: true,
       blocks: [
         {

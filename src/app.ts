@@ -1,8 +1,8 @@
 // The app: the book's contents, each chapter and its quiz, and the pages that gather things
-// from every chapter (Grammar Corners, words, proverbs). Pages are picked by the address after
+// from every chapter (words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { findChapter, findLesson, GRAMMAR, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
-import { grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
+import { findChapter, findLesson, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
+import { lessonHtml, proverbsHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
 import { esc } from './html';
 import { QuizPage } from './quizPage';
 import { bestScore } from './progress';
@@ -15,7 +15,7 @@ const lessonCard = (l: Lesson) => {
   const best = bestScore(l.id);
   return `<li><a class="card link-card" href="#/chapter/${l.id}">
     <span class="card-num" aria-hidden="true">${l.id}</span>
-    <span class="card-text"><span class="card-title">${esc(l.title)}</span>${
+    <span class="card-text"><span class="card-title">${esc(l.title)}</span>${l.subtitle ? `<span class="card-sub">${esc(l.subtitle)}</span>` : ''}${
       best ? `<span class="card-best">Best quiz score: ${best.correct} of ${best.total}</span>` : ''
     }</span>
   </a></li>`;
@@ -42,7 +42,6 @@ function homeHtml(): string {
   <ul class="cards">${LESSONS.map(lessonCard).join('')}</ul>
   <h2 class="list-label look-up">Look things up</h2>
   <ul class="cards">
-    ${moreCard('#/grammar', 'Grammar Corners', `${GRAMMAR.length} short grammar lessons, and the reference tables`)}
     ${moreCard('#/words', 'All the words', `${WORDS.length} words and phrases, searchable`)}
     ${moreCard('#/proverbs', 'Proverbs', `${PROVERBS.length} sayings and what they mean`)}
   </ul>
@@ -92,10 +91,12 @@ function showSettings(root: HTMLElement): void {
 }
 
 /**
- * Where an older address now goes: #/chapter/3/verbs (a part of the book's chapter 3) and
- * #/lesson/3.2 or #/lesson/a (from when the book's numbering was kept).
+ * Where an older address now goes: #/chapter/3/verbs (a part of the book's chapter 3),
+ * #/lesson/3.2 or #/lesson/a (from when the book's numbering was kept), and #/reference (the
+ * grammar reference, before it was a chapter).
  */
 function movedTo(hash: string): Lesson | undefined {
+  if (hash === '#/reference') return lessonsOf(findChapter('d')!)[0];
   const [, book, slug] = /^#\/chapter\/([a-z0-9]+)\/([\w-]+)$/.exec(hash) ?? [];
   if (book) {
     const from = findChapter(book);
@@ -123,12 +124,6 @@ export function startApp(root: HTMLElement): () => void {
     } else if (lesson) {
       document.title = `Quiz: ${lesson.title} - Oshikwanyama`;
       new QuizPage(root, lesson);
-    } else if (location.hash === '#/grammar') {
-      document.title = 'Grammar Corners - Oshikwanyama';
-      root.innerHTML = grammarHtml();
-    } else if (location.hash === '#/reference') {
-      document.title = 'Grammar reference - Oshikwanyama';
-      root.innerHTML = referenceHtml();
     } else if (location.hash === '#/words') {
       document.title = 'All the words - Oshikwanyama';
       root.innerHTML = wordsHtml();

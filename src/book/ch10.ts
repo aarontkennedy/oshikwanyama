@@ -81,6 +81,7 @@ export const ch10: Chapter = {
     {
       slug: 'adjectives',
       title: 'Adjectives',
+      subtitle: 'Good, bad, small, hot, and how they agree with nouns',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Some common adjectives, other than the colors, include the following:' },
@@ -155,6 +156,7 @@ export const ch10: Chapter = {
     {
       slug: 'more-adjectives',
       title: 'More Adjectives',
+      subtitle: 'Joining two nouns: a meme dress, a bedroom',
       grammar: true,
       blocks: [
         {
@@ -180,6 +182,7 @@ export const ch10: Chapter = {
     {
       slug: 'comparisons',
       title: 'Comparisons',
+      subtitle: 'Happier, happiest, and looking like',
       grammar: true,
       blocks: [
         {

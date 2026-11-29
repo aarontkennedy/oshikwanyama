@@ -137,6 +137,7 @@ export const ch08: Chapter = {
     {
       slug: 'feelings',
       title: 'Feelings',
+      subtitle: 'Happy, angry, tired: saying how you feel',
       grammar: true,
       blocks: [
         {
@@ -188,6 +189,7 @@ export const ch08: Chapter = {
     {
       slug: 'conversational-words',
       title: 'Conversational Words',
+      subtitle: 'If, maybe, after, because, but, and more',
       grammar: true,
       blocks: [
         {
@@ -311,6 +313,7 @@ export const ch08: Chapter = {
     {
       slug: 'object-pronouns',
       title: 'Object Pronouns',
+      subtitle: 'Me, you, him, her, us and them',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Like in English, personal pronouns have special object pronouns:' },
@@ -394,6 +397,7 @@ export const ch08: Chapter = {
     {
       slug: 'demonstratives',
       title: 'Demonstratives',
+      subtitle: 'This, that and the other',
       grammar: true,
       blocks: [
         {
@@ -482,6 +486,7 @@ export const ch08: Chapter = {
     {
       slug: 'passive',
       title: 'The Passive Voice',
+      subtitle: '“I was given”: when something is done to you',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Consider the following examples:' },

@@ -1,8 +1,6 @@
 // The book's pages: a chapter (its blocks, then its quiz button), and the pages that gather
-// things from every chapter (Grammar Corners, all the words, the proverbs, and the grammar
-// reference).
-import { GRAMMAR, LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
-import { REFERENCE } from './book/reference';
+// things from every chapter (all the words, and the proverbs).
+import { LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
 import { backLink, breakable, esc, osh, rich } from './html';
 import { INFO_ICON } from './icons';
 import { bestScore } from './progress';
@@ -98,7 +96,7 @@ export function blockHtml(b: Block): string {
 }
 
 /** Where a chapter is in the book, by the book's own title for it: "In Hai ti!: Owa dja peni? (page 13)". */
-export const fromBook = (c: Chapter): string => `In <cite>Hai ti!</cite>: ${osh(c.title, 'span')} (page ${c.page})`;
+export const fromBook = (c: Chapter): string => `In <cite>Hai ti!</cite>: ${c.titleInEnglish ? esc(c.title) : osh(c.title, 'span')} (page ${c.page})`;
 
 
 export function lessonHtml(l: Lesson): string {
@@ -110,10 +108,11 @@ export function lessonHtml(l: Lesson): string {
   // Where it is in the book, behind the (i): there if you want it, out of the way if not.
   const info = `<button type="button" class="top-action top-icon" data-book-ref aria-label="Where this is in the book" aria-expanded="false" aria-controls="book-ref">${INFO_ICON}</button>`;
   return `${backLink('#/', 'Contents', info)}
-<main class="page chapter${l.grammar ? ' grammar' : ''}">
+<main class="page chapter">
   <p class="book-ref" id="book-ref" hidden>${fromBook(l.chapter)}</p>
   <p class="eyebrow">${lessonLabel(l)}</p>
   <h1>${esc(l.title)}</h1>
+  ${l.subtitle ? `<p class="summary">${esc(l.subtitle)}</p>` : ''}
   ${l.blocks.map(blockHtml).join('\n')}
   <nav class="pager" aria-label="Chapters">
     ${prev ? `<a class="btn secondary" href="#/chapter/${prev.id}" aria-label="Back: ${lessonLabel(prev)}">Back</a>` : '<span></span>'}
@@ -138,28 +137,6 @@ export function setUpLesson(root: HTMLElement): void {
     note.hidden = !note.hidden;
     button.setAttribute('aria-expanded', String(!note.hidden));
   });
-}
-
-export function grammarHtml(): string {
-  return `${backLink('#/', 'Contents')}
-<main class="page">
-  <h1>Grammar Corners</h1>
-  <p class="summary">Every Grammar Corner in the book, in order, and the book’s summary tables.</p>
-  <ul class="cards">
-    <li><a class="card link-card" href="#/reference"><span class="card-text"><span class="card-title">Grammar reference</span><span class="card-sub">Appendix D: every table on one page</span></span></a></li>
-  </ul>
-  <ul class="links">${GRAMMAR.map((l) => `<li><a class="link-row" href="#/chapter/${l.id}">${lessonLabel(l)}: ${esc(l.title)}</a></li>`).join('')}</ul>
-</main>`;
-}
-
-export function referenceHtml(): string {
-  return `${backLink('#/grammar', 'Grammar')}
-<main class="page reference">
-  <p class="eyebrow">Appendix D</p>
-  <h1>Grammar reference</h1>
-  <p class="summary">The book’s summary of subject concords, noun classes, numbers and object pronouns.</p>
-  ${REFERENCE.map(blockHtml).join('\n')}
-</main>`;
 }
 
 export function wordsHtml(): string {

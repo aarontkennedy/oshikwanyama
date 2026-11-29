@@ -112,7 +112,6 @@ describe('a chapter with little in it', () => {
     id: 'z',
     slug: 'tiny',
     title: 'Tiny',
-    grammar: false,
     chapter: findChapter('1')!,
     blocks: [
       { type: 'words', rows: [['Lion', 'Onghoshi'], ['Lion', 'Onghoshi'], ['Long sentence about lions here', 'Onghoshi ihai li omuti nande nande']] },

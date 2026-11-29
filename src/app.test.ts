@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startApp } from './app';
-import { findLesson, GRAMMAR, LESSONS, PROVERBS, WORDS } from './book';
+import { findLesson, LESSONS, PROVERBS, WORDS } from './book';
 import { blockHtml } from './chapter';
 import type { Question } from './data';
 import { QuizPage } from './quizPage';
@@ -38,19 +38,21 @@ describe('the contents', () => {
     // The book is introduced on the About page, not here.
     expect($('.summary')).toBeNull();
     const cards = $$<HTMLAnchorElement>('.cards a');
-    expect(cards).toHaveLength(LESSONS.length + 3);
+    expect(cards).toHaveLength(LESSONS.length + 2);
     expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/chapter/1', '#/chapter/2', '#/chapter/3']);
     expect(cards.slice(0, LESSONS.length).map((a) => a.querySelector('.card-num')!.textContent)).toEqual(LESSONS.map((_, i) => String(i + 1)));
-    // The appendices are chapters like the rest.
-    expect(cards[LESSONS.length - 3].textContent).toContain('In the classroom');
+    // The appendices are chapters like the rest, the grammar reference last.
+    expect(cards[LESSONS.length - 4].textContent).toContain('In the classroom');
+    expect(cards[LESSONS.length - 1].querySelector('.card-title')!.textContent).toBe('Grammar reference');
     expect(cards[0].textContent).toContain('Greetings');
-    // Just the title: Grammar Corners aren't marked in the list.
+    // A subtitle says what a chapter covers where the title doesn't; Grammar Corners aren't marked.
     expect(cards[1].querySelector('.card-title')!.textContent).toBe('Personal Pronouns');
-    expect(cards[1].querySelector('.card-sub')).toBeNull();
+    expect(cards[1].querySelector('.card-sub')!.textContent).toBe('I, you, he or she, we, you all and they');
+    expect(cards[0].querySelector('.card-sub')).toBeNull();
     expect(cards[1].querySelector('.card-best')!.textContent).toBe('Best quiz score: 8 of 10');
     expect(cards[3].getAttribute('href')).toBe('#/chapter/4');
     expect(cards[3].textContent).toContain('Food, needs and polite requests');
-    expect(cards.slice(-3).map((a) => a.getAttribute('href'))).toEqual(['#/grammar', '#/words', '#/proverbs']);
+    expect(cards.slice(-2).map((a) => a.getAttribute('href'))).toEqual(['#/words', '#/proverbs']);
   });
 
   it('offers text and email links when the phone has no share sheet', async () => {
@@ -79,7 +81,7 @@ describe('the contents', () => {
     go('#/chapter/99/verbs');
     expect(document.title).toBe('Oshikwanyama');
     go('#/nowhere');
-    expect($$('.cards a')).toHaveLength(LESSONS.length + 3);
+    expect($$('.cards a')).toHaveLength(LESSONS.length + 2);
   });
 });
 
@@ -90,6 +92,7 @@ describe('a chapter', () => {
     expect(document.title).toBe('Verbs - Oshikwanyama');
     expect(text('.eyebrow')).toBe('Chapter 6');
     expect(text('h1')).toBe('Verbs');
+    expect(text('.summary')).toBe('How a verb agrees with who’s doing it');
     // Where it is in the book is behind the (i).
     const info = $<HTMLButtonElement>('[data-book-ref]');
     expect(info.getAttribute('aria-label')).toBe('Where this is in the book');
@@ -152,11 +155,18 @@ describe('a chapter', () => {
     go('#/chapter/1');
     expect(text('.best')).toBe('Best score: 4 of 5');
     expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
-    go('#/chapter/48');
-    expect(text('.eyebrow')).toBe('Chapter 48');
-    expect(text('.book-ref')).toBe('In Hai ti!: Efe nge! (page 83)');
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/47']);
-    expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 47');
+    go('#/chapter/49');
+    expect(text('.eyebrow')).toBe('Chapter 49');
+    expect(text('h1')).toBe('Grammar reference');
+    // Appendix D's title is English in the book, so it isn't marked as Oshikwanyama.
+    expect(text('.book-ref')).toBe('In Hai ti!: Grammar Reference (page 85)');
+    expect($('.book-ref [lang]')).toBeNull();
+    expect($$('table.grid').length).toBe(5);
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/48']);
+    expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 48');
+    expect($('.summary')).not.toBeNull();
+    go('#/chapter/1');
+    expect($('.summary')).toBeNull(); // no subtitle
   });
 
   it('draws every kind of block', () => {
@@ -194,16 +204,12 @@ describe('a chapter', () => {
 });
 
 describe('the look-up pages', () => {
-  it('lists every Grammar Corner by chapter, and the reference', () => {
+  it('sends the old grammar reference page to its chapter, and the old Grammar page home', async () => {
     stop = startApp(root());
-    go('#/grammar');
-    expect(document.title).toBe('Grammar Corners - Oshikwanyama');
-    expect($$('.link-row')).toHaveLength(GRAMMAR.length);
-    expect($('.link-row').getAttribute('href')).toBe('#/chapter/2');
-    expect(text('.link-row')).toBe('Chapter 2: Personal Pronouns');
     go('#/reference');
-    expect(document.title).toBe('Grammar reference - Oshikwanyama');
-    expect($$('table.grid').length).toBe(5);
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/49'));
+    go('#/grammar');
+    expect(document.title).toBe('Oshikwanyama');
   });
 
   it('searches every word in English or Oshikwanyama', () => {

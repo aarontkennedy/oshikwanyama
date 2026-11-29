@@ -35,9 +35,11 @@ word list), since they may be dialect or the authors' choice.
   - Chapter 6 exercise 2 has no instruction in the book, and none here.
   - Chapter 8 exercise 5 is a list rather than a table to fill in.
 - **Chapters**: each part of a chapter (its own material, and each Grammar Corner) is shown
-  as a chapter of its own, and so is each appendix, numbered 1 to 48 in the book's order.
-  Each says which of the book's chapters it comes from. Their titles are the app's (from the
-  book's section titles, or a chapter's English summary).
+  as a chapter of its own, and so is each appendix, numbered 1 to 49 in the book's order
+  (Appendix D, the Grammar Reference, is 49; its quiz drills its person and noun-class
+  tables). Each says which of the book's chapters it comes from. Their titles are the app's
+  (from the book's section titles, or a chapter's English summary), and so are the
+  subtitles that say what a chapter covers where its title doesn't.
 - **Order within a chapter**: word lists come before the dialogues, readings and examples that
   use them; everything else keeps the book's order. So:
   The book's chapter numbers are used here.

@@ -11,7 +11,7 @@ test('works offline after the first visit, every chapter included', async ({ pag
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Oshikwanyama', exact: true })).toBeVisible();
   const links = await page.locator('.cards a').evaluateAll((els) => els.map((e) => e.getAttribute('href')!));
-  // Every chapter, then Grammar Corners, All the words and Proverbs.
+  // Every chapter, then All the words and Proverbs.
   expect(links).toHaveLength(51);
   for (const href of links) {
     await page.goto(`./${href}`);

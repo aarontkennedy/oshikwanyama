@@ -79,6 +79,7 @@ export const ch09: Chapter = {
     {
       slug: 'days-of-the-week',
       title: 'Days of the Week',
+      subtitle: 'This Friday, last Tuesday, next week',
       grammar: true,
       blocks: [
         {

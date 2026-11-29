@@ -46,7 +46,9 @@ export interface Part {
   /** Names it in the book data; each part is one lesson in the app. */
   slug: string;
   title: string;
-  /** Grammar Corners are listed on the Grammar page too. */
+  /** The app's own, not the book's: what the part covers, where the title doesn't say. */
+  subtitle?: string;
+  /** A Grammar Corner in the book. */
   grammar?: boolean;
   blocks: Block[];
 }
@@ -54,8 +56,9 @@ export interface Part {
 export interface Chapter {
   /** "1" to "12" for chapters, "a" to "c" for the appendices. */
   id: string;
-  /** The book's title for it, in Oshikwanyama. */
+  /** The book's title for it, in Oshikwanyama (or English, for Appendix D: titleInEnglish). */
   title: string;
+  titleInEnglish?: boolean;
   /** What it's about, in English. */
   english: string;
   /** The page it starts on in the book. */

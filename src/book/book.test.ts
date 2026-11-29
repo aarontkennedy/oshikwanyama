@@ -2,7 +2,7 @@
 // file shows up here rather than as a broken page.
 import { describe, expect, it } from 'vitest';
 import type { Question } from '../data';
-import { ALL, allBlocks, APPENDICES, chapterLabel, CHAPTERS, findChapter, findLesson, GRAMMAR, LESSONS, lessonLabel, lessonsOf, PROVERBS, WORDS, wordsFirst, type Block } from '.';
+import { ALL, allBlocks, APPENDICES, chapterLabel, CHAPTERS, findChapter, findLesson, LESSONS, lessonLabel, lessonsOf, PROVERBS, WORDS, wordsFirst, type Block } from '.';
 import questions from './questions.json';
 import { REFERENCE } from './reference';
 
@@ -69,9 +69,9 @@ function questionProblems(q: Question): string[] {
 }
 
 describe('the book', () => {
-  it('has twelve chapters and three appendices, in page order', () => {
+  it('has twelve chapters and four appendices, in page order', () => {
     expect(CHAPTERS.map((c) => c.id)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']);
-    expect(APPENDICES.map((c) => c.id)).toEqual(['a', 'b', 'c']);
+    expect(APPENDICES.map((c) => c.id)).toEqual(['a', 'b', 'c', 'd']);
     const pages = ALL.map((c) => c.page);
     expect(pages).toEqual([...pages].sort((a, b) => a - b));
   });
@@ -97,9 +97,7 @@ describe('the book', () => {
     }
   });
 
-  it('gathers the Grammar Corners, words and proverbs from every chapter', () => {
-    expect(GRAMMAR.map((g) => g.title)).toContain('Verbs');
-    expect(GRAMMAR.length).toBeGreaterThan(25);
+  it('gathers the words and proverbs from every chapter', () => {
     expect(WORDS.length).toBeGreaterThan(500);
     expect(WORDS[0]).toMatchObject({ pair: ['Good', 'Nawa'] });
     expect(PROVERBS[0].oshikwanyama).toBe('Eyoka lakula itali ku hange u na odibo.');
@@ -109,14 +107,15 @@ describe('the book', () => {
   it('makes each part of the book a chapter, numbered from 1, appendices included', () => {
     expect(LESSONS.length).toBe(ALL.reduce((n, c) => n + c.parts.length, 0));
     expect(LESSONS.map((l) => l.id)).toEqual(LESSONS.map((_, i) => String(i + 1)));
-    expect(lessonsOf(findChapter('3')!).map((l) => [l.id, l.title, l.grammar])).toEqual([
-      ['5', 'Meeting someone', false],
-      ['6', 'Verbs', true],
-      ['7', 'Practice and a song', false],
+    expect(lessonsOf(findChapter('3')!).map((l) => [l.id, l.title])).toEqual([
+      ['5', 'Meeting someone'],
+      ['6', 'Verbs'],
+      ['7', 'Practice and a song'],
     ]);
     // A book chapter or appendix all in one part is named for its subject.
     expect(lessonsOf(findChapter('2')!).map((l) => [l.id, l.title])).toEqual([['4', 'Food, needs and polite requests']]);
     expect(lessonsOf(findChapter('a')!).map((l) => [l.id, l.title])).toEqual([['46', 'In the classroom']]);
+    expect(lessonsOf(findChapter('d')!).map((l) => [l.id, l.title])).toEqual([['49', 'Grammar reference']]);
     expect(lessonLabel(findLesson('6')!)).toBe('Chapter 6');
     expect(findLesson('3.2')).toBeUndefined();
   });
@@ -133,6 +132,16 @@ describe('the book', () => {
     const intro: Block = { type: 'text', text: 'Say yes.' };
     expect(wordsFirst([intro, talk, words, intro])).toEqual([intro, words, talk, intro]);
     expect(wordsFirst([intro, words])).toEqual([intro, words]);
+  });
+
+  it('gives a subtitle to every Grammar Corner whose title doesn’t say what it covers', () => {
+    // Grammar Corners named for what they cover need no subtitle.
+    const clear = ['Some / Each / All', 'Telling Time'];
+    for (const l of LESSONS) {
+      const part = l.chapter.parts.find((p) => p.slug === l.slug)!;
+      if (part.grammar && !clear.includes(l.title)) expect(l.subtitle, l.title).toBeTruthy();
+      if (l.subtitle) expect(l.subtitle.length, l.title).toBeLessThanOrEqual(60);
+    }
   });
 
   it('labels chapters and appendices', () => {

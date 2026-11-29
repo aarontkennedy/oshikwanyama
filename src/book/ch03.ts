@@ -58,6 +58,7 @@ export const ch03: Chapter = {
     {
       slug: 'verbs',
       title: 'Verbs',
+      subtitle: 'How a verb agrees with who’s doing it',
       grammar: true,
       blocks: [
         {
@@ -180,6 +181,7 @@ export const ch03: Chapter = {
     {
       slug: 'practice',
       title: 'Practice and a song',
+      subtitle: 'Exercises on meeting people and verbs, and a song',
       blocks: [
         {
           type: 'tip',

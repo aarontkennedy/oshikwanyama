@@ -161,6 +161,7 @@ export const ch01: Chapter = {
     {
       slug: 'pronouns',
       title: 'Personal Pronouns',
+      subtitle: 'I, you, he or she, we, you all and they',
       grammar: true,
       blocks: [
         {
@@ -191,6 +192,7 @@ export const ch01: Chapter = {
     {
       slug: 'numbers',
       title: 'Numbers',
+      subtitle: 'Counting from one to two thousand',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Here are the counting numbers in Oshikwanyama.' },

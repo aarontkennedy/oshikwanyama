@@ -1,3 +1,4 @@
+import { REFERENCE } from './reference';
 import type { Chapter } from './types';
 
 export const appendixA: Chapter = {
@@ -164,6 +165,22 @@ export const appendixC: Chapter = {
           ],
         },
       ],
+    },
+  ],
+};
+
+export const appendixD: Chapter = {
+  id: 'd',
+  title: 'Grammar Reference',
+  titleInEnglish: true,
+  english: 'Grammar reference',
+  page: 85,
+  parts: [
+    {
+      slug: 'reference',
+      title: 'Grammar reference',
+      subtitle: 'The book’s summary tables, all on one page',
+      blocks: REFERENCE,
     },
   ],
 };

@@ -135,6 +135,7 @@ export const ch11: Chapter = {
     {
       slug: 'subordinate',
       title: 'Subordinate Subject Concords',
+      subtitle: '“People who go to the store”',
       grammar: true,
       blocks: [
         {
@@ -164,6 +165,7 @@ export const ch11: Chapter = {
     {
       slug: 'in-on-at-2',
       title: 'In / On / At, Part Two',
+      subtitle: 'Mo, po and ko as the subject of a sentence',
       grammar: true,
       blocks: [
         { type: 'text', text: 'When _mo_, _po_, and _ko_ are used in the subject of a sentence, they have their own subject concords.' },
@@ -202,6 +204,7 @@ export const ch11: Chapter = {
     {
       slug: 'subjunctive',
       title: 'Subjunctive Verbs',
+      subtitle: '“I want you to go”: wanting someone else to do something',
       grammar: true,
       blocks: [
         { type: 'text', text: 'Consider the following sentences:' },
@@ -294,6 +297,7 @@ export const ch11: Chapter = {
     {
       slug: 'verb-extensions',
       title: 'Verb Extensions',
+      subtitle: 'Each other, for someone, making someone, and yourself',
       grammar: true,
       blocks: [
         {

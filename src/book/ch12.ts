@@ -9,6 +9,7 @@ export const ch12: Chapter = {
     {
       slug: 'visit',
       title: 'A visit',
+      subtitle: 'A conversation in two dialects',
       blocks: [
         {
           type: 'dialogue',
@@ -36,6 +37,7 @@ export const ch12: Chapter = {
     {
       slug: 'oshiwambo',
       title: 'Oshiwambo',
+      subtitle: 'The other Oshiwambo dialects, and three songs',
       grammar: true,
       blocks: [
         {
@@ -110,6 +112,7 @@ export const ch12: Chapter = {
     {
       slug: 'making-it-simple',
       title: 'Making It Simple',
+      subtitle: 'Working out every noun-class prefix from one short list',
       grammar: true,
       blocks: [
         {
@@ -282,6 +285,7 @@ export const ch12: Chapter = {
     {
       slug: 'further-reading',
       title: 'Further Reading',
+      subtitle: 'Grammars, dictionaries and school books',
       grammar: true,
       blocks: [
         {
