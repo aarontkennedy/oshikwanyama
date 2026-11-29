@@ -43,8 +43,9 @@ describe('the contents', () => {
     // The appendices are chapters like the rest.
     expect(cards[LESSONS.length - 3].textContent).toContain('In the classroom');
     expect(cards[0].textContent).toContain('Greetings');
-    expect(cards[1].querySelector('.card-sub')!.textContent).toBe('Grammar Corner');
-    expect(cards[0].querySelector('.card-sub')).toBeNull();
+    // Just the title: Grammar Corners aren't marked in the list.
+    expect(cards[1].querySelector('.card-title')!.textContent).toBe('Personal Pronouns');
+    expect(cards[1].querySelector('.card-sub')).toBeNull();
     expect(cards[1].querySelector('.card-best')!.textContent).toBe('Best quiz score: 8 of 10');
     expect(cards[3].getAttribute('href')).toBe('#/chapter/4');
     expect(cards[3].textContent).toContain('Food, needs and polite requests');

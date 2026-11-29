@@ -15,7 +15,7 @@ const lessonCard = (l: Lesson) => {
   const best = bestScore(l.id);
   return `<li><a class="card link-card" href="#/chapter/${l.id}">
     <span class="card-num" aria-hidden="true">${l.id}</span>
-    <span class="card-text"><span class="card-title">${esc(l.title)}</span>${l.grammar ? '<span class="card-sub">Grammar Corner</span>' : ''}${
+    <span class="card-text"><span class="card-title">${esc(l.title)}</span>${
       best ? `<span class="card-best">Best quiz score: ${best.correct} of ${best.total}</span>` : ''
     }</span>
   </a></li>`;
