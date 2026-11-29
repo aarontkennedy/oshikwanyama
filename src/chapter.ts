@@ -204,8 +204,11 @@ export function proverbsHtml(): string {
   <ul class="proverbs">${PROVERBS.map(
     (p) => `<li class="card">
     ${osh(p.oshikwanyama, 'p', 'proverb-text')}
-    <p class="translation">${esc(p.english)}</p>
-    <p class="explanation">(${esc(p.meaning)})</p>  </li>`,
+    <details class="reveal"><summary>Show translation</summary>
+      <p class="translation">${esc(p.english)}</p>
+      <p class="explanation">(${esc(p.meaning)})</p>
+    </details>
+  </li>`,
   ).join('')}</ul>
 </main>`;
 }

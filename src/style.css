@@ -773,6 +773,23 @@ thead th {
   font-style: italic;
 }
 
+.reveal summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reveal[open] summary {
+  display: none;
+}
+
+.reveal .translation {
+  margin-top: var(--space-2);
+}
+
 .proverbs .explanation {
   margin-top: var(--space-1);
   color: var(--muted);

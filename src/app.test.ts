@@ -416,6 +416,17 @@ describe('the look-up pages', () => {
     expect(text('.proverb-text')).toBe(PROVERBS[0].oshikwanyama);
     expect($$('.proverbs a')).toHaveLength(0);
   });
+
+  it('hides each proverb’s translation until it’s shown', () => {
+    stop = startApp(root());
+    go('#/proverbs');
+    const reveals = $$<HTMLDetailsElement>('.proverbs details');
+    expect(reveals).toHaveLength(PROVERBS.length);
+    expect(reveals.every((d) => !d.open)).toBe(true);
+    expect(reveals[0].querySelector('.translation')!.textContent).toBe(
+      PROVERBS[0].english,
+    );
+  });
 });
 
 describe('Settings and About', () => {
