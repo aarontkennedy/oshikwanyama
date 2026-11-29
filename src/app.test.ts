@@ -138,7 +138,7 @@ describe('a chapter', () => {
     go('#/lesson/2');
     await vi.waitFor(() => expect(location.hash).toBe('#/chapter/4'));
     go('#/lesson/a');
-    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/46'));
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/45'));
     go('#/chapter/3/gone');
     await vi.waitFor(() => expect(document.title).toBe('Oshikwanyama'));
   });
@@ -161,15 +161,15 @@ describe('a chapter', () => {
     go('#/chapter/1');
     expect(text('.best')).toBe('Best score: 4 of 5');
     expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
-    go('#/chapter/49');
-    expect(text('.eyebrow')).toBe('Chapter 49');
+    go('#/chapter/48');
+    expect(text('.eyebrow')).toBe('Chapter 48');
     expect(text('h1')).toBe('Grammar reference');
     // Appendix D's title is English in the book, so it isn't marked as Oshikwanyama.
     expect(text('.book-ref')).toBe('In Hai ti!: Grammar Reference (page 85)');
     expect($('.book-ref [lang]')).toBeNull();
     expect($$('table.grid').length).toBe(5);
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/48']);
-    expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 48');
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/47']);
+    expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 47');
     expect($('.summary')).not.toBeNull();
     go('#/chapter/1');
     expect($('.summary')).toBeNull(); // no subtitle
@@ -213,7 +213,7 @@ describe('the look-up pages', () => {
   it('sends the old grammar reference page to its chapter, and the old Grammar page home', async () => {
     stop = startApp(root());
     go('#/reference');
-    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/49'));
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/48'));
     go('#/grammar');
     expect(document.title).toBe('Oshikwanyama');
   });

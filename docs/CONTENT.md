@@ -31,12 +31,13 @@ word list), since they may be dialect or the authors' choice.
   - "Iron" is marked (noun) and (verb) in chapter 10, where the book lists it twice.
   - Chapter 10's adjective prefixes that the book shows in italics are marked with *.
   - Chapter 9 gathers the Telling Time examples into a list after the text that gives them.
-  - Chapter 12's Further Reading notes that the list dates from 2004.
+  - Chapter 12's Further Reading is on the About page rather than a chapter, and notes that
+    the list dates from 2004.
   - Chapter 6 exercise 2 has no instruction in the book, and none here.
   - Chapter 8 exercise 5 is a list rather than a table to fill in.
 - **Chapters**: each part of a chapter (its own material, and each Grammar Corner) is shown
-  as a chapter of its own, and so is each appendix, numbered 1 to 49 in the book's order
-  (Appendix D, the Grammar Reference, is 49; its quiz drills its person and noun-class
+  as a chapter of its own, and so is each appendix, numbered 1 to 48 in the book's order
+  (Appendix D, the Grammar Reference, is 48; its quiz drills its person and noun-class
   tables). Each says which of the book's chapters it comes from. Their titles are the app's
   (from the book's section titles, or a chapter's English summary), and so are the
   subtitles that say what a chapter covers where its title doesn't.

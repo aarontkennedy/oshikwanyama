@@ -14,6 +14,7 @@ import { ch09 } from './ch09';
 import { ch10 } from './ch10';
 import { ch11 } from './ch11';
 import { ch12 } from './ch12';
+export { FURTHER_READING } from './ch12';
 import type { Question } from '../data';
 import questions from './questions.json';
 import type { Block, Chapter, Pair } from './types';

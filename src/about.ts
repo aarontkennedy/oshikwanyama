@@ -1,7 +1,8 @@
 // The About page: what the app is, the book it follows (and its licence), how to install it,
 // privacy, and copyright. Keep it in step with LICENSE, docs/LEGAL.md and
 // public/THIRD_PARTY_NOTICES.txt.
-import { BOOK } from './book';
+import { BOOK, FURTHER_READING, type Block } from './book';
+import { rich } from './html';
 
 /** Copyright holder, as named in LICENSE. */
 export const OWNER = 'aarontkennedy';
@@ -9,6 +10,18 @@ export const YEAR = 2026;
 export const FEEDBACK_EMAIL = 'aarontkennedy@gmail.com';
 
 const NOTICES_URL = 'THIRD_PARTY_NOTICES.txt';
+
+/** Further Reading is only text, headings and lists; its headings sit under the page's h2. */
+function furtherHtml(b: Block): string {
+  switch (b.type) {
+    case 'heading':
+      return `<h3>${rich(b.text)}</h3>`;
+    case 'list':
+      return `<ul>${b.items.map((item) => `<li>${rich(item)}</li>`).join('')}</ul>`;
+    default:
+      return b.type === 'text' ? `<p>${rich(b.text)}</p>` : '';
+  }
+}
 
 const html = `
   <p>A companion to the book <cite>${BOOK.title}</cite>: the whole book, Grammar Corners
@@ -28,6 +41,10 @@ const html = `
   <p>The book thanks, among others, Aaron Cooper and his English class at Elombe JSS for the
   proverbs, translated by Meme Feni Haipinge and Tate Julius Hamunyela (a few are from Paavo
   Hasheela’s <cite>Omishe di dule eyovi</cite>), and Laura Veuve for <cite>Efe nge!</cite></p>
+
+  <h2>Further reading</h2>
+  <p>The book’s own list of other books about Oshiwambo:</p>
+  ${FURTHER_READING.map(furtherHtml).join('\n  ')}
 
   <h2>Add it to your phone</h2>
   <p>Add the app to your home screen and it opens full screen like any other app,

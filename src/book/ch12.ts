@@ -1,4 +1,4 @@
-import type { Chapter } from './types';
+import type { Block, Chapter } from './types';
 
 export const ch12: Chapter = {
   id: '12',
@@ -282,46 +282,45 @@ export const ch12: Chapter = {
         },
       ],
     },
-    {
-      slug: 'further-reading',
-      title: 'Further Reading',
-      subtitle: 'Grammars, dictionaries and school books',
-      grammar: true,
-      blocks: [
-        {
-          type: 'text',
-          text: 'There are actually quite a number of books out about Oshiwambo, although none of them with the sparkling wit of the present one. Listed below are those we found to be most useful and/or in print. Most can be purchased in The Bookstore in Oshakati. We frequently consulted these books as we wrote this guide.',
-        },
-        {
-          type: 'text',
-          text: 'This list dates from 2004, when the book was written.',
-        },
-        { type: 'heading', text: 'Grammars' },
-        {
-          type: 'list',
-          items: [
-            'The Yellow Book: Zimmerman (W.) & Hasheela (P.) _Oshikwanyama Grammar_. Windhoek: Gamsberg Macmillan, 1998. This slim volume has lots of useful, fascinating, and relatively readable information about the language and its grammar. However, as it was written more as a reference for linguists than a language guide, its organization does not always behoove beginning learners, and has been compared to a novel of the choose-your-own-adventure variety.',
-            'The Green Book: Fivaz (D.) & Shikomba (S.) _A Reference Grammar of Oshindonga_. Second revised edition, Windhoek: Academy, (1986) 2003. The only comprehensive Oshindonga grammar in English, this pithy tome is ideal for the budding linguist, or the died-in-the-wool masochist.',
-          ],
-        },
-        { type: 'heading', text: 'Dictionaries' },
-        {
-          type: 'text',
-          text: 'Unfortunately, the easiest to find are for Oshindonga. But because the languages are so similar, they can still be useful for you, with a little help from your Kwanyama-speaking friends.',
-        },
-        {
-          type: 'list',
-          items: [
-            'The ELCIN Dictionaries: _English-Ndonga Dictionary_. Compiled by ELCIN Church Council Special Committees Resolution 292/92. Ondangwa: ELCIN Printing Press, 1996. Tirronen (T.) _Ndonga-English Dictionary_. Ondangwa: ELCIN, 1986. A bit outdated – most people don’t have drawing-rooms these days, for instance – but still the most comprehensive.',
-            'The Bilingual Dictionary: Viljoen (J.J.), Amakali (P.) & Namuandi (M.) _Oshindonga/English English/Oshindonga Embwiitya Dictionary_. Windhoek: Gamsberg Macmillan, (1984) 2001. A great resource for learners of both Oshindonga and English, this abridged dictionary contains most of the basic words you’ll need in everyday Oshikwanyama. Plus, it goes both ways, so you can look up both words you’ve heard and words you’d really like to know. There is also a short grammar reference in the front.',
-          ],
-        },
-        { type: 'heading', text: 'Grade School Texts' },
-        {
-          type: 'text',
-          text: 'These can often be found in school storerooms. Although they are all in Oshiwambo, they are easy enough to be useful for the intermediate and advanced students.',
-        },
-      ],
-    },
   ],
 };
+
+/**
+ * The end of chapter 12 in the book: other books about Oshiwambo. In the app it's on the About
+ * page, not a chapter.
+ */
+export const FURTHER_READING: Block[] = [
+  {
+    type: 'text',
+    text: 'There are actually quite a number of books out about Oshiwambo, although none of them with the sparkling wit of the present one. Listed below are those we found to be most useful and/or in print. Most can be purchased in The Bookstore in Oshakati. We frequently consulted these books as we wrote this guide.',
+  },
+  {
+    type: 'text',
+    text: 'This list dates from 2004, when the book was written.',
+  },
+  { type: 'heading', text: 'Grammars' },
+  {
+    type: 'list',
+    items: [
+      'The Yellow Book: Zimmerman (W.) & Hasheela (P.) _Oshikwanyama Grammar_. Windhoek: Gamsberg Macmillan, 1998. This slim volume has lots of useful, fascinating, and relatively readable information about the language and its grammar. However, as it was written more as a reference for linguists than a language guide, its organization does not always behoove beginning learners, and has been compared to a novel of the choose-your-own-adventure variety.',
+      'The Green Book: Fivaz (D.) & Shikomba (S.) _A Reference Grammar of Oshindonga_. Second revised edition, Windhoek: Academy, (1986) 2003. The only comprehensive Oshindonga grammar in English, this pithy tome is ideal for the budding linguist, or the died-in-the-wool masochist.',
+    ],
+  },
+  { type: 'heading', text: 'Dictionaries' },
+  {
+    type: 'text',
+    text: 'Unfortunately, the easiest to find are for Oshindonga. But because the languages are so similar, they can still be useful for you, with a little help from your Kwanyama-speaking friends.',
+  },
+  {
+    type: 'list',
+    items: [
+      'The ELCIN Dictionaries: _English-Ndonga Dictionary_. Compiled by ELCIN Church Council Special Committees Resolution 292/92. Ondangwa: ELCIN Printing Press, 1996. Tirronen (T.) _Ndonga-English Dictionary_. Ondangwa: ELCIN, 1986. A bit outdated – most people don’t have drawing-rooms these days, for instance – but still the most comprehensive.',
+      'The Bilingual Dictionary: Viljoen (J.J.), Amakali (P.) & Namuandi (M.) _Oshindonga/English English/Oshindonga Embwiitya Dictionary_. Windhoek: Gamsberg Macmillan, (1984) 2001. A great resource for learners of both Oshindonga and English, this abridged dictionary contains most of the basic words you’ll need in everyday Oshikwanyama. Plus, it goes both ways, so you can look up both words you’ve heard and words you’d really like to know. There is also a short grammar reference in the front.',
+    ],
+  },
+  { type: 'heading', text: 'Grade School Texts' },
+  {
+    type: 'text',
+    text: 'These can often be found in school storerooms. Although they are all in Oshiwambo, they are easy enough to be useful for the intermediate and advanced students.',
+  },
+];

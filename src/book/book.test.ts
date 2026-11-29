@@ -2,7 +2,7 @@
 // file shows up here rather than as a broken page.
 import { describe, expect, it } from 'vitest';
 import type { Question } from '../data';
-import { ALL, allBlocks, APPENDICES, chapterLabel, CHAPTERS, findChapter, findLesson, LESSONS, lessonLabel, lessonsOf, PROVERBS, WORDS, wordsFirst, type Block } from '.';
+import { ALL, allBlocks, FURTHER_READING, APPENDICES, chapterLabel, CHAPTERS, findChapter, findLesson, LESSONS, lessonLabel, lessonsOf, PROVERBS, WORDS, wordsFirst, type Block } from '.';
 import questions from './questions.json';
 import { REFERENCE } from './reference';
 
@@ -114,8 +114,10 @@ describe('the book', () => {
     ]);
     // A book chapter or appendix all in one part is named for its subject.
     expect(lessonsOf(findChapter('2')!).map((l) => [l.id, l.title])).toEqual([['4', 'Food, needs and polite requests']]);
-    expect(lessonsOf(findChapter('a')!).map((l) => [l.id, l.title])).toEqual([['46', 'In the classroom']]);
-    expect(lessonsOf(findChapter('d')!).map((l) => [l.id, l.title])).toEqual([['49', 'Grammar reference']]);
+    expect(lessonsOf(findChapter('a')!).map((l) => [l.id, l.title])).toEqual([['45', 'In the classroom']]);
+    expect(lessonsOf(findChapter('d')!).map((l) => [l.id, l.title])).toEqual([['48', 'Grammar reference']]);
+    // Further Reading is on the About page, not a chapter.
+    expect(LESSONS.map((l) => l.title)).not.toContain('Further Reading');
     expect(lessonLabel(findLesson('6')!)).toBe('Chapter 6');
     expect(findLesson('3.2')).toBeUndefined();
   });
@@ -150,8 +152,12 @@ describe('the book', () => {
     expect(findChapter('99')).toBeUndefined();
   });
 
-  it('has the grammar reference tables in shape', () => {
+  it('has the grammar reference tables and the further reading in shape', () => {
     for (const b of REFERENCE) expect(problems(b)).toEqual([]);
+    for (const b of FURTHER_READING) {
+      expect(problems(b)).toEqual([]);
+      expect(['text', 'heading', 'list']).toContain(b.type);
+    }
   });
 
   it('finds broken blocks', () => {

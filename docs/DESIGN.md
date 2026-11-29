@@ -16,14 +16,14 @@ framework), an offline PWA on GitHub Pages.
 ## Pages
 
 Addresses after `#` pick the page, so the back button works: `#/` (contents),
-`#/chapter/<n>` (1 to 49), `#/quiz/<n>`, `#/words`, `#/proverbs`, `#/settings`,
+`#/chapter/<n>` (1 to 48), `#/quiz/<n>`, `#/words`, `#/proverbs`, `#/settings`,
 `#/about`. Older addresses (`#/chapter/3/verbs`, `#/lesson/3.2`, `#/lesson/a`,
 `#/reference`) go to the matching chapter.
 
 - **Short chapters, numbered straight through**: each part of one of the book's chapters
   (its own material, and each Grammar Corner) is a chapter of its own, and so is each
-  appendix, numbered 1 to 49 in the book's order (Appendix D, the grammar reference, is
-  49). No page needs a list of what's in it.
+  appendix, numbered 1 to 48 in the book's order (Appendix D, the grammar reference, is
+  48; Further Reading is on the About page). No page needs a list of what's in it.
 - **Contents**: a top bar of icons only (search the words, Share, Settings, About), then
   the title, Oshikwanyama, over one list of every chapter (number, title, subtitle and best
   quiz score), then Proverbs. A chapter whose title doesn't say what
