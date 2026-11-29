@@ -1,7 +1,7 @@
 // The app: the book's contents, each chapter and its quiz, and the pages that gather things
 // from every chapter (Grammar Corners, words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { BOOK, findChapter, findLesson, GRAMMAR, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
+import { findChapter, findLesson, GRAMMAR, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
 import { grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpWords, wordsHtml } from './chapter';
 import { esc } from './html';
 import { QuizPage } from './quizPage';
@@ -38,7 +38,6 @@ function homeHtml(): string {
   <a class="btn secondary" href="${links.email}">Send an email</a>
 </div>
 <main class="page">
-  <p class="summary">A companion to <cite>${esc(BOOK.title)}</cite> by ${esc(BOOK.authors)}: the whole book in short chapters, with a quiz for each.</p>
   <h2 class="list-label">Chapters</h2>
   <ul class="cards">${LESSONS.map(lessonCard).join('')}</ul>
   <h2 class="list-label look-up">Look things up</h2>

@@ -35,7 +35,8 @@ describe('the contents', () => {
     saveScore('2', { correct: 8, total: 10 });
     stop = startApp(root());
     expect(document.title).toBe('Oshikwanyama');
-    expect(text('.summary')).toContain('Hai ti!');
+    // The book is introduced on the About page, not here.
+    expect($('.summary')).toBeNull();
     const cards = $$<HTMLAnchorElement>('.cards a');
     expect(cards).toHaveLength(LESSONS.length + 3);
     expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/chapter/1', '#/chapter/2', '#/chapter/3']);
