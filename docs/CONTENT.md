@@ -31,8 +31,8 @@ word list), since they may be dialect or the authors' choice.
   - "Iron" is marked (noun) and (verb) in chapter 10, where the book lists it twice.
   - Chapter 10's adjective prefixes that the book shows in italics are marked with *.
   - Chapter 9 gathers the Telling Time examples into a list after the text that gives them.
-  - Chapter 12's Further Reading is on the About page rather than a chapter, and notes that
-    the list dates from 2004.
+  - Chapter 12's Further Reading is replaced by our own list of Oshikwanyama books, on the
+    About page (the book's list was mostly Oshindonga books).
   - Chapter 6 exercise 2 has no instruction in the book, and none here.
   - Chapter 8 exercise 5 is a list rather than a table to fill in.
 - **Chapters**: each part of a chapter (its own material, and each Grammar Corner) is shown

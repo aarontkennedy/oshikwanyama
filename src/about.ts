@@ -31,7 +31,7 @@ const html = `
   connection.</p>
 
   <h2>Further reading</h2>
-  <p>From the book:</p>
+  <p>Books about Oshikwanyama:</p>
   ${FURTHER_READING.map(furtherHtml).join('\n  ')}
 
   <h2>Add it to your phone</h2>
