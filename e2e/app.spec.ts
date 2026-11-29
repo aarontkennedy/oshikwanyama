@@ -7,7 +7,7 @@ test('reads a chapter, goes on to the next, and takes its quiz to the end', asyn
   await expect(page.getByRole('heading', { name: 'Oshikwanyama' })).toBeVisible();
   await page.getByRole('link', { name: 'Verbs', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Verbs', level: 1 })).toBeVisible();
-  await expect(page.getByText('Chapter 6 · Grammar Corner')).toBeVisible();
+  await expect(page.getByText('Chapter 6', { exact: true })).toBeVisible();
   await page.getByRole('link', { name: 'Next: Chapter 7' }).click();
   await expect(page.getByRole('heading', { name: 'Practice and a song', level: 1 })).toBeVisible();
   await page.getByText('Practice: Exercise 1').click();

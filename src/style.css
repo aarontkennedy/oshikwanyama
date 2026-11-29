@@ -455,12 +455,6 @@ a {
   text-decoration: none;
 }
 
-.kicker {
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 .chapter h2,
 .reference h2 {
   margin: var(--space-4) 0 var(--space-2);

@@ -88,7 +88,7 @@ describe('a chapter', () => {
     stop = startApp(root());
     go('#/chapter/6');
     expect(document.title).toBe('Verbs - Oshikwanyama');
-    expect(text('.eyebrow')).toBe('Chapter 6 · Grammar Corner');
+    expect(text('.eyebrow')).toBe('Chapter 6');
     expect(text('h1')).toBe('Verbs');
     // Where it is in the book is behind the (i).
     const info = $<HTMLButtonElement>('[data-book-ref]');

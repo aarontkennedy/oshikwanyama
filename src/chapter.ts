@@ -112,7 +112,7 @@ export function lessonHtml(l: Lesson): string {
   return `${backLink('#/', 'Contents', info)}
 <main class="page chapter${l.grammar ? ' grammar' : ''}">
   <p class="book-ref" id="book-ref" hidden>${fromBook(l.chapter)}</p>
-  <p class="eyebrow">${lessonLabel(l)}${l.grammar ? ' · <span class="kicker">Grammar Corner</span>' : ''}</p>
+  <p class="eyebrow">${lessonLabel(l)}</p>
   <h1>${esc(l.title)}</h1>
   ${l.blocks.map(blockHtml).join('\n')}
   <nav class="pager" aria-label="Chapters">
