@@ -62,23 +62,16 @@ describe('the contents', () => {
     expect(cards.slice(-1).map((a) => a.getAttribute('href'))).toEqual(['#/proverbs']);
   });
 
-  it('keeps a Review button at the bottom, waiting until a chapter’s quiz is done', () => {
+  it('keeps a Review button at the bottom, once a chapter’s quiz is done', () => {
     stop = startApp(root());
-    const review = $<HTMLButtonElement>('.review-bar .btn');
-    expect(review.tagName).toBe('BUTTON');
-    expect(review.disabled).toBe(true);
-    expect(text('.review-bar .best')).toBe('Finish a chapter’s quiz to review it here');
-    // Last on the page, so it stays at the bottom of the screen.
-    expect($('main').lastElementChild!.classList.contains('review-bar')).toBe(true);
+    expect($('.review-bar')).toBeNull();
     saveScore('1', { correct: 7, total: 10 });
     go('#/about');
     go('#/');
     expect($('.review-bar a').getAttribute('href')).toBe('#/review');
-    expect(text('.review-bar .best')).toBe('Questions from the chapter you’ve finished');
-    saveScore('4', { correct: 3, total: 10 });
-    go('#/about');
-    go('#/');
-    expect(text('.review-bar .best')).toBe('Questions from the 2 chapters you’ve finished');
+    expect(text('.review-bar')).toBe('Review');
+    // Last on the page, so it stays at the bottom of the screen.
+    expect($('main').lastElementChild!.classList.contains('review-bar')).toBe(true);
   });
 
   it('opens the Review, or says there’s nothing to review yet', () => {

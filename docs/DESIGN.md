@@ -32,7 +32,7 @@ the matching chapter.
 - **Review**: a button kept at the bottom of the contents, like Start the quiz on a chapter.
   It asks ten questions drawn from every chapter whose quiz you've finished (their word
   lists, including any each borrows, grammar drills and hand-written questions), and saves
-  no score. Until a chapter's quiz is done it's greyed out, with a note saying why.
+  no score. It's hidden until a chapter's quiz is done.
 - **Chapter**: its number, title and subtitle (where it is in the book, "In Hai ti!: Owa dja peni?
   (page 13)", is behind the (i) in the top bar), then its blocks: word lists
   first (English, then Oshikwanyama in bold), then dialogues, grammar tables (a person's + and

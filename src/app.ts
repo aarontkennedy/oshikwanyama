@@ -50,15 +50,8 @@ function homeHtml(): string {
 /** The chapters whose quizzes are done, in order: what the Review asks about. */
 const finished = (): Lesson[] => LESSONS.filter((l) => bestScore(l.id));
 
-/** The Review button, kept at the bottom of the screen; it waits until a chapter's quiz is done. */
-function reviewBar(): string {
-  const n = finished().length;
-  return `<div class="quiz-bar review-bar">${
-    n
-      ? `<a class="btn" href="#/review">Review</a><p class="best">Questions from the ${n === 1 ? 'chapter' : `${n} chapters`} you’ve finished</p>`
-      : '<button type="button" class="btn" disabled>Review</button><p class="best">Finish a chapter’s quiz to review it here</p>'
-  }</div>`;
-}
+/** The Review button, kept at the bottom of the screen; there only once a chapter's quiz is done. */
+const reviewBar = (): string => (finished().length ? '<div class="quiz-bar review-bar"><a class="btn" href="#/review">Review</a></div>' : '');
 
 const nothingToReviewHtml = () => `${backLink('#/', 'Contents')}
 <main class="page">
