@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test';
 
 const noSideways = (page: import('@playwright/test').Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-test('reads a lesson, goes on to the next, and takes its quiz to the end', async ({ page }) => {
+test('reads a chapter, goes on to the next, and takes its quiz to the end', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Oshikwanyama' })).toBeVisible();
-  await page.locator('a[href="#/lesson/3.2"]').click();
+  await page.getByRole('link', { name: 'Verbs Grammar Corner', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Verbs', level: 1 })).toBeVisible();
-  await expect(page.getByText('Lesson 3.2 · Grammar Corner')).toBeVisible();
-  await page.getByRole('link', { name: 'Next: 3.3' }).click();
+  await expect(page.getByText('Chapter 6 · Grammar Corner')).toBeVisible();
+  await page.getByRole('link', { name: 'Next: Chapter 7' }).click();
   await expect(page.getByRole('heading', { name: 'Practice and a song', level: 1 })).toBeVisible();
   await page.getByText('Practice: Exercise 1').click();
   await expect(page.getByText('I will sleep.')).toBeVisible();
@@ -55,8 +55,8 @@ test('searches all the words', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'My family', level: 1 })).toBeVisible();
 });
 
-test('the quiz button stays on screen while a long lesson scrolls', async ({ page }) => {
-  await page.goto('./#/lesson/1.1');
+test('the quiz button stays on screen while a long chapter scrolls', async ({ page }) => {
+  await page.goto('./#/chapter/1');
   const button = page.getByRole('link', { name: 'Start the quiz' });
   await expect(button).toBeInViewport();
   await page.evaluate(() => window.scrollTo(0, 3000));

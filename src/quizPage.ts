@@ -1,5 +1,5 @@
-// A lesson's quiz, one question at a time: answer, Check, see if it was right, Next. At the
-// end, the score, saved if it's the lesson's best.
+// A chapter's quiz, one question at a time: answer, Check, see if it was right, Next. At the
+// end, the score, saved if it's the chapter's best.
 import { lessonLabel, type Lesson } from './book';
 import type { FillBlank, Matching, MultipleChoice, Ordering, Question } from './data';
 import { backLink, esc } from './html';
@@ -55,7 +55,7 @@ export class QuizPage {
     if (q.type === 'ordering') this.order = mixedUp(q.items, this.random);
     const n = this.questions.length;
     const hint = q.type === 'fill-blank' && q.hint.trim() ? `<p class="hint">Hint: ${esc(q.hint)}</p>` : '';
-    this.root.innerHTML = `${backLink(`#/lesson/${this.lesson.id}`, lessonLabel(this.lesson))}
+    this.root.innerHTML = `${backLink(`#/chapter/${this.lesson.id}`, lessonLabel(this.lesson))}
 <main class="page quiz">
   <p class="eyebrow">Quiz: ${esc(this.lesson.title)}</p>
   <p class="progress-text">Question ${this.index + 1} of ${n}</p>
@@ -276,15 +276,15 @@ export class QuizPage {
     const before = bestScore(this.lesson.id);
     const best = saveScore(this.lesson.id, { correct: this.right, total });
     const message =
-      this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : 'Look over the lesson and try again.';
-    this.root.innerHTML = `${backLink(`#/lesson/${this.lesson.id}`, lessonLabel(this.lesson))}
+      this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : 'Look over the chapter and try again.';
+    this.root.innerHTML = `${backLink(`#/chapter/${this.lesson.id}`, lessonLabel(this.lesson))}
 <main class="page quiz done">
   <p class="eyebrow">Quiz: ${esc(this.lesson.title)}</p>
   <h1>You got ${this.right} of ${total} right</h1>
   <p class="summary">${message}${best && before ? ' That’s your best score yet.' : ''}</p>
   <div class="stack">
     <button type="button" class="btn wide" data-again>Try again</button>
-    <a class="btn wide secondary" href="#/lesson/${this.lesson.id}">Back to the lesson</a>
+    <a class="btn wide secondary" href="#/chapter/${this.lesson.id}">Back to the chapter</a>
     <a class="btn wide secondary" href="#/">Contents</a>
   </div>
 </main>`;

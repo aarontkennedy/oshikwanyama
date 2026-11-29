@@ -375,8 +375,7 @@ a {
   flex: none;
   display: grid;
   place-items: center;
-  /* Wide enough for "12.4", so every lesson number lines up. */
-  width: 3.4em;
+  width: var(--tap);
   height: var(--tap);
   border-radius: var(--radius-pill);
   background: var(--tint);
@@ -406,25 +405,11 @@ a {
   font-weight: 600;
 }
 
-/* A book chapter's heading over its lessons: "Chapter 3: Owa dja peni?", then its subject. */
-.chapter-label {
-  margin-top: var(--space-5);
-  color: var(--text);
-  font-size: var(--text-md);
-}
-
-.chapter-label .chapter-sub {
-  display: block;
-  color: var(--muted);
-  font-size: var(--text-sm);
-  font-weight: 400;
-}
-
 .look-up {
   margin-top: var(--space-5);
 }
 
-/* --- A lesson --- */
+/* --- A chapter --- */
 
 .eyebrow {
   margin: 0 0 var(--space-1);

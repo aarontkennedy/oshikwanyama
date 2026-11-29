@@ -1,8 +1,8 @@
-// The app: the book's contents, each lesson and its quiz, and the pages that gather things
-// from every lesson (Grammar Corners, words, proverbs). Pages are picked by the address after
+// The app: the book's contents, each chapter and its quiz, and the pages that gather things
+// from every chapter (Grammar Corners, words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { APPENDICES, BOOK, CHAPTERS, findChapter, findLesson, GRAMMAR, lessonsOf, PROVERBS, WORDS, type Chapter, type Lesson } from './book';
-import { chapterHeading, grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpWords, wordsHtml } from './chapter';
+import { BOOK, findChapter, findLesson, GRAMMAR, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
+import { grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpWords, wordsHtml } from './chapter';
 import { esc } from './html';
 import { QuizPage } from './quizPage';
 import { bestScore } from './progress';
@@ -13,16 +13,14 @@ import { getAppearance, setAppearance, type Appearance } from './theme';
 
 const lessonCard = (l: Lesson) => {
   const best = bestScore(l.id);
-  return `<li><a class="card link-card" href="#/lesson/${l.id}">
-    <span class="card-num" aria-hidden="true">${l.id.toUpperCase()}</span>
+  return `<li><a class="card link-card" href="#/chapter/${l.id}">
+    <span class="card-num" aria-hidden="true">${l.id}</span>
     <span class="card-text"><span class="card-title">${esc(l.title)}</span>${l.grammar ? '<span class="card-sub">Grammar Corner</span>' : ''}${
       best ? `<span class="card-best">Best quiz score: ${best.correct} of ${best.total}</span>` : ''
     }</span>
   </a></li>`;
 };
 
-/** A book chapter's lessons, under its title. */
-const chapterGroup = (c: Chapter) => `<section class="chapter-group">${chapterHeading(c)}<ul class="cards">${lessonsOf(c).map(lessonCard).join('')}</ul></section>`;
 
 const moreCard = (href: string, titleText: string, sub: string) =>
   `<li><a class="card link-card" href="${href}"><span class="card-text"><span class="card-title">${titleText}</span><span class="card-sub">${sub}</span></span></a></li>`;
@@ -40,8 +38,9 @@ function homeHtml(): string {
   <a class="btn secondary" href="${links.email}">Send an email</a>
 </div>
 <main class="page">
-  <p class="summary">A companion to <cite>${esc(BOOK.title)}</cite> by ${esc(BOOK.authors)}: the whole book in short lessons, with a quiz for each.</p>
-  ${[...CHAPTERS, ...APPENDICES].map(chapterGroup).join('')}
+  <p class="summary">A companion to <cite>${esc(BOOK.title)}</cite> by ${esc(BOOK.authors)}: the whole book in short chapters, with a quiz for each.</p>
+  <h2 class="list-label">Chapters</h2>
+  <ul class="cards">${LESSONS.map(lessonCard).join('')}</ul>
   <h2 class="list-label look-up">Look things up</h2>
   <ul class="cards">
     ${moreCard('#/grammar', 'Grammar Corners', `${GRAMMAR.length} short grammar lessons, and the reference tables`)}
@@ -93,20 +92,32 @@ function showSettings(root: HTMLElement): void {
   );
 }
 
+/**
+ * Where an older address now goes: #/chapter/3/verbs (a part of the book's chapter 3) and
+ * #/lesson/3.2 or #/lesson/a (from when the book's numbering was kept).
+ */
+function movedTo(hash: string): Lesson | undefined {
+  const [, book, slug] = /^#\/chapter\/([a-z0-9]+)\/([\w-]+)$/.exec(hash) ?? [];
+  if (book) {
+    const from = findChapter(book);
+    return from && lessonsOf(from).find((l) => l.slug === slug);
+  }
+  const [, chapter, part] = /^#\/lesson\/([a-z0-9]+)(?:\.(\d+))?$/.exec(hash) ?? [];
+  const from = chapter ? findChapter(chapter) : undefined;
+  return from ? lessonsOf(from)[Number(part ?? 1) - 1] : undefined;
+}
+
 /** Shows the page for the current address, and follows changes to it. */
 export function startApp(root: HTMLElement): () => void {
   const show = () => {
-    // Addresses from before the chapters were split into lessons: #/chapter/3/verbs.
-    const [, oldId, oldPart] = /^#\/chapter\/([a-z0-9]+)(?:\/([\w-]+))?$/.exec(location.hash) ?? [];
-    const old = oldId ? findChapter(oldId) : undefined;
-    if (old) {
-      const lessons = lessonsOf(old);
-      location.replace(`#/lesson/${(lessons.find((l) => l.slug === oldPart) ?? lessons[0]).id}`);
+    const moved = movedTo(location.hash);
+    if (moved) {
+      location.replace(`#/chapter/${moved.id}`);
       return;
     }
-    const [, page, id] = /^#\/(lesson|quiz)\/([a-z0-9.]+)$/.exec(location.hash) ?? [];
+    const [, page, id] = /^#\/(chapter|quiz)\/(\d+)$/.exec(location.hash) ?? [];
     const lesson = page ? findLesson(id) : undefined;
-    if (lesson && page === 'lesson') {
+    if (lesson && page === 'chapter') {
       document.title = `${lesson.title} - Oshikwanyama`;
       root.innerHTML = lessonHtml(lesson);
     } else if (lesson) {

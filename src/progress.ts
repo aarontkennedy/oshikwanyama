@@ -1,6 +1,7 @@
 // Each chapter’s best quiz score, saved on this phone only.
 
-export const PROGRESS_KEY = 'oshikwanyama:best';
+// Renamed when the chapters were renumbered, so old scores don't land on the wrong chapter.
+export const PROGRESS_KEY = 'oshikwanyama:scores';
 
 export interface Score {
   correct: number;

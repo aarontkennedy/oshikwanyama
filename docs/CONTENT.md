@@ -34,20 +34,22 @@ word list), since they may be dialect or the authors' choice.
   - Chapter 12's Further Reading notes that the list dates from 2004.
   - Chapter 6 exercise 2 has no instruction in the book, and none here.
   - Chapter 8 exercise 5 is a list rather than a table to fill in.
-- **Lessons**: each part of a chapter (its own material, and each Grammar Corner) is shown
-  as a lesson of its own, numbered by chapter (3.1, 3.2, ...), and lesson titles are the
-  app's (from the book's section titles, or a chapter's English summary).
-- **Order within a lesson**: word lists come before the dialogues, readings and examples that
+- **Chapters**: each part of a chapter (its own material, and each Grammar Corner) is shown
+  as a chapter of its own, and so is each appendix, numbered 1 to 48 in the book's order.
+  Each says which of the book's chapters it comes from. Their titles are the app's (from the
+  book's section titles, or a chapter's English summary).
+- **Order within a chapter**: word lists come before the dialogues, readings and examples that
   use them; everything else keeps the book's order. So:
+  The book's chapter numbers are used here.
   - Chapter 1 (Greetings), 4 (Cooking oshifima), 5 (My family), 6 (At the shop) and 7 (In a
     taxi) show their word lists before the dialogue or reading.
-  - Chapter 3's list of phrases from the dialogue comes before the dialogue, in lesson 3.1;
-    the exercises, song and tips after the Grammar Corner are lesson 3.3, "Practice and a
+  - Chapter 3's list of phrases from the dialogue comes before the dialogue; the exercises,
+    song and tips after its Grammar Corner are a chapter of their own, "Practice and a
     song".
   - Chapter 8's Object Pronouns starts with the personal object pronouns and the sentence
     that introduces them.
   - Chapter 10's Adjectives starts with the list of common adjectives and its sentence.
-  - Chapter 9's national holidays, after Telling Time in the book, are a lesson of their own,
+  - Chapter 9's national holidays, after Telling Time in the book, are a chapter of their own,
     "Holidays".
 - **English summaries** of each chapter's title (such as "Greetings" for *Wa lele po?*) are
   the app's.

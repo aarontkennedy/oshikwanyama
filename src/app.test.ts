@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startApp } from './app';
-import { ALL, findLesson, GRAMMAR, LESSONS, PROVERBS, WORDS } from './book';
+import { findLesson, GRAMMAR, LESSONS, PROVERBS, WORDS } from './book';
 import { blockHtml } from './chapter';
 import type { Question } from './data';
 import { QuizPage } from './quizPage';
@@ -31,22 +31,22 @@ afterEach(() => {
 });
 
 describe('the contents', () => {
-  it('lists every lesson under its book chapter, the look-up pages, and best scores', () => {
-    saveScore('1.2', { correct: 8, total: 10 });
+  it('lists every chapter, numbered from 1, then the look-up pages, with best scores', () => {
+    saveScore('2', { correct: 8, total: 10 });
     stop = startApp(root());
     expect(document.title).toBe('Oshikwanyama');
     expect(text('.summary')).toContain('Hai ti!');
-    expect($$('.chapter-group')).toHaveLength(ALL.length);
-    expect(text('.chapter-label')).toBe('Chapter 1: Wa lele po?Greetings');
-    expect($('.chapter-label [lang="kj"]').textContent).toBe('Wa lele po?');
     const cards = $$<HTMLAnchorElement>('.cards a');
     expect(cards).toHaveLength(LESSONS.length + 3);
-    expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/lesson/1.1', '#/lesson/1.2', '#/lesson/1.3']);
+    expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/chapter/1', '#/chapter/2', '#/chapter/3']);
+    expect(cards.slice(0, LESSONS.length).map((a) => a.querySelector('.card-num')!.textContent)).toEqual(LESSONS.map((_, i) => String(i + 1)));
+    // The appendices are chapters like the rest.
+    expect(cards[LESSONS.length - 3].textContent).toContain('In the classroom');
     expect(cards[0].textContent).toContain('Greetings');
     expect(cards[1].querySelector('.card-sub')!.textContent).toBe('Grammar Corner');
     expect(cards[0].querySelector('.card-sub')).toBeNull();
     expect(cards[1].querySelector('.card-best')!.textContent).toBe('Best quiz score: 8 of 10');
-    expect(cards[3].getAttribute('href')).toBe('#/lesson/2');
+    expect(cards[3].getAttribute('href')).toBe('#/chapter/4');
     expect(cards[3].textContent).toContain('Food, needs and polite requests');
     expect(cards.slice(-3).map((a) => a.getAttribute('href'))).toEqual(['#/grammar', '#/words', '#/proverbs']);
   });
@@ -70,54 +70,61 @@ describe('the contents', () => {
 
   it('goes back to the contents for an address it doesn’t know', () => {
     stop = startApp(root());
+    go('#/chapter/99');
+    expect(document.title).toBe('Oshikwanyama');
     go('#/lesson/99');
     expect(document.title).toBe('Oshikwanyama');
-    go('#/chapter/99');
+    go('#/chapter/99/verbs');
     expect(document.title).toBe('Oshikwanyama');
     go('#/nowhere');
     expect($$('.cards a')).toHaveLength(LESSONS.length + 3);
   });
 });
 
-describe('a lesson', () => {
-  it('shows one part of a book chapter, with a quiz button and the lessons either side', () => {
+describe('a chapter', () => {
+  it('shows one part of the book, where it is in the book, a quiz button and the chapters either side', () => {
     stop = startApp(root());
-    go('#/lesson/3.2');
+    go('#/chapter/6');
     expect(document.title).toBe('Verbs - Oshikwanyama');
-    expect(text('.eyebrow')).toBe('Lesson 3.2 · Grammar Corner');
+    expect(text('.eyebrow')).toBe('Chapter 6 · Grammar Corner');
     expect(text('h1')).toBe('Verbs');
     expect(text('.summary')).toBe('In chapter 3 of the book (page 13): Owa dja peni?');
-    expect($$('.pager a').map((a) => a.textContent)).toEqual(['Back: 3.1', 'Next: 3.3']);
+    expect($$('.pager a').map((a) => a.textContent)).toEqual(['Back', 'Next']);
+    expect($$('.pager a').map((a) => a.getAttribute('aria-label'))).toEqual(['Back: Chapter 5', 'Next: Chapter 7']);
     expect($('.summary [lang="kj"]').textContent).toBe('Owa dja peni?');
     expect($('.toc')).toBeNull();
-    expect($('.quiz-bar a').getAttribute('href')).toBe('#/quiz/3.2');
+    expect($('.quiz-bar a').getAttribute('href')).toBe('#/quiz/6');
     expect($('.best')).toBeNull();
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/lesson/3.1', '#/lesson/3.3']);
-    go('#/lesson/3.1');
-    expect(text('.eyebrow')).toBe('Lesson 3.1');
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/5', '#/chapter/7']);
+    go('#/chapter/5');
+    expect(text('.eyebrow')).toBe('Chapter 5');
   });
 
   it('puts the word lists before the dialogues that use them', () => {
     stop = startApp(root());
-    go('#/lesson/1.1');
+    go('#/chapter/1');
     const kinds = $$('main > table.vocab, main > dl.dialogue').map((el) => el.tagName);
     expect(kinds[0]).toBe('TABLE');
     expect(kinds).toContain('DL');
   });
 
-  it('sends addresses from before the lessons to the right lesson', async () => {
+  it('sends older addresses to the right chapter', async () => {
     stop = startApp(root());
     go('#/chapter/3/verbs');
-    await vi.waitFor(() => expect(location.hash).toBe('#/lesson/3.2'));
-    go('#/chapter/3');
-    await vi.waitFor(() => expect(location.hash).toBe('#/lesson/3.1'));
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/6'));
+    go('#/lesson/3.3');
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/7'));
+    go('#/lesson/2');
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/4'));
+    go('#/lesson/a');
+    await vi.waitFor(() => expect(location.hash).toBe('#/chapter/46'));
     go('#/chapter/3/gone');
-    await vi.waitFor(() => expect(location.hash).toBe('#/lesson/3.1'));
+    await vi.waitFor(() => expect(document.title).toBe('Oshikwanyama'));
   });
 
   it('joins a person’s + and − rows in the concord tables', () => {
     stop = startApp(root());
-    go('#/lesson/3.2');
+    go('#/chapter/6');
     const table = $('table.grid');
     expect(table.querySelectorAll('tbody tr')).toHaveLength(12);
     const ame = table.querySelector('tbody th')!;
@@ -127,16 +134,17 @@ describe('a lesson', () => {
     expect(table.querySelectorAll('tbody tr')[1].querySelector('.sign')!.getAttribute('aria-label')).toBe('Not');
   });
 
-  it('shows the best quiz score, and no back link on the first lesson', () => {
-    saveScore('1.1', { correct: 4, total: 5 });
+  it('shows the best quiz score, and no back link on the first chapter', () => {
+    saveScore('1', { correct: 4, total: 5 });
     stop = startApp(root());
-    go('#/lesson/1.1');
+    go('#/chapter/1');
     expect(text('.best')).toBe('Best score: 4 of 5');
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/lesson/1.2']);
-    go('#/lesson/c');
-    expect(text('.eyebrow')).toBe('Appendix C');
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/lesson/b']);
-    expect(text('.pager a')).toBe('Back: Appendix B');
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
+    go('#/chapter/48');
+    expect(text('.eyebrow')).toBe('Chapter 48');
+    expect(text('.summary')).toBe('In appendix C of the book (page 83): Efe nge!');
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/47']);
+    expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 47');
   });
 
   it('draws every kind of block', () => {
@@ -179,8 +187,8 @@ describe('the look-up pages', () => {
     go('#/grammar');
     expect(document.title).toBe('Grammar Corners - Oshikwanyama');
     expect($$('.link-row')).toHaveLength(GRAMMAR.length);
-    expect($('.link-row').getAttribute('href')).toBe('#/lesson/1.2');
-    expect(text('.link-row')).toBe('1.2: Personal Pronouns');
+    expect($('.link-row').getAttribute('href')).toBe('#/chapter/2');
+    expect(text('.link-row')).toBe('Chapter 2: Personal Pronouns');
     go('#/reference');
     expect(document.title).toBe('Grammar reference - Oshikwanyama');
     expect($$('table.grid').length).toBe(5);
@@ -200,17 +208,17 @@ describe('the look-up pages', () => {
     input.value = 'grandmother';
     input.dispatchEvent(new Event('input'));
     expect(text('[data-count]')).toBe('1 match');
-    expect(shown()[0].querySelector('a')!.getAttribute('href')).toBe('#/lesson/5.1');
-    expect(shown()[0].querySelector('.w-where')!.textContent).toBe('Lesson 5.1');
+    expect(shown()[0].querySelector('a')!.getAttribute('href')).toBe('#/chapter/13');
+    expect(shown()[0].querySelector('.w-where')!.textContent).toBe('Chapter 13');
   });
 
-  it('lists every proverb with its lesson', () => {
+  it('lists every proverb with its chapter', () => {
     stop = startApp(root());
     go('#/proverbs');
     expect($$('.proverbs li')).toHaveLength(PROVERBS.length);
     expect(text('.proverb-text')).toBe(PROVERBS[0].oshikwanyama);
-    expect($('.where').getAttribute('href')).toBe('#/lesson/1.1');
-    expect(text('.where')).toBe('Lesson 1.1: Greetings');
+    expect($('.where').getAttribute('href')).toBe('#/chapter/1');
+    expect(text('.where')).toBe('Chapter 1: Greetings');
   });
 });
 
@@ -247,17 +255,17 @@ describe('a quiz', () => {
   };
   const order: Question = { type: 'ordering', prompt: '', items: ['Imwe', 'Mbali', 'Nhatu'] };
 
-  const quiz = (questions: Question[]) => new QuizPage(root(), findLesson('2')!, Math.random, questions);
+  const quiz = (questions: Question[]) => new QuizPage(root(), findLesson('4')!, Math.random, questions);
   const action = () => $<HTMLButtonElement>('[data-action]');
 
-  it('starts from the lesson, and comes back to it', () => {
+  it('starts from the chapter, and comes back to it', () => {
     stop = startApp(root());
-    go('#/quiz/2');
+    go('#/quiz/4');
     expect(document.title).toBe('Quiz: Food, needs and polite requests - Oshikwanyama');
     expect(text('.eyebrow')).toBe('Quiz: Food, needs and polite requests');
     expect(text('.progress-text')).toBe('Question 1 of 10');
-    expect($('.back').getAttribute('href')).toBe('#/lesson/2');
-    expect(text('.back')).toBe('Lesson 2');
+    expect($('.back').getAttribute('href')).toBe('#/chapter/4');
+    expect(text('.back')).toBe('Chapter 4');
   });
 
   it('marks multiple choice, showing the right answer and why', () => {
@@ -281,8 +289,8 @@ describe('a quiz', () => {
     expect(action().textContent).toBe('See your score');
     action().click();
     expect(text('h1')).toBe('You got 1 of 2 right');
-    expect(bestScore('2')).toEqual({ correct: 1, total: 2 });
-    expect($('.stack a').getAttribute('href')).toBe('#/lesson/2');
+    expect(bestScore('4')).toEqual({ correct: 1, total: 2 });
+    expect($('.stack a').getAttribute('href')).toBe('#/chapter/4');
   });
 
   it('marks typed answers loosely, with Enter to check', () => {
@@ -361,7 +369,7 @@ describe('a quiz', () => {
   });
 
   it('cheers a perfect score, notes a new best, and starts again', () => {
-    saveScore('2', { correct: 0, total: 1 });
+    saveScore('4', { correct: 0, total: 1 });
     quiz([choice]);
     click('[data-option="0"]');
     action().click();
@@ -371,7 +379,7 @@ describe('a quiz', () => {
     expect(text('.progress-text')).toBe('Question 1 of 1');
   });
 
-  it('suggests another look at the lesson after a low score', () => {
+  it('suggests another look at the chapter after a low score', () => {
     quiz([choice, choice, choice, choice]);
     for (let i = 0; i < 4; i++) {
       click(`[data-option="${i < 3 ? 0 : 1}"]`);
@@ -383,6 +391,6 @@ describe('a quiz', () => {
     click('[data-option="1"]');
     action().click();
     action().click();
-    expect(text('.summary')).toBe('Look over the lesson and try again.');
+    expect(text('.summary')).toBe('Look over the chapter and try again.');
   });
 });

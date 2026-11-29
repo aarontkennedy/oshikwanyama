@@ -88,9 +88,9 @@ describe('the book', () => {
     }
   });
 
-  it('keeps the hand-written questions, each in a lesson', () => {
+  it('keeps the hand-written questions, each in a chapter', () => {
     const all = questions as Record<string, Question[]>;
-    expect(Object.keys(all).sort()).toEqual(['1.1', '1.2', '1.3', '2']);
+    expect(Object.keys(all)).toEqual(['1', '2', '3', '4']);
     for (const [id, qs] of Object.entries(all)) {
       expect(findLesson(id)?.questions, id).toHaveLength(qs.length);
       for (const q of qs) expect(questionProblems(q), q.prompt).toEqual([]);
@@ -106,20 +106,19 @@ describe('the book', () => {
     expect(PROVERBS.length).toBe(20);
   });
 
-  it('makes each part of a chapter a lesson', () => {
+  it('makes each part of the book a chapter, numbered from 1, appendices included', () => {
     expect(LESSONS.length).toBe(ALL.reduce((n, c) => n + c.parts.length, 0));
-    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length);
+    expect(LESSONS.map((l) => l.id)).toEqual(LESSONS.map((_, i) => String(i + 1)));
     expect(lessonsOf(findChapter('3')!).map((l) => [l.id, l.title, l.grammar])).toEqual([
-      ['3.1', 'Meeting someone', false],
-      ['3.2', 'Verbs', true],
-      ['3.3', 'Practice and a song', false],
+      ['5', 'Meeting someone', false],
+      ['6', 'Verbs', true],
+      ['7', 'Practice and a song', false],
     ]);
-    // A chapter all in one part is one lesson, named for its subject.
-    expect(lessonsOf(findChapter('2')!).map((l) => [l.id, l.title])).toEqual([['2', 'Food, needs and polite requests']]);
-    expect(lessonLabel(findLesson('3.2')!)).toBe('Lesson 3.2');
-    expect(lessonLabel(findLesson('2')!)).toBe('Lesson 2');
-    expect(lessonLabel(findLesson('a')!)).toBe('Appendix A');
-    expect(findLesson('3')).toBeUndefined();
+    // A book chapter or appendix all in one part is named for its subject.
+    expect(lessonsOf(findChapter('2')!).map((l) => [l.id, l.title])).toEqual([['4', 'Food, needs and polite requests']]);
+    expect(lessonsOf(findChapter('a')!).map((l) => [l.id, l.title])).toEqual([['46', 'In the classroom']]);
+    expect(lessonLabel(findLesson('6')!)).toBe('Chapter 6');
+    expect(findLesson('3.2')).toBeUndefined();
   });
 
   it.each(LESSONS.map((l) => [lessonLabel(l), l] as const))('%s has its word lists before its dialogues, readings and examples', (_, lesson) => {

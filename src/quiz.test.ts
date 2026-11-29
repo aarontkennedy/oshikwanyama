@@ -41,22 +41,22 @@ describe('marking typed answers', () => {
 
 describe('what a quiz is made of', () => {
   it('takes word list rows, leaving out the ones with blanks', () => {
-    const words = quizWords(findLesson('3.1')!);
+    const words = quizWords(findLesson('5')!);
     expect(words).toContainEqual(['Where are you from?', 'Owa dja peni?']);
     expect(words.some(([en]) => en.includes('...'))).toBe(false);
   });
 
   it('leaves out word lists marked not for quizzing', () => {
-    expect(quizWords(findLesson('4.4')!)).not.toContainEqual(['To sing', 'Okwiimba']);
+    expect(quizWords(findLesson('11')!)).not.toContainEqual(['To sing', 'Okwiimba']);
   });
 
   it('drills the grammar tables, cell by cell', () => {
-    const drills = quizDrills(findLesson('3.2')!);
+    const drills = quizDrills(findLesson('6')!);
     expect(drills).toContainEqual(expect.objectContaining({ prompt: 'Subject Concords for Active Verbs: Ame (positive), Past', answer: 'Onda' }));
     expect(drills).toContainEqual(expect.objectContaining({ prompt: 'Subject Concords for Stative Verbs: Vo (negative), Present', answer: 'Kave' }));
     // Footnote marks aren't answers.
     expect(drills.some((d) => d.answer.includes('*'))).toBe(false);
-    expect(quizDrills(findLesson('1.1')!)).toEqual([]);
+    expect(quizDrills(findLesson('1')!)).toEqual([]);
   });
 });
 
@@ -84,29 +84,29 @@ describe('every quiz', () => {
 
   it('mixes hand-written questions, a matching question, drills and typed answers', () => {
     const kinds = (qs: Question[]) => new Set(qs.map((q) => (q.instruction ?? q.type).toString()));
-    const ch3 = kinds(quizQuestions(findLesson('3.2')!, seeded()));
+    const ch3 = kinds(quizQuestions(findLesson('6')!, seeded()));
     expect(ch3).toContain('matching');
     expect(ch3).toContain('Choose the form');
     expect(ch3).toContain('Type it in Oshikwanyama');
-    const ch1 = quizQuestions(findLesson('1.1')!, seeded());
+    const ch1 = quizQuestions(findLesson('1')!, seeded());
     expect(ch1.filter((q) => !q.instruction && q.type !== 'matching').length).toBeGreaterThan(0);
   });
 
-  it('borrows the words of the lessons just before when a lesson has few of its own', () => {
-    const verbs = findLesson('3.2')!;
+  it('borrows the words of the chapters just before when a chapter has few of its own', () => {
+    const verbs = findLesson('6')!;
     expect(quizWords(verbs)).toEqual([]);
     const asked = quizQuestions(verbs, seeded()).flatMap((q) =>
       q.type === 'matching' ? q.pairs.flatMap((p) => [p.English, p.Oshikwanyama]) : q.type === 'fill-blank' ? [q.prompt] : [],
     );
-    // Lesson 3.1's phrases, then lesson 2's: never words from further back, like chapter 1's.
-    const nearest = [...quizWords(findLesson('3.1')!), ...quizWords(findLesson('2')!)].flat();
+    // Chapter 5's phrases, then chapter 4's: never words from further back, like chapter 1's.
+    const nearest = [...quizWords(findLesson('5')!), ...quizWords(findLesson('4')!)].flat();
     expect(asked.length).toBeGreaterThan(0);
     for (const w of asked) expect(nearest).toContain(w);
-    expect(quizQuestions(findLesson('12.3')!, seeded())).toHaveLength(QUIZ_LENGTH);
+    expect(quizQuestions(findLesson('44')!, seeded())).toHaveLength(QUIZ_LENGTH);
   });
 });
 
-describe('a lesson with little in it', () => {
+describe('a chapter with little in it', () => {
   // Not in the book: two words, and a drill table too small for wrong options.
   const tiny: Lesson = {
     id: 'z',

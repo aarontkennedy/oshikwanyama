@@ -1,5 +1,5 @@
-// The book's pages: a lesson (its blocks, then its quiz button), and the pages that gather
-// things from every lesson (Grammar Corners, all the words, the proverbs, and the grammar
+// The book's pages: a chapter (its blocks, then its quiz button), and the pages that gather
+// things from every chapter (Grammar Corners, all the words, the proverbs, and the grammar
 // reference).
 import { chapterLabel, GRAMMAR, LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
 import { REFERENCE } from './book/reference';
@@ -96,11 +96,9 @@ export function blockHtml(b: Block): string {
   }
 }
 
-/** Where a lesson is in the book: "In chapter 3 of the book (page 13): Owa dja peni?". */
-export const fromBook = (c: Chapter): string => `In ${chapterLabel(c).toLowerCase()} of the book (page ${c.page}): ${osh(c.title, 'span')}`;
+/** Where a chapter is in the book: "In chapter 3 of the book (page 13): Owa dja peni?". */
+export const fromBook = (c: Chapter): string => `In ${chapterLabel(c).replace(/^\w/, (ch) => ch.toLowerCase())} of the book (page ${c.page}): ${osh(c.title, 'span')}`;
 
-/** A lesson's number for the Back and Next buttons: "3.1", or "Appendix A". */
-const shortLabel = (l: Lesson): string => (/^\d/.test(l.id) ? l.id : lessonLabel(l));
 
 export function lessonHtml(l: Lesson): string {
   const best = bestScore(l.id);
@@ -114,9 +112,9 @@ export function lessonHtml(l: Lesson): string {
   <h1>${esc(l.title)}</h1>
   <p class="summary">${fromBook(l.chapter)}</p>
   ${l.blocks.map(blockHtml).join('\n')}
-  <nav class="pager" aria-label="Lessons">
-    ${prev ? `<a class="btn secondary" href="#/lesson/${prev.id}">Back: ${shortLabel(prev)}</a>` : '<span></span>'}
-    ${next ? `<a class="btn secondary" href="#/lesson/${next.id}">Next: ${shortLabel(next)}</a>` : '<span></span>'}
+  <nav class="pager" aria-label="Chapters">
+    ${prev ? `<a class="btn secondary" href="#/chapter/${prev.id}" aria-label="Back: ${lessonLabel(prev)}">Back</a>` : '<span></span>'}
+    ${next ? `<a class="btn secondary" href="#/chapter/${next.id}" aria-label="Next: ${lessonLabel(next)}">Next</a>` : '<span></span>'}
   </nav>
   ${
     canQuiz
@@ -129,12 +127,7 @@ export function lessonHtml(l: Lesson): string {
 </main>`;
 }
 
-/** A book chapter's heading in a list of lessons: "Chapter 3: Owa dja peni?". */
-export const chapterHeading = (c: Chapter): string =>
-  `<h2 class="list-label chapter-label">${chapterLabel(c)}: ${osh(c.title, 'span')}<span class="chapter-sub">${esc(c.english)}</span></h2>`;
-
 export function grammarHtml(): string {
-  let last: Chapter | undefined;
   return `${backLink('#/', 'Contents')}
 <main class="page">
   <h1>Grammar Corners</h1>
@@ -142,11 +135,7 @@ export function grammarHtml(): string {
   <ul class="cards">
     <li><a class="card link-card" href="#/reference"><span class="card-text"><span class="card-title">Grammar reference</span><span class="card-sub">Appendix D: every table on one page</span></span></a></li>
   </ul>
-  ${GRAMMAR.map((l) => {
-    const heading = l.chapter !== last ? `${last ? '</ul>' : ''}${chapterHeading(l.chapter)}<ul class="links">` : '';
-    last = l.chapter;
-    return `${heading}<li><a class="link-row" href="#/lesson/${l.id}">${esc(l.id)}: ${esc(l.title)}</a></li>`;
-  }).join('')}</ul>
+  <ul class="links">${GRAMMAR.map((l) => `<li><a class="link-row" href="#/chapter/${l.id}">${lessonLabel(l)}: ${esc(l.title)}</a></li>`).join('')}</ul>
 </main>`;
 }
 
@@ -169,7 +158,7 @@ export function wordsHtml(): string {
   <p class="note" data-count aria-live="polite"></p>
   <ul class="word-list" data-words>${WORDS.map(
     ({ pair: [en, os], lesson }) =>
-      `<li data-key="${esc(normalize(`${en} ${os}`))}"><a href="#/lesson/${lesson.id}"><span class="w-os" lang="kj">${esc(os)}</span><span class="w-en">${esc(en)}</span><span class="w-where">${lessonLabel(lesson)}</span></a></li>`,
+      `<li data-key="${esc(normalize(`${en} ${os}`))}"><a href="#/chapter/${lesson.id}"><span class="w-os" lang="kj">${esc(os)}</span><span class="w-en">${esc(en)}</span><span class="w-where">${lessonLabel(lesson)}</span></a></li>`,
   ).join('')}</ul>
 </main>`;
 }
@@ -195,13 +184,13 @@ export function proverbsHtml(): string {
   return `${backLink('#/', 'Contents')}
 <main class="page">
   <h1>Omukwanyama ta ti</h1>
-  <p class="summary">The proverbs from every lesson: what they say, and what they mean.</p>
+  <p class="summary">The proverbs from every chapter: what they say, and what they mean.</p>
   <ul class="proverbs">${PROVERBS.map(
     (p) => `<li class="card">
     ${osh(p.oshikwanyama, 'p', 'proverb-text')}
     <p class="translation">${esc(p.english)}</p>
     <p class="explanation">(${esc(p.meaning)})</p>
-    <a class="where" href="#/lesson/${p.lesson.id}">${lessonLabel(p.lesson)}: ${esc(p.lesson.title)}</a>
+    <a class="where" href="#/chapter/${p.lesson.id}">${lessonLabel(p.lesson)}: ${esc(p.lesson.title)}</a>
   </li>`,
   ).join('')}</ul>
 </main>`;

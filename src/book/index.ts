@@ -46,9 +46,12 @@ export function* allBlocks(blocks: readonly Block[]): Generator<Block> {
   }
 }
 
-/** One part of a book chapter, on its own page with its own quiz. */
+/**
+ * One part of a book chapter (its own material, a Grammar Corner, or an appendix), shown in the
+ * app as a chapter of its own, numbered 1 to the end, with its own page and quiz.
+ */
 export interface Lesson {
-  /** "3.2" for a chapter's second part; "2" or "a" when a chapter is all one part. */
+  /** Its number in the app: "1", "2", ... in the book's order. */
   id: string;
   /** The part's name in the book data (Part.slug). */
   slug: string;
@@ -57,7 +60,7 @@ export interface Lesson {
   grammar: boolean;
   /** Word lists first, then the rest in the book's order (toLesson). */
   blocks: Block[];
-  /** The book chapter it comes from. */
+  /** The book chapter or appendix it comes from. */
   chapter: Chapter;
   /** Hand-written quiz questions, asked alongside the ones made from the word lists. */
   questions?: Question[];
@@ -79,31 +82,27 @@ export function wordsFirst(blocks: readonly Block[]): Block[] {
 
 const QUESTIONS = questions as Record<string, Question[]>;
 
-function toLessons(chapter: Chapter): Lesson[] {
-  const one = chapter.parts.length === 1;
-  return chapter.parts.map((part, i) => {
-    const id = one ? chapter.id : `${chapter.id}.${i + 1}`;
-    return {
-      id,
-      slug: part.slug,
-      title: one ? chapter.english : part.title,
-      grammar: !!part.grammar,
-      blocks: wordsFirst(part.blocks),
-      chapter,
-      ...(QUESTIONS[id] ? { questions: QUESTIONS[id] } : {}),
-    };
-  });
-}
-
-/** Every lesson, in the book's order. */
-export const LESSONS: Lesson[] = ALL.flatMap(toLessons);
+/** Every part of the book, in its order, numbered from 1. */
+export const LESSONS: Lesson[] = ALL.flatMap((chapter) => chapter.parts.map((part) => ({ chapter, part }))).map(({ chapter, part }, i) => {
+  const id = String(i + 1);
+  return {
+    id,
+    slug: part.slug,
+    // A chapter all in one part is named for its subject.
+    title: chapter.parts.length === 1 ? chapter.english : part.title,
+    grammar: !!part.grammar,
+    blocks: wordsFirst(part.blocks),
+    chapter,
+    ...(QUESTIONS[id] ? { questions: QUESTIONS[id] } : {}),
+  };
+});
 
 export const findLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
 
-/** "Lesson 3.2", or "Appendix A". */
-export const lessonLabel = (l: Lesson): string => (/^\d/.test(l.id) ? `Lesson ${l.id}` : `Appendix ${l.id.toUpperCase()}`);
+/** "Chapter 7". */
+export const lessonLabel = (l: Lesson): string => `Chapter ${l.id}`;
 
-/** The lessons from one book chapter. */
+/** The app's chapters made from one book chapter. */
 export const lessonsOf = (c: Chapter): Lesson[] => LESSONS.filter((l) => l.chapter === c);
 
 /** Every block in a lesson, including those inside Quick Tips. */

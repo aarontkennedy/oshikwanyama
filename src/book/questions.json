@@ -1,5 +1,5 @@
 {
-  "1.1": [
+  "1": [
     {
       "type": "multiple-choice",
       "prompt": "Good",
@@ -127,7 +127,7 @@
       ]
     }
   ],
-  "1.2": [
+  "2": [
     {
       "type": "matching",
       "prompt": "",
@@ -183,7 +183,7 @@
       ]
     }
   ],
-  "1.3": [
+  "3": [
     {
       "type": "ordering",
       "prompt": "",
@@ -251,7 +251,7 @@
       "hint": ""
     }
   ],
-  "2": [
+  "4": [
     {
       "type": "multiple-choice",
       "prompt": "Onda fya ondjala.",
