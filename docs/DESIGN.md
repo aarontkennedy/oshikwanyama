@@ -25,8 +25,8 @@ Addresses after `#` pick the page, so the back button works: `#/` (contents),
   appendix, numbered 1 to 48 in the book's order. No page needs a list of what's in it.
 - **Contents**: one list of every chapter (number, title and best quiz score), then
   the look-up pages.
-- **Chapter**: its number, title, and where it is in the book ("In chapter 3 of the book
-  (page 13): Owa dja peni?"), then its blocks: word lists
+- **Chapter**: its number and title (where it is in the book, "In chapter 3 of the book
+  (page 13): Owa dja peni?", is behind the (i) in the top bar), then its blocks: word lists
   first (English, then Oshikwanyama in bold), then dialogues, grammar tables (a person's + and
   − rows joined), worked examples (side by side, stacked on a narrow phone), Quick Tips and
   cultural notes in tinted boxes, proverbs, songs, and the exercises as collapsed Practice

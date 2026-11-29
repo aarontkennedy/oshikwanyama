@@ -4,6 +4,7 @@
 import { chapterLabel, GRAMMAR, LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
 import { REFERENCE } from './book/reference';
 import { backLink, breakable, esc, osh, rich } from './html';
+import { INFO_ICON } from './icons';
 import { bestScore } from './progress';
 import { normalize, quizQuestions } from './quiz';
 
@@ -106,11 +107,13 @@ export function lessonHtml(l: Lesson): string {
   const i = LESSONS.indexOf(l);
   const prev = LESSONS[i - 1];
   const next = LESSONS[i + 1];
-  return `${backLink('#/', 'Contents')}
+  // Where it is in the book, behind the (i): there if you want it, out of the way if not.
+  const info = `<button type="button" class="top-action top-icon" data-book-ref aria-label="Where this is in the book" aria-expanded="false" aria-controls="book-ref">${INFO_ICON}</button>`;
+  return `${backLink('#/', 'Contents', info)}
 <main class="page chapter${l.grammar ? ' grammar' : ''}">
+  <p class="book-ref" id="book-ref" hidden>${fromBook(l.chapter)}</p>
   <p class="eyebrow">${lessonLabel(l)}${l.grammar ? ' · <span class="kicker">Grammar Corner</span>' : ''}</p>
   <h1>${esc(l.title)}</h1>
-  <p class="summary">${fromBook(l.chapter)}</p>
   ${l.blocks.map(blockHtml).join('\n')}
   <nav class="pager" aria-label="Chapters">
     ${prev ? `<a class="btn secondary" href="#/chapter/${prev.id}" aria-label="Back: ${lessonLabel(prev)}">Back</a>` : '<span></span>'}
@@ -125,6 +128,16 @@ export function lessonHtml(l: Lesson): string {
       : ''
   }
 </main>`;
+}
+
+/** The (i) shows and hides where the chapter is in the book. */
+export function setUpLesson(root: HTMLElement): void {
+  const button = root.querySelector<HTMLButtonElement>('[data-book-ref]')!;
+  const note = root.querySelector<HTMLElement>('#book-ref')!;
+  button.addEventListener('click', () => {
+    note.hidden = !note.hidden;
+    button.setAttribute('aria-expanded', String(!note.hidden));
+  });
 }
 
 export function grammarHtml(): string {

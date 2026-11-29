@@ -13,5 +13,6 @@ export const breakable = (s: string) => esc(s.trim()).replace(/\//g, '/<wbr>');
 
 const CHEVRON = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 
-export const backLink = (href: string, label: string) =>
-  `<header class="topbar"><a class="back" href="${href}">${CHEVRON}<span>${esc(label)}</span></a></header>`;
+/** The top bar: a back link, and anything to put at the other end (`extra`, as HTML). */
+export const backLink = (href: string, label: string, extra = '') =>
+  `<header class="topbar"><a class="back" href="${href}">${CHEVRON}<span>${esc(label)}</span></a>${extra}</header>`;

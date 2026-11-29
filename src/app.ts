@@ -2,7 +2,7 @@
 // from every chapter (Grammar Corners, words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
 import { findChapter, findLesson, GRAMMAR, LESSONS, lessonsOf, PROVERBS, WORDS, type Lesson } from './book';
-import { grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpWords, wordsHtml } from './chapter';
+import { grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
 import { esc } from './html';
 import { QuizPage } from './quizPage';
 import { bestScore } from './progress';
@@ -119,6 +119,7 @@ export function startApp(root: HTMLElement): () => void {
     if (lesson && page === 'chapter') {
       document.title = `${lesson.title} - Oshikwanyama`;
       root.innerHTML = lessonHtml(lesson);
+      setUpLesson(root);
     } else if (lesson) {
       document.title = `Quiz: ${lesson.title} - Oshikwanyama`;
       new QuizPage(root, lesson);

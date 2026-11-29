@@ -90,10 +90,20 @@ describe('a chapter', () => {
     expect(document.title).toBe('Verbs - Oshikwanyama');
     expect(text('.eyebrow')).toBe('Chapter 6 · Grammar Corner');
     expect(text('h1')).toBe('Verbs');
-    expect(text('.summary')).toBe('In chapter 3 of the book (page 13): Owa dja peni?');
+    // Where it is in the book is behind the (i).
+    const info = $<HTMLButtonElement>('[data-book-ref]');
+    expect(info.getAttribute('aria-label')).toBe('Where this is in the book');
+    expect($('#book-ref').hidden).toBe(true);
+    info.click();
+    expect($('#book-ref').hidden).toBe(false);
+    expect(info.getAttribute('aria-expanded')).toBe('true');
+    expect(text('.book-ref')).toBe('In chapter 3 of the book (page 13): Owa dja peni?');
+    info.click();
+    expect($('#book-ref').hidden).toBe(true);
+    expect(info.getAttribute('aria-expanded')).toBe('false');
     expect($$('.pager a').map((a) => a.textContent)).toEqual(['Back', 'Next']);
     expect($$('.pager a').map((a) => a.getAttribute('aria-label'))).toEqual(['Back: Chapter 5', 'Next: Chapter 7']);
-    expect($('.summary [lang="kj"]').textContent).toBe('Owa dja peni?');
+    expect($('.book-ref [lang="kj"]').textContent).toBe('Owa dja peni?');
     expect($('.toc')).toBeNull();
     expect($('.quiz-bar a').getAttribute('href')).toBe('#/quiz/6');
     expect($('.best')).toBeNull();
@@ -144,7 +154,7 @@ describe('a chapter', () => {
     expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
     go('#/chapter/48');
     expect(text('.eyebrow')).toBe('Chapter 48');
-    expect(text('.summary')).toBe('In appendix C of the book (page 83): Efe nge!');
+    expect(text('.book-ref')).toBe('In appendix C of the book (page 83): Efe nge!');
     expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/47']);
     expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 47');
   });
