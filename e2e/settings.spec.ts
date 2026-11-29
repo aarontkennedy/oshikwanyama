@@ -24,10 +24,10 @@ test('Dark and Light override the phone, and the choice is remembered', async ({
 
 test('About explains how to add the app to your phone, and shows the notices', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('link', { name: 'About' }).click();
+  await page.getByRole('link', { name: 'About', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Add it to your phone' })).toBeVisible();
   await page.getByText('Show the license notices').click();
   await expect(page.locator('[data-notices]')).toContainText('Workbox');
   await page.getByRole('link', { name: 'Back to contents' }).click();
-  await expect(page.locator('.cards a')).toHaveCount(18);
+  await expect(page.locator('.cards a')).toHaveCount(51);
 });

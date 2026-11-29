@@ -2,13 +2,14 @@ import { expect, test } from '@playwright/test';
 
 const noSideways = (page: import('@playwright/test').Page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 
-test('reads a chapter, jumps to a Grammar Corner, and takes its quiz to the end', async ({ page }) => {
+test('reads a lesson, goes on to the next, and takes its quiz to the end', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Oshikwanyama' })).toBeVisible();
-  await page.getByRole('link', { name: /Owa dja peni\?/ }).click();
-  await expect(page.getByRole('heading', { name: 'Grammar Corner Verbs' })).toBeAttached();
-  await page.getByRole('button', { name: 'Grammar: Verbs' }).click();
-  await expect(page.getByRole('heading', { name: 'Grammar Corner Verbs' })).toBeInViewport();
+  await page.locator('a[href="#/lesson/3.2"]').click();
+  await expect(page.getByRole('heading', { name: 'Verbs', level: 1 })).toBeVisible();
+  await expect(page.getByText('Lesson 3.2 · Grammar Corner')).toBeVisible();
+  await page.getByRole('link', { name: 'Next: 3.3' }).click();
+  await expect(page.getByRole('heading', { name: 'Practice and a song', level: 1 })).toBeVisible();
   await page.getByText('Practice: Exercise 1').click();
   await expect(page.getByText('I will sleep.')).toBeVisible();
 
@@ -51,11 +52,11 @@ test('searches all the words', async ({ page }) => {
   await page.getByRole('searchbox', { name: 'Search the words' }).fill('grandmother');
   await expect(page.locator('[data-count]')).toHaveText('1 match');
   await page.getByRole('link', { name: /Me\(m\)ekulu/ }).click();
-  await expect(page.getByRole('heading', { name: 'Ovaneumbo vange' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'My family', level: 1 })).toBeVisible();
 });
 
-test('the quiz button stays on screen while a long chapter scrolls', async ({ page }) => {
-  await page.goto('./#/chapter/1');
+test('the quiz button stays on screen while a long lesson scrolls', async ({ page }) => {
+  await page.goto('./#/lesson/1.1');
   const button = page.getByRole('link', { name: 'Start the quiz' });
   await expect(button).toBeInViewport();
   await page.evaluate(() => window.scrollTo(0, 3000));

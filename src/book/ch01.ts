@@ -1,5 +1,3 @@
-import type { Question } from '../data';
-import questions from './questions.json';
 import type { Chapter } from './types';
 
 export const ch01: Chapter = {
@@ -7,7 +5,6 @@ export const ch01: Chapter = {
   title: 'Wa lele po?',
   english: 'Greetings',
   page: 7,
-  questions: questions['1'] as Question[],
   parts: [
     {
       slug: 'greetings',

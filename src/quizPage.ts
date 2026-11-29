@@ -1,8 +1,8 @@
-// A chapter's quiz, one question at a time: answer, Check, see if it was right, Next. At the
-// end, the score, saved if it's the chapter's best.
-import { chapterLabel, type Chapter } from './book';
+// A lesson's quiz, one question at a time: answer, Check, see if it was right, Next. At the
+// end, the score, saved if it's the lesson's best.
+import { lessonLabel, type Lesson } from './book';
 import type { FillBlank, Matching, MultipleChoice, Ordering, Question } from './data';
-import { backLink, esc, osh } from './html';
+import { backLink, esc } from './html';
 import { inOrder, instruction, mixedUp, quizQuestions, shuffle, typedRight } from './quiz';
 import { bestScore, saveScore } from './progress';
 
@@ -26,7 +26,7 @@ export class QuizPage {
 
   constructor(
     private readonly root: HTMLElement,
-    private readonly chapter: Chapter,
+    private readonly lesson: Lesson,
     private readonly random: () => number = Math.random,
     /** The questions to ask, for tests; normally picked fresh each time (quizQuestions). */
     private readonly fixed?: Question[],
@@ -35,7 +35,7 @@ export class QuizPage {
   }
 
   start(): void {
-    this.questions = this.fixed ?? quizQuestions(this.chapter, this.random);
+    this.questions = this.fixed ?? quizQuestions(this.lesson, this.random);
     this.index = 0;
     this.right = 0;
     this.show();
@@ -55,9 +55,9 @@ export class QuizPage {
     if (q.type === 'ordering') this.order = mixedUp(q.items, this.random);
     const n = this.questions.length;
     const hint = q.type === 'fill-blank' && q.hint.trim() ? `<p class="hint">Hint: ${esc(q.hint)}</p>` : '';
-    this.root.innerHTML = `${backLink(`#/chapter/${this.chapter.id}`, chapterLabel(this.chapter))}
+    this.root.innerHTML = `${backLink(`#/lesson/${this.lesson.id}`, lessonLabel(this.lesson))}
 <main class="page quiz">
-  <p class="eyebrow">Quiz: ${osh(this.chapter.title)}</p>
+  <p class="eyebrow">Quiz: ${esc(this.lesson.title)}</p>
   <p class="progress-text">Question ${this.index + 1} of ${n}</p>
   <div class="progress" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${this.index}"><span style="width: ${(100 * this.index) / n}%"></span></div>
   <p class="instruction">${instruction(q)}</p>
@@ -273,18 +273,18 @@ export class QuizPage {
 
   private finish(): void {
     const total = this.questions.length;
-    const before = bestScore(this.chapter.id);
-    const best = saveScore(this.chapter.id, { correct: this.right, total });
+    const before = bestScore(this.lesson.id);
+    const best = saveScore(this.lesson.id, { correct: this.right, total });
     const message =
-      this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : 'Look over the chapter and try again.';
-    this.root.innerHTML = `${backLink(`#/chapter/${this.chapter.id}`, chapterLabel(this.chapter))}
+      this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : 'Look over the lesson and try again.';
+    this.root.innerHTML = `${backLink(`#/lesson/${this.lesson.id}`, lessonLabel(this.lesson))}
 <main class="page quiz done">
-  <p class="eyebrow">Quiz: ${osh(this.chapter.title)}</p>
+  <p class="eyebrow">Quiz: ${esc(this.lesson.title)}</p>
   <h1>You got ${this.right} of ${total} right</h1>
   <p class="summary">${message}${best && before ? ' That’s your best score yet.' : ''}</p>
   <div class="stack">
     <button type="button" class="btn wide" data-again>Try again</button>
-    <a class="btn wide secondary" href="#/chapter/${this.chapter.id}">Back to the chapter</a>
+    <a class="btn wide secondary" href="#/lesson/${this.lesson.id}">Back to the lesson</a>
     <a class="btn wide secondary" href="#/">Contents</a>
   </div>
 </main>`;

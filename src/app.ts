@@ -1,9 +1,9 @@
-// The app: the book's contents, each chapter and its quiz, and the pages that gather things
-// from every chapter (Grammar Corners, words, proverbs). Pages are picked by the address after
+// The app: the book's contents, each lesson and its quiz, and the pages that gather things
+// from every lesson (Grammar Corners, words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { APPENDICES, BOOK, CHAPTERS, findChapter, GRAMMAR, PROVERBS, WORDS, type Chapter } from './book';
-import { chapterHtml, grammarHtml, proverbsHtml, referenceHtml, setUpChapter, setUpWords, wordsHtml } from './chapter';
-import { esc, osh } from './html';
+import { APPENDICES, BOOK, CHAPTERS, findChapter, findLesson, GRAMMAR, lessonsOf, PROVERBS, WORDS, type Chapter, type Lesson } from './book';
+import { chapterHeading, grammarHtml, lessonHtml, proverbsHtml, referenceHtml, setUpWords, wordsHtml } from './chapter';
+import { esc } from './html';
 import { QuizPage } from './quizPage';
 import { bestScore } from './progress';
 import { mountAbout } from './about';
@@ -11,15 +11,18 @@ import { BACK_ICON, GEAR_ICON, INFO_ICON, SHARE_ICON } from './icons';
 import { openShareSheet, shareLinks } from './share';
 import { getAppearance, setAppearance, type Appearance } from './theme';
 
-const chapterCard = (c: Chapter) => {
-  const best = bestScore(c.id);
-  return `<li><a class="card link-card" href="#/chapter/${c.id}">
-    <span class="card-num" aria-hidden="true">${c.id.toUpperCase()}</span>
-    <span class="card-text">${osh(c.title, 'span', 'card-title')}<span class="card-sub">${esc(c.english)}</span>${
+const lessonCard = (l: Lesson) => {
+  const best = bestScore(l.id);
+  return `<li><a class="card link-card" href="#/lesson/${l.id}">
+    <span class="card-num" aria-hidden="true">${l.id.toUpperCase()}</span>
+    <span class="card-text"><span class="card-title">${esc(l.title)}</span>${l.grammar ? '<span class="card-sub">Grammar Corner</span>' : ''}${
       best ? `<span class="card-best">Best quiz score: ${best.correct} of ${best.total}</span>` : ''
     }</span>
   </a></li>`;
 };
+
+/** A book chapter's lessons, under its title. */
+const chapterGroup = (c: Chapter) => `<section class="chapter-group">${chapterHeading(c)}<ul class="cards">${lessonsOf(c).map(lessonCard).join('')}</ul></section>`;
 
 const moreCard = (href: string, titleText: string, sub: string) =>
   `<li><a class="card link-card" href="${href}"><span class="card-text"><span class="card-title">${titleText}</span><span class="card-sub">${sub}</span></span></a></li>`;
@@ -37,12 +40,9 @@ function homeHtml(): string {
   <a class="btn secondary" href="${links.email}">Send an email</a>
 </div>
 <main class="page">
-  <p class="summary">A companion to <cite>${esc(BOOK.title)}</cite> by ${esc(BOOK.authors)}: every chapter, with a quiz for each.</p>
-  <h2 class="list-label">Chapters</h2>
-  <ul class="cards">${CHAPTERS.map(chapterCard).join('')}</ul>
-  <h2 class="list-label">Appendices</h2>
-  <ul class="cards">${APPENDICES.map(chapterCard).join('')}</ul>
-  <h2 class="list-label">Look things up</h2>
+  <p class="summary">A companion to <cite>${esc(BOOK.title)}</cite> by ${esc(BOOK.authors)}: the whole book in short lessons, with a quiz for each.</p>
+  ${[...CHAPTERS, ...APPENDICES].map(chapterGroup).join('')}
+  <h2 class="list-label look-up">Look things up</h2>
   <ul class="cards">
     ${moreCard('#/grammar', 'Grammar Corners', `${GRAMMAR.length} short grammar lessons, and the reference tables`)}
     ${moreCard('#/words', 'All the words', `${WORDS.length} words and phrases, searchable`)}
@@ -96,18 +96,22 @@ function showSettings(root: HTMLElement): void {
 /** Shows the page for the current address, and follows changes to it. */
 export function startApp(root: HTMLElement): () => void {
   const show = () => {
-    const [, page, id, part] = /^#\/(chapter|quiz)\/([a-z0-9]+)(?:\/([\w-]+))?$/.exec(location.hash) ?? [];
-    const chapter = page ? findChapter(id) : undefined;
-    if (chapter && page === 'chapter') {
-      document.title = `${chapter.title} - Oshikwanyama`;
-      root.innerHTML = chapterHtml(chapter);
-      document.documentElement.scrollTop = 0;
-      setUpChapter(root, part);
+    // Addresses from before the chapters were split into lessons: #/chapter/3/verbs.
+    const [, oldId, oldPart] = /^#\/chapter\/([a-z0-9]+)(?:\/([\w-]+))?$/.exec(location.hash) ?? [];
+    const old = oldId ? findChapter(oldId) : undefined;
+    if (old) {
+      const lessons = lessonsOf(old);
+      location.replace(`#/lesson/${(lessons.find((l) => l.slug === oldPart) ?? lessons[0]).id}`);
       return;
     }
-    if (chapter) {
-      document.title = `Quiz: ${chapter.title} - Oshikwanyama`;
-      new QuizPage(root, chapter);
+    const [, page, id] = /^#\/(lesson|quiz)\/([a-z0-9.]+)$/.exec(location.hash) ?? [];
+    const lesson = page ? findLesson(id) : undefined;
+    if (lesson && page === 'lesson') {
+      document.title = `${lesson.title} - Oshikwanyama`;
+      root.innerHTML = lessonHtml(lesson);
+    } else if (lesson) {
+      document.title = `Quiz: ${lesson.title} - Oshikwanyama`;
+      new QuizPage(root, lesson);
     } else if (location.hash === '#/grammar') {
       document.title = 'Grammar Corners - Oshikwanyama';
       root.innerHTML = grammarHtml();

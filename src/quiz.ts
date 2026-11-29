@@ -1,8 +1,8 @@
-// A chapter's quiz: which questions it asks, and how answers are marked. No page code here.
+// A lesson's quiz: which questions it asks, and how answers are marked. No page code here.
 //
-// Every answer comes from the book: questions are made from the chapter's word lists and the
+// Every answer comes from the book: questions are made from the lesson's word lists and the
 // grammar tables marked for drilling, plus any hand-written ones (src/book/questions.json).
-import { ALL, chapterBlocks, type Chapter, type Pair } from './book';
+import { LESSONS, lessonBlocks, type Lesson, type Pair } from './book';
 import type { FillBlank, Matching, MultipleChoice, Question } from './data';
 
 /** Questions in every quiz, when there are enough. */
@@ -56,10 +56,10 @@ export function variants(entry: string): string[] {
 /** Entries the quiz can use: no blanks to fill in, and no table footnote marks. */
 const usable = (s: string) => !!s.trim() && !/\.\.\.|…|_|\*|^-$|normal numbers/.test(s);
 
-/** The chapter's quizzable word list rows. */
-export function quizWords(chapter: Chapter): Pair[] {
+/** The lesson's quizzable word list rows. */
+export function quizWords(lesson: Lesson): Pair[] {
   const rows: Pair[] = [];
-  for (const { block } of chapterBlocks(chapter)) {
+  for (const block of lessonBlocks(lesson)) {
     if (block.type === 'words' && block.quiz !== false) rows.push(...block.rows.filter(([en, os]) => usable(en) && usable(os)));
   }
   return rows;
@@ -73,13 +73,13 @@ export interface Drill {
   column: string[];
 }
 
-/** One drill per cell of the chapter's drill tables. */
-export function quizDrills(chapter: Chapter): Drill[] {
+/** One drill per cell of the lesson's drill tables. */
+export function quizDrills(lesson: Lesson): Drill[] {
   const drills: Drill[] = [];
-  for (const { part, block } of chapterBlocks(chapter)) {
+  for (const block of lessonBlocks(lesson)) {
     if (block.type !== 'table' || !block.drill) continue;
     const { labels } = block.drill;
-    const name = block.title ?? part.title;
+    const name = block.title ?? lesson.title;
     for (let c = labels; c < block.head.length; c++) {
       const column = block.rows.map((r) => r[c]).filter(usable);
       for (const row of block.rows) {
@@ -156,20 +156,33 @@ function choiceFromDrill(d: Drill, random: () => number): MultipleChoice | null 
 const typeable = ([, os]: Pair) => variants(os).some((v) => v.split(' ').length <= 3);
 
 /**
- * The questions for a chapter's quiz, in a random order: a few hand-written ones, a matching
- * question, a few grammar drills, then word questions both ways, with two typed answers. A
- * chapter with few words of its own borrows from earlier chapters.
+ * Words from the lessons just before this one, nearest first, enough for a quiz: for a lesson
+ * with few words of its own, these are what you've just learned.
  */
-export function quizQuestions(chapter: Chapter, random: () => number = Math.random): Question[] {
-  let words = quizWords(chapter);
-  if (words.length < QUIZ_LENGTH) {
-    const earlier = ALL.slice(0, Math.max(0, ALL.indexOf(chapter))).flatMap(quizWords);
-    words = [...words, ...shuffle(earlier, random).slice(0, QUIZ_LENGTH * 2)];
+function wordsBefore(lesson: Lesson, count: number): Pair[] {
+  const out: Pair[] = [];
+  for (let i = LESSONS.indexOf(lesson) - 1; i >= 0 && out.length < count; i--) out.push(...quizWords(LESSONS[i]));
+  return out.slice(0, count);
+}
+
+/**
+ * The questions for a lesson's quiz, in a random order: a few hand-written ones, a matching
+ * question, a few grammar drills, then word questions both ways, with two typed answers. A
+ * lesson with few words of its own borrows from the lessons before it.
+ */
+export function quizQuestions(lesson: Lesson, random: () => number = Math.random): Question[] {
+  let words = quizWords(lesson);
+  if (words.length < QUIZ_LENGTH) words = [...words, ...wordsBefore(lesson, QUIZ_LENGTH * 2)];
+  // Hand-written questions, no two asking the same thing.
+  const out: Question[] = [];
+  for (const q of shuffle(lesson.questions ?? [], random)) {
+    if (out.length === HAND_WRITTEN) break;
+    if (q.prompt && out.some((o) => normalize(o.prompt) === normalize(q.prompt))) continue;
+    out.push(q);
   }
-  const out: Question[] = shuffle(chapter.questions ?? [], random).slice(0, HAND_WRITTEN);
   const matching = matchingFromWords(words, random);
   if (matching) out.push(matching);
-  for (const d of shuffle(quizDrills(chapter), random)) {
+  for (const d of shuffle(quizDrills(lesson), random)) {
     if (out.length >= QUIZ_LENGTH || out.filter((q) => q.instruction === 'Choose the form').length === DRILLS) break;
     const q = choiceFromDrill(d, random);
     if (q) out.push(q);

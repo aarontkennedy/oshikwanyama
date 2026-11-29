@@ -3,7 +3,6 @@
 //
 // In text, _underscores_ mark Oshikwanyama words in English sentences (shown in italics, as
 // in the book). Tables are plain strings.
-import type { Question } from '../data';
 
 /** An English → Oshikwanyama row. */
 export type Pair = [english: string, oshikwanyama: string];
@@ -44,7 +43,7 @@ export type Block =
   | { type: 'song'; title: string; note?: string; verses: string[][] };
 
 export interface Part {
-  /** Used in addresses: #/chapter/3/verbs. */
+  /** Names it in the book data; each part is one lesson in the app. */
   slug: string;
   title: string;
   /** Grammar Corners are listed on the Grammar page too. */
@@ -61,7 +60,6 @@ export interface Chapter {
   english: string;
   /** The page it starts on in the book. */
   page: number;
+  /** Its parts, each one a lesson in the app. */
   parts: Part[];
-  /** Hand-written quiz questions, asked alongside the ones made from the word lists. */
-  questions?: Question[];
 }

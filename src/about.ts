@@ -11,8 +11,8 @@ export const FEEDBACK_EMAIL = 'aarontkennedy@gmail.com';
 const NOTICES_URL = 'THIRD_PARTY_NOTICES.txt';
 
 const html = `
-  <p>A companion to the book <cite>${BOOK.title}</cite>: all twelve chapters, the
-  appendices and the Grammar Corners, a quiz for each chapter, and every word searchable.
+  <p>A companion to the book <cite>${BOOK.title}</cite>: the whole book, Grammar Corners
+  and appendices included, in short lessons with a quiz for each, and every word searchable.
   No ads, no accounts and no tracking. After your first visit it works without an internet
   connection.</p>
 
@@ -20,8 +20,9 @@ const html = `
   <p><cite>${BOOK.title}</cite> is by ${BOOK.authors}, who wrote it in ${BOOK.year} while
   teaching in Owambo as volunteers. They made it free for everyone under the
   <a href="${BOOK.licenseUrl}">Creative Commons Attribution-ShareAlike 2.0 licence</a>.</p>
-  <p>The chapters in this app are their book, adapted for a phone: laid out for a small
-  screen, with the quizzes made from its word lists and tables. The exercises are here to
+  <p>The lessons in this app are their book, adapted for a phone: each part of a chapter is a
+  lesson of its own, with its word lists before the dialogues and examples that use them,
+  laid out for a small screen, with the quizzes made from its word lists and tables. The exercises are here to
   practise with a friend; the book’s answers aren’t included. A few small changes are
   noted where they matter, such as the drawings to label, which aren’t included.</p>
   <p>The book thanks, among others, Aaron Cooper and his English class at Elombe JSS for the

@@ -11,6 +11,28 @@ export const ch03: Chapter = {
       title: 'Meeting someone',
       blocks: [
         {
+          type: 'words',
+          rows: [
+            ['How is it going?', 'Oshi li ngaipi?'],
+            ['It is going well.', 'Oshi li nawa.'],
+            ['What is your name?', 'Edina loye olye?'],
+            ['My name is ...', 'Edina lange o...'],
+            ['Where are you from?', 'Owa dja peni?'],
+            ['I am from ...', 'Onda dja ko...'],
+            ['What are you doing in Namibia?', 'Oto ningi shike moNamibia?'],
+            ['I am a volunteer teacher.', 'Ame omulongi omuliyambi.'],
+            ['I am a teacher trainer.', 'Ohandi deula ovalongi.'],
+            ['I am an IT volunteer.', 'Ohandi longo eekompiuta.'],
+            ['What will you teach here?', 'Oto ka longa shike apa?'],
+            ['I will teach maths, English, and science.', 'Ohandi ka longa omwaalu, noshiingilisa, nounongoni.'],
+            ['For how long will you be here?', 'Oto ka kala mo efimbo li fike peni?'],
+            ['I will be here for two years.', 'Ohandi ka kala mo eedula mbali.'],
+            ['See you later, friend.', 'Oshi liwete nale, kaume.'],
+            ['How old are you?', 'Ou na eedula ngapi?'],
+            ['I am ... years old.', 'Ondi na eedula ...'],
+          ],
+        },
+        {
           type: 'dialogue',
           lines: [
             ['Zach', 'Wa uhala po nawa Meme?'],
@@ -156,31 +178,9 @@ export const ch03: Chapter = {
       ],
     },
     {
-      slug: 'phrases',
-      title: 'Phrases and practice',
+      slug: 'practice',
+      title: 'Practice and a song',
       blocks: [
-        {
-          type: 'words',
-          rows: [
-            ['How is it going?', 'Oshi li ngaipi?'],
-            ['It is going well.', 'Oshi li nawa.'],
-            ['What is your name?', 'Edina loye olye?'],
-            ['My name is ...', 'Edina lange o...'],
-            ['Where are you from?', 'Owa dja peni?'],
-            ['I am from ...', 'Onda dja ko...'],
-            ['What are you doing in Namibia?', 'Oto ningi shike moNamibia?'],
-            ['I am a volunteer teacher.', 'Ame omulongi omuliyambi.'],
-            ['I am a teacher trainer.', 'Ohandi deula ovalongi.'],
-            ['I am an IT volunteer.', 'Ohandi longo eekompiuta.'],
-            ['What will you teach here?', 'Oto ka longa shike apa?'],
-            ['I will teach maths, English, and science.', 'Ohandi ka longa omwaalu, noshiingilisa, nounongoni.'],
-            ['For how long will you be here?', 'Oto ka kala mo efimbo li fike peni?'],
-            ['I will be here for two years.', 'Ohandi ka kala mo eedula mbali.'],
-            ['See you later, friend.', 'Oshi liwete nale, kaume.'],
-            ['How old are you?', 'Ou na eedula ngapi?'],
-            ['I am ... years old.', 'Ondi na eedula ...'],
-          ],
-        },
         {
           type: 'tip',
           title: 'Quick Tip: What’s the deal with stative verbs?',

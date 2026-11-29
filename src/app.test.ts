@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { startApp } from './app';
-import { ALL, findChapter, GRAMMAR, PROVERBS, WORDS } from './book';
+import { ALL, findLesson, GRAMMAR, LESSONS, PROVERBS, WORDS } from './book';
 import { blockHtml } from './chapter';
 import type { Question } from './data';
 import { QuizPage } from './quizPage';
@@ -31,17 +31,23 @@ afterEach(() => {
 });
 
 describe('the contents', () => {
-  it('lists every chapter and appendix, the look-up pages, and best scores', () => {
-    saveScore('2', { correct: 8, total: 10 });
+  it('lists every lesson under its book chapter, the look-up pages, and best scores', () => {
+    saveScore('1.2', { correct: 8, total: 10 });
     stop = startApp(root());
     expect(document.title).toBe('Oshikwanyama');
     expect(text('.summary')).toContain('Hai ti!');
+    expect($$('.chapter-group')).toHaveLength(ALL.length);
+    expect(text('.chapter-label')).toBe('Chapter 1: Wa lele po?Greetings');
+    expect($('.chapter-label [lang="kj"]').textContent).toBe('Wa lele po?');
     const cards = $$<HTMLAnchorElement>('.cards a');
-    expect(cards).toHaveLength(ALL.length + 3);
-    expect(cards[0].getAttribute('href')).toBe('#/chapter/1');
+    expect(cards).toHaveLength(LESSONS.length + 3);
+    expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/lesson/1.1', '#/lesson/1.2', '#/lesson/1.3']);
     expect(cards[0].textContent).toContain('Greetings');
+    expect(cards[1].querySelector('.card-sub')!.textContent).toBe('Grammar Corner');
+    expect(cards[0].querySelector('.card-sub')).toBeNull();
     expect(cards[1].querySelector('.card-best')!.textContent).toBe('Best quiz score: 8 of 10');
-    expect(cards[12].getAttribute('href')).toBe('#/chapter/a');
+    expect(cards[3].getAttribute('href')).toBe('#/lesson/2');
+    expect(cards[3].textContent).toContain('Food, needs and polite requests');
     expect(cards.slice(-3).map((a) => a.getAttribute('href'))).toEqual(['#/grammar', '#/words', '#/proverbs']);
   });
 
@@ -64,38 +70,54 @@ describe('the contents', () => {
 
   it('goes back to the contents for an address it doesn’t know', () => {
     stop = startApp(root());
+    go('#/lesson/99');
+    expect(document.title).toBe('Oshikwanyama');
     go('#/chapter/99');
     expect(document.title).toBe('Oshikwanyama');
     go('#/nowhere');
-    expect($$('.cards a')).toHaveLength(ALL.length + 3);
+    expect($$('.cards a')).toHaveLength(LESSONS.length + 3);
   });
 });
 
-describe('a chapter', () => {
-  it('shows its parts in order, Grammar Corners marked, with a quiz button', () => {
+describe('a lesson', () => {
+  it('shows one part of a book chapter, with a quiz button and the lessons either side', () => {
     stop = startApp(root());
-    go('#/chapter/3');
-    expect(document.title).toBe('Owa dja peni? - Oshikwanyama');
-    expect(text('.eyebrow')).toBe('Chapter 3 · page 13 in the book');
-    expect($('h1').getAttribute('lang')).toBe('kj');
-    expect($$('.part h2').map((h) => h.textContent)).toEqual(['Meeting someone', 'Grammar CornerVerbs', 'Phrases and practice']);
-    expect($$('.toc-link').map((b) => b.textContent)).toEqual(['Meeting someone', 'Grammar: Verbs', 'Phrases and practice']);
-    expect($('.quiz-bar a').getAttribute('href')).toBe('#/quiz/3');
+    go('#/lesson/3.2');
+    expect(document.title).toBe('Verbs - Oshikwanyama');
+    expect(text('.eyebrow')).toBe('Lesson 3.2 · Grammar Corner');
+    expect(text('h1')).toBe('Verbs');
+    expect(text('.summary')).toBe('In chapter 3 of the book (page 13): Owa dja peni?');
+    expect($$('.pager a').map((a) => a.textContent)).toEqual(['Back: 3.1', 'Next: 3.3']);
+    expect($('.summary [lang="kj"]').textContent).toBe('Owa dja peni?');
+    expect($('.toc')).toBeNull();
+    expect($('.quiz-bar a').getAttribute('href')).toBe('#/quiz/3.2');
     expect($('.best')).toBeNull();
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2', '#/chapter/4']);
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/lesson/3.1', '#/lesson/3.3']);
+    go('#/lesson/3.1');
+    expect(text('.eyebrow')).toBe('Lesson 3.1');
   });
 
-  it('jumps to a part, from the list or the address', () => {
+  it('puts the word lists before the dialogues that use them', () => {
+    stop = startApp(root());
+    go('#/lesson/1.1');
+    const kinds = $$('main > table.vocab, main > dl.dialogue').map((el) => el.tagName);
+    expect(kinds[0]).toBe('TABLE');
+    expect(kinds).toContain('DL');
+  });
+
+  it('sends addresses from before the lessons to the right lesson', async () => {
     stop = startApp(root());
     go('#/chapter/3/verbs');
-    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(1);
-    click('[data-jump="phrases"]');
-    expect(Element.prototype.scrollIntoView).toHaveBeenCalledTimes(2);
+    await vi.waitFor(() => expect(location.hash).toBe('#/lesson/3.2'));
+    go('#/chapter/3');
+    await vi.waitFor(() => expect(location.hash).toBe('#/lesson/3.1'));
+    go('#/chapter/3/gone');
+    await vi.waitFor(() => expect(location.hash).toBe('#/lesson/3.1'));
   });
 
   it('joins a person’s + and − rows in the concord tables', () => {
     stop = startApp(root());
-    go('#/chapter/3');
+    go('#/lesson/3.2');
     const table = $('table.grid');
     expect(table.querySelectorAll('tbody tr')).toHaveLength(12);
     const ame = table.querySelector('tbody th')!;
@@ -105,15 +127,16 @@ describe('a chapter', () => {
     expect(table.querySelectorAll('tbody tr')[1].querySelector('.sign')!.getAttribute('aria-label')).toBe('Not');
   });
 
-  it('shows the best quiz score, and no back link on the first chapter', () => {
-    saveScore('1', { correct: 4, total: 5 });
+  it('shows the best quiz score, and no back link on the first lesson', () => {
+    saveScore('1.1', { correct: 4, total: 5 });
     stop = startApp(root());
-    go('#/chapter/1');
+    go('#/lesson/1.1');
     expect(text('.best')).toBe('Best score: 4 of 5');
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
-    go('#/chapter/c');
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/b']);
-    expect($('.toc')).toBeNull(); // one part, nothing to jump to
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/lesson/1.2']);
+    go('#/lesson/c');
+    expect(text('.eyebrow')).toBe('Appendix C');
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/lesson/b']);
+    expect(text('.pager a')).toBe('Back: Appendix B');
   });
 
   it('draws every kind of block', () => {
@@ -123,7 +146,7 @@ describe('a chapter', () => {
       return div;
     };
     expect(html({ type: 'text', text: 'Say _Ehee_.' }).querySelector('em[lang="kj"]')!.textContent).toBe('Ehee');
-    expect(html({ type: 'heading', text: 'Ngeno' }).querySelector('h3')).not.toBeNull();
+    expect(html({ type: 'heading', text: 'Ngeno' }).querySelector('h2')).not.toBeNull();
     expect(html({ type: 'reading', title: 'Recipe', paragraphs: ['Tula omeva.'] }).querySelector('.reading p[lang="kj"]')).not.toBeNull();
     const dialogue = html({ type: 'dialogue', lines: [['A', 'Ehee.'], ['', '(driving)']] });
     expect(dialogue.querySelector('dd[lang="kj"]')!.textContent).toBe('Ehee.');
@@ -135,7 +158,7 @@ describe('a chapter', () => {
     expect(html({ type: 'examples', from: 'oshikwanyama', rows: [['a', 'b']] }).querySelector('li span')!.getAttribute('lang')).toBe('kj');
     expect(html({ type: 'examples', from: 'both', rows: [['a', 'b']] }).querySelectorAll('[lang="kj"]')).toHaveLength(2);
     expect(html({ type: 'list', items: ['one'] }).querySelectorAll('li')).toHaveLength(1);
-    expect(html({ type: 'tip', title: 'Quick Tip', blocks: [{ type: 'text', text: 'x' }] }).querySelector('.tip h3')!.textContent).toBe('Quick Tip');
+    expect(html({ type: 'tip', title: 'Quick Tip', blocks: [{ type: 'text', text: 'x' }] }).querySelector('.tip h2')!.textContent).toBe('Quick Tip');
     expect(html({ type: 'culture', items: ['Greet first.'] }).querySelector('.culture li')!.textContent).toBe('Greet first.');
     expect(html({ type: 'proverb', oshikwanyama: 'Okuti kwa dala.', english: 'x', meaning: 'y' }).querySelector('blockquote')!.getAttribute('lang')).toBe('kj');
     const practice = html({ type: 'practice', title: 'Exercise 1', instruction: 'Do it.', example: 'e', items: ['a'], dialogue: [['A', 'b']] });
@@ -156,7 +179,8 @@ describe('the look-up pages', () => {
     go('#/grammar');
     expect(document.title).toBe('Grammar Corners - Oshikwanyama');
     expect($$('.link-row')).toHaveLength(GRAMMAR.length);
-    expect($('.link-row').getAttribute('href')).toBe('#/chapter/1/pronouns');
+    expect($('.link-row').getAttribute('href')).toBe('#/lesson/1.2');
+    expect(text('.link-row')).toBe('1.2: Personal Pronouns');
     go('#/reference');
     expect(document.title).toBe('Grammar reference - Oshikwanyama');
     expect($$('table.grid').length).toBe(5);
@@ -176,15 +200,17 @@ describe('the look-up pages', () => {
     input.value = 'grandmother';
     input.dispatchEvent(new Event('input'));
     expect(text('[data-count]')).toBe('1 match');
-    expect(shown()[0].querySelector('a')!.getAttribute('href')).toBe('#/chapter/5/family');
+    expect(shown()[0].querySelector('a')!.getAttribute('href')).toBe('#/lesson/5.1');
+    expect(shown()[0].querySelector('.w-where')!.textContent).toBe('Lesson 5.1');
   });
 
-  it('lists every proverb with its chapter', () => {
+  it('lists every proverb with its lesson', () => {
     stop = startApp(root());
     go('#/proverbs');
     expect($$('.proverbs li')).toHaveLength(PROVERBS.length);
     expect(text('.proverb-text')).toBe(PROVERBS[0].oshikwanyama);
-    expect($('.where').getAttribute('href')).toBe('#/chapter/1/greetings');
+    expect($('.where').getAttribute('href')).toBe('#/lesson/1.1');
+    expect(text('.where')).toBe('Lesson 1.1: Greetings');
   });
 });
 
@@ -221,15 +247,17 @@ describe('a quiz', () => {
   };
   const order: Question = { type: 'ordering', prompt: '', items: ['Imwe', 'Mbali', 'Nhatu'] };
 
-  const quiz = (questions: Question[]) => new QuizPage(root(), findChapter('2')!, Math.random, questions);
+  const quiz = (questions: Question[]) => new QuizPage(root(), findLesson('2')!, Math.random, questions);
   const action = () => $<HTMLButtonElement>('[data-action]');
 
-  it('starts from the chapter, and comes back to it', () => {
+  it('starts from the lesson, and comes back to it', () => {
     stop = startApp(root());
     go('#/quiz/2');
-    expect(document.title).toBe('Quiz: Onda fya ondjala! - Oshikwanyama');
+    expect(document.title).toBe('Quiz: Food, needs and polite requests - Oshikwanyama');
+    expect(text('.eyebrow')).toBe('Quiz: Food, needs and polite requests');
     expect(text('.progress-text')).toBe('Question 1 of 10');
-    expect($('.back').getAttribute('href')).toBe('#/chapter/2');
+    expect($('.back').getAttribute('href')).toBe('#/lesson/2');
+    expect(text('.back')).toBe('Lesson 2');
   });
 
   it('marks multiple choice, showing the right answer and why', () => {
@@ -254,7 +282,7 @@ describe('a quiz', () => {
     action().click();
     expect(text('h1')).toBe('You got 1 of 2 right');
     expect(bestScore('2')).toEqual({ correct: 1, total: 2 });
-    expect($('.stack a').getAttribute('href')).toBe('#/chapter/2');
+    expect($('.stack a').getAttribute('href')).toBe('#/lesson/2');
   });
 
   it('marks typed answers loosely, with Enter to check', () => {
@@ -343,7 +371,7 @@ describe('a quiz', () => {
     expect(text('.progress-text')).toBe('Question 1 of 1');
   });
 
-  it('suggests another look at the chapter after a low score', () => {
+  it('suggests another look at the lesson after a low score', () => {
     quiz([choice, choice, choice, choice]);
     for (let i = 0; i < 4; i++) {
       click(`[data-option="${i < 3 ? 0 : 1}"]`);
@@ -355,6 +383,6 @@ describe('a quiz', () => {
     click('[data-option="1"]');
     action().click();
     action().click();
-    expect(text('.summary')).toBe('Look over the chapter and try again.');
+    expect(text('.summary')).toBe('Look over the lesson and try again.');
   });
 });

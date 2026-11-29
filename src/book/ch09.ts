@@ -210,6 +210,12 @@ export const ch09: Chapter = {
             'Sunday 16, 11h30: Go to Etosha with learners.',
           ],
         },
+      ],
+    },
+    {
+      slug: 'holidays',
+      title: 'Holidays',
+      blocks: [
         {
           type: 'culture',
           items: [

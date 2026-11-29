@@ -2,7 +2,7 @@
 // file shows up here rather than as a broken page.
 import { describe, expect, it } from 'vitest';
 import type { Question } from '../data';
-import { ALL, allBlocks, APPENDICES, chapterLabel, CHAPTERS, findChapter, GRAMMAR, PROVERBS, WORDS, type Block } from '.';
+import { ALL, allBlocks, APPENDICES, chapterLabel, CHAPTERS, findChapter, findLesson, GRAMMAR, LESSONS, lessonLabel, lessonsOf, PROVERBS, WORDS, wordsFirst, type Block } from '.';
 import questions from './questions.json';
 import { REFERENCE } from './reference';
 
@@ -86,22 +86,54 @@ describe('the book', () => {
       expect(part.blocks.length, part.title).toBeGreaterThan(0);
       for (const b of allBlocks(part.blocks)) expect(problems(b), `${part.title}: ${b.type}`).toEqual([]);
     }
-    for (const q of chapter.questions ?? []) expect(questionProblems(q), q.prompt).toEqual([]);
   });
 
-  it('keeps the hand-written questions in chapters 1 and 2', () => {
-    expect(Object.keys(questions)).toEqual(['1', '2']);
-    expect(findChapter('1')!.questions).toHaveLength(questions['1'].length);
-    expect(findChapter('2')!.questions).toHaveLength(questions['2'].length);
+  it('keeps the hand-written questions, each in a lesson', () => {
+    const all = questions as Record<string, Question[]>;
+    expect(Object.keys(all).sort()).toEqual(['1.1', '1.2', '1.3', '2']);
+    for (const [id, qs] of Object.entries(all)) {
+      expect(findLesson(id)?.questions, id).toHaveLength(qs.length);
+      for (const q of qs) expect(questionProblems(q), q.prompt).toEqual([]);
+    }
   });
 
   it('gathers the Grammar Corners, words and proverbs from every chapter', () => {
-    expect(GRAMMAR.map((g) => g.part.title)).toContain('Verbs');
+    expect(GRAMMAR.map((g) => g.title)).toContain('Verbs');
     expect(GRAMMAR.length).toBeGreaterThan(25);
     expect(WORDS.length).toBeGreaterThan(500);
     expect(WORDS[0]).toMatchObject({ pair: ['Good', 'Nawa'] });
     expect(PROVERBS[0].oshikwanyama).toBe('Eyoka lakula itali ku hange u na odibo.');
     expect(PROVERBS.length).toBe(20);
+  });
+
+  it('makes each part of a chapter a lesson', () => {
+    expect(LESSONS.length).toBe(ALL.reduce((n, c) => n + c.parts.length, 0));
+    expect(new Set(LESSONS.map((l) => l.id)).size).toBe(LESSONS.length);
+    expect(lessonsOf(findChapter('3')!).map((l) => [l.id, l.title, l.grammar])).toEqual([
+      ['3.1', 'Meeting someone', false],
+      ['3.2', 'Verbs', true],
+      ['3.3', 'Practice and a song', false],
+    ]);
+    // A chapter all in one part is one lesson, named for its subject.
+    expect(lessonsOf(findChapter('2')!).map((l) => [l.id, l.title])).toEqual([['2', 'Food, needs and polite requests']]);
+    expect(lessonLabel(findLesson('3.2')!)).toBe('Lesson 3.2');
+    expect(lessonLabel(findLesson('2')!)).toBe('Lesson 2');
+    expect(lessonLabel(findLesson('a')!)).toBe('Appendix A');
+    expect(findLesson('3')).toBeUndefined();
+  });
+
+  it.each(LESSONS.map((l) => [lessonLabel(l), l] as const))('%s has its word lists before its dialogues, readings and examples', (_, lesson) => {
+    const kinds = lesson.blocks.map((b) => b.type);
+    const firstExample = kinds.findIndex((k) => k === 'dialogue' || k === 'reading' || k === 'examples');
+    if (firstExample >= 0) expect(kinds.slice(firstExample)).not.toContain('words');
+  });
+
+  it('moves word lists up only past dialogues, readings and examples', () => {
+    const words: Block = { type: 'words', rows: [['Yes', 'Ee']] };
+    const talk: Block = { type: 'dialogue', lines: [['A', 'Ee']] };
+    const intro: Block = { type: 'text', text: 'Say yes.' };
+    expect(wordsFirst([intro, talk, words, intro])).toEqual([intro, words, talk, intro]);
+    expect(wordsFirst([intro, words])).toEqual([intro, words]);
   });
 
   it('labels chapters and appendices', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ALL, chapterLabel, findChapter, type Chapter } from './book';
+import { findChapter, findLesson, LESSONS, lessonLabel, type Lesson } from './book';
 import type { FillBlank, Question } from './data';
 import { inOrder, instruction, mixedUp, normalize, QUIZ_LENGTH, quizDrills, quizQuestions, quizWords, sameAnswer, shuffle, typedRight, variants } from './quiz';
 
@@ -41,29 +41,29 @@ describe('marking typed answers', () => {
 
 describe('what a quiz is made of', () => {
   it('takes word list rows, leaving out the ones with blanks', () => {
-    const words = quizWords(findChapter('3')!);
+    const words = quizWords(findLesson('3.1')!);
     expect(words).toContainEqual(['Where are you from?', 'Owa dja peni?']);
     expect(words.some(([en]) => en.includes('...'))).toBe(false);
   });
 
   it('leaves out word lists marked not for quizzing', () => {
-    expect(quizWords(findChapter('4')!)).not.toContainEqual(['To sing', 'Okwiimba']);
+    expect(quizWords(findLesson('4.4')!)).not.toContainEqual(['To sing', 'Okwiimba']);
   });
 
   it('drills the grammar tables, cell by cell', () => {
-    const drills = quizDrills(findChapter('3')!);
+    const drills = quizDrills(findLesson('3.2')!);
     expect(drills).toContainEqual(expect.objectContaining({ prompt: 'Subject Concords for Active Verbs: Ame (positive), Past', answer: 'Onda' }));
     expect(drills).toContainEqual(expect.objectContaining({ prompt: 'Subject Concords for Stative Verbs: Vo (negative), Present', answer: 'Kave' }));
     // Footnote marks aren't answers.
     expect(drills.some((d) => d.answer.includes('*'))).toBe(false);
-    expect(quizDrills(findChapter('1')!)).toEqual([]);
+    expect(quizDrills(findLesson('1.1')!)).toEqual([]);
   });
 });
 
 describe('every quiz', () => {
-  it.each(ALL.map((c) => [chapterLabel(c), c] as const))('%s asks ten fair questions', (_, chapter: Chapter) => {
+  it.each(LESSONS.map((l) => [lessonLabel(l), l] as const))('%s asks ten fair questions', (_, lesson: Lesson) => {
     for (let seed = 1; seed <= 5; seed++) {
-      const qs = quizQuestions(chapter, seeded(seed));
+      const qs = quizQuestions(lesson, seeded(seed));
       expect(qs).toHaveLength(QUIZ_LENGTH);
       for (const q of qs) {
         if (q.type === 'multiple-choice') {
@@ -84,38 +84,40 @@ describe('every quiz', () => {
 
   it('mixes hand-written questions, a matching question, drills and typed answers', () => {
     const kinds = (qs: Question[]) => new Set(qs.map((q) => (q.instruction ?? q.type).toString()));
-    const ch3 = kinds(quizQuestions(findChapter('3')!, seeded()));
+    const ch3 = kinds(quizQuestions(findLesson('3.2')!, seeded()));
     expect(ch3).toContain('matching');
     expect(ch3).toContain('Choose the form');
     expect(ch3).toContain('Type it in Oshikwanyama');
-    const ch1 = quizQuestions(findChapter('1')!, seeded());
+    const ch1 = quizQuestions(findLesson('1.1')!, seeded());
     expect(ch1.filter((q) => !q.instruction && q.type !== 'matching').length).toBeGreaterThan(0);
   });
 
-  it('borrows earlier chapters’ words when a chapter has few of its own', () => {
-    const ch12 = findChapter('12')!;
-    expect(quizWords(ch12)).toEqual([]);
-    expect(quizQuestions(ch12, seeded())).toHaveLength(QUIZ_LENGTH);
+  it('borrows the words of the lessons just before when a lesson has few of its own', () => {
+    const verbs = findLesson('3.2')!;
+    expect(quizWords(verbs)).toEqual([]);
+    const asked = quizQuestions(verbs, seeded()).flatMap((q) =>
+      q.type === 'matching' ? q.pairs.flatMap((p) => [p.English, p.Oshikwanyama]) : q.type === 'fill-blank' ? [q.prompt] : [],
+    );
+    // Lesson 3.1's phrases, then lesson 2's: never words from further back, like chapter 1's.
+    const nearest = [...quizWords(findLesson('3.1')!), ...quizWords(findLesson('2')!)].flat();
+    expect(asked.length).toBeGreaterThan(0);
+    for (const w of asked) expect(nearest).toContain(w);
+    expect(quizQuestions(findLesson('12.3')!, seeded())).toHaveLength(QUIZ_LENGTH);
   });
 });
 
-describe('a chapter with little in it', () => {
+describe('a lesson with little in it', () => {
   // Not in the book: two words, and a drill table too small for wrong options.
-  const tiny: Chapter = {
+  const tiny: Lesson = {
     id: 'z',
+    slug: 'tiny',
     title: 'Tiny',
-    english: 'Tiny',
-    page: 1,
-    parts: [
-      {
-        slug: 'tiny',
-        title: 'Tiny',
-        blocks: [
-          { type: 'words', rows: [['Lion', 'Onghoshi'], ['Lion', 'Onghoshi'], ['Long sentence about lions here', 'Onghoshi ihai li omuti nande nande']] },
-          { type: 'table', head: ['Person', 'Form'], rows: [['Ame', 'ndi'], ['Ove', 'ndi']], drill: { labels: 1 } },
-          { type: 'table', title: 'Named', head: ['Person', ''], rows: [['Ame', 'ndi'], ['Ove', 'u'], ['Ye', 'a']], drill: { labels: 1 } },
-        ],
-      },
+    grammar: false,
+    chapter: findChapter('1')!,
+    blocks: [
+      { type: 'words', rows: [['Lion', 'Onghoshi'], ['Lion', 'Onghoshi'], ['Long sentence about lions here', 'Onghoshi ihai li omuti nande nande']] },
+      { type: 'table', head: ['Person', 'Form'], rows: [['Ame', 'ndi'], ['Ove', 'ndi']], drill: { labels: 1 } },
+      { type: 'table', title: 'Named', head: ['Person', ''], rows: [['Ame', 'ndi'], ['Ove', 'u'], ['Ye', 'a']], drill: { labels: 1 } },
     ],
   };
 

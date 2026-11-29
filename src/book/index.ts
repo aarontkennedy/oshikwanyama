@@ -14,7 +14,9 @@ import { ch09 } from './ch09';
 import { ch10 } from './ch10';
 import { ch11 } from './ch11';
 import { ch12 } from './ch12';
-import type { Block, Chapter, Pair, Part } from './types';
+import type { Question } from '../data';
+import questions from './questions.json';
+import type { Block, Chapter, Pair } from './types';
 
 export type { Block, Chapter, Pair, Part } from './types';
 
@@ -44,34 +46,90 @@ export function* allBlocks(blocks: readonly Block[]): Generator<Block> {
   }
 }
 
-/** Every block in a chapter, with the part it's in. */
-export function* chapterBlocks(c: Chapter): Generator<{ part: Part; block: Block }> {
-  for (const part of c.parts) for (const block of allBlocks(part.blocks)) yield { part, block };
+/** One part of a book chapter, on its own page with its own quiz. */
+export interface Lesson {
+  /** "3.2" for a chapter's second part; "2" or "a" when a chapter is all one part. */
+  id: string;
+  /** The part's name in the book data (Part.slug). */
+  slug: string;
+  /** In English: the part's title, or the chapter's subject when it's all one part. */
+  title: string;
+  grammar: boolean;
+  /** Word lists first, then the rest in the book's order (toLesson). */
+  blocks: Block[];
+  /** The book chapter it comes from. */
+  chapter: Chapter;
+  /** Hand-written quiz questions, asked alongside the ones made from the word lists. */
+  questions?: Question[];
 }
+
+const isExample = (b: Block) => b.type === 'dialogue' || b.type === 'reading' || b.type === 'examples';
+
+/**
+ * Word lists go before the dialogues, readings and examples that use them: each one that comes
+ * later in the book moves up to just before the first of those. The rest keep the book's order.
+ */
+export function wordsFirst(blocks: readonly Block[]): Block[] {
+  const first = blocks.findIndex(isExample);
+  if (first < 0) return [...blocks];
+  const before = blocks.slice(0, first);
+  const after = blocks.slice(first);
+  return [...before, ...after.filter((b) => b.type === 'words'), ...after.filter((b) => b.type !== 'words')];
+}
+
+const QUESTIONS = questions as Record<string, Question[]>;
+
+function toLessons(chapter: Chapter): Lesson[] {
+  const one = chapter.parts.length === 1;
+  return chapter.parts.map((part, i) => {
+    const id = one ? chapter.id : `${chapter.id}.${i + 1}`;
+    return {
+      id,
+      slug: part.slug,
+      title: one ? chapter.english : part.title,
+      grammar: !!part.grammar,
+      blocks: wordsFirst(part.blocks),
+      chapter,
+      ...(QUESTIONS[id] ? { questions: QUESTIONS[id] } : {}),
+    };
+  });
+}
+
+/** Every lesson, in the book's order. */
+export const LESSONS: Lesson[] = ALL.flatMap(toLessons);
+
+export const findLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
+
+/** "Lesson 3.2", or "Appendix A". */
+export const lessonLabel = (l: Lesson): string => (/^\d/.test(l.id) ? `Lesson ${l.id}` : `Appendix ${l.id.toUpperCase()}`);
+
+/** The lessons from one book chapter. */
+export const lessonsOf = (c: Chapter): Lesson[] => LESSONS.filter((l) => l.chapter === c);
+
+/** Every block in a lesson, including those inside Quick Tips. */
+export const lessonBlocks = (l: Lesson): Block[] => [...allBlocks(l.blocks)];
 
 export interface WordEntry {
   pair: Pair;
-  chapter: Chapter;
-  part: Part;
+  lesson: Lesson;
 }
 
 /** Every row of every word list in the book. */
-export const WORDS: WordEntry[] = ALL.flatMap((chapter) =>
-  [...chapterBlocks(chapter)].flatMap(({ part, block }) => (block.type === 'words' ? block.rows.map((pair) => ({ pair, chapter, part })) : [])),
+export const WORDS: WordEntry[] = LESSONS.flatMap((lesson) =>
+  lessonBlocks(lesson).flatMap((block) => (block.type === 'words' ? block.rows.map((pair) => ({ pair, lesson })) : [])),
 );
 
 export interface ProverbEntry {
   oshikwanyama: string;
   english: string;
   meaning: string;
-  chapter: Chapter;
-  part: Part;
+  lesson: Lesson;
 }
 
 /** "Omukwanyama ta ti": every proverb in the book, in order. */
-export const PROVERBS: ProverbEntry[] = ALL.flatMap((chapter) =>
-  [...chapterBlocks(chapter)].flatMap(({ part, block }) => (block.type === 'proverb' ? [{ ...block, chapter, part }] : [])),
+export const PROVERBS: ProverbEntry[] = LESSONS.flatMap((lesson) =>
+  lessonBlocks(lesson).flatMap((block) => (block.type === 'proverb' ? [{ oshikwanyama: block.oshikwanyama, english: block.english, meaning: block.meaning, lesson }] : [])),
 );
 
 /** Every Grammar Corner, in order. */
-export const GRAMMAR: { chapter: Chapter; part: Part }[] = CHAPTERS.flatMap((chapter) => chapter.parts.filter((p) => p.grammar).map((part) => ({ chapter, part })));
+export const GRAMMAR: Lesson[] = LESSONS.filter((l) => l.grammar);

@@ -313,6 +313,18 @@ export const ch08: Chapter = {
       title: 'Object Pronouns',
       grammar: true,
       blocks: [
+        { type: 'text', text: 'Like in English, personal pronouns have special object pronouns:' },
+        {
+          type: 'words',
+          rows: [
+            ['Me', 'nge'],
+            ['You (singular)', 'ku'],
+            ['Her / Him', 'mu'],
+            ['Us', 'tu'],
+            ['You (plural)', 'mu'],
+            ['Them', 'va'],
+          ],
+        },
         { type: 'text', text: 'Consider the following translations:' },
         {
           type: 'examples',
@@ -359,18 +371,6 @@ export const ch08: Chapter = {
           rows: [
             ['Don’t beat it! (the dog)', 'Ino i denga! (ombwa)'],
             ['Bring it! (a thing)', 'Shi eta! (oshinima)'],
-          ],
-        },
-        { type: 'text', text: 'Like in English, personal pronouns have special object pronouns:' },
-        {
-          type: 'words',
-          rows: [
-            ['Me', 'nge'],
-            ['You (singular)', 'ku'],
-            ['Her / Him', 'mu'],
-            ['Us', 'tu'],
-            ['You (plural)', 'mu'],
-            ['Them', 'va'],
           ],
         },
         { type: 'text', text: '_Nge_, as a special case, is always put after the verb, even for commands.' },

@@ -375,7 +375,8 @@ a {
   flex: none;
   display: grid;
   place-items: center;
-  width: var(--tap);
+  /* Wide enough for "12.4", so every lesson number lines up. */
+  width: 3.4em;
   height: var(--tap);
   border-radius: var(--radius-pill);
   background: var(--tint);
@@ -405,7 +406,25 @@ a {
   font-weight: 600;
 }
 
-/* --- A chapter --- */
+/* A book chapter's heading over its lessons: "Chapter 3: Owa dja peni?", then its subject. */
+.chapter-label {
+  margin-top: var(--space-5);
+  color: var(--text);
+  font-size: var(--text-md);
+}
+
+.chapter-label .chapter-sub {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.look-up {
+  margin-top: var(--space-5);
+}
+
+/* --- A lesson --- */
 
 .eyebrow {
   margin: 0 0 var(--space-1);
@@ -418,7 +437,6 @@ a {
   margin-bottom: var(--space-1);
 }
 
-.toc ul,
 .links {
   list-style: none;
   margin: 0;
@@ -427,7 +445,6 @@ a {
   gap: var(--space-1);
 }
 
-.toc-link,
 .link-row {
   display: flex;
   align-items: center;
@@ -443,27 +460,14 @@ a {
   text-decoration: none;
 }
 
-.part {
-  scroll-margin-top: var(--space-4);
-}
-
-.part h2 {
-  margin: var(--space-5) 0 var(--space-2);
-  padding-top: var(--space-4);
-  border-top: 2px solid var(--border);
-  font-size: var(--text-xl);
-}
-
 .kicker {
-  display: block;
-  font-size: var(--text-sm);
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-.chapter h3,
-.reference h3 {
+.chapter h2,
+.reference h2 {
   margin: var(--space-4) 0 var(--space-2);
   font-size: var(--text-lg);
 }
@@ -602,7 +606,7 @@ thead th {
   background: var(--tint);
 }
 
-.box h3 {
+.box h2 {
   margin: var(--space-3) 0 var(--space-2);
   color: var(--on-tint);
 }
@@ -622,7 +626,7 @@ thead th {
   margin: 0 0 var(--space-2);
 }
 
-.song h3 {
+.song h2 {
   margin-top: 0;
 }
 
