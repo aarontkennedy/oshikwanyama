@@ -7,7 +7,11 @@ const OUT = new URL('../public/icons/', import.meta.url);
 const BG = [0x00, 0x35, 0x80];
 const BUBBLE = [0xff, 0xff, 0xff];
 // The flag's blue, red and green.
-const DOT_COLORS = [[0x00, 0x35, 0x80], [0xd2, 0x10, 0x34], [0x00, 0x95, 0x43]];
+const DOT_COLORS = [
+  [0x00, 0x35, 0x80],
+  [0xd2, 0x10, 0x34],
+  [0x00, 0x95, 0x43],
+];
 const SAMPLES = 4; // supersampling per axis for clean edges
 
 // Kept inside the central 60% so it survives maskable cropping.
@@ -66,12 +70,16 @@ function png(size) {
       const sum = [0, 0, 0];
       for (let sy = 0; sy < SAMPLES; sy++) {
         for (let sx = 0; sx < SAMPLES; sx++) {
-          const c = colorAt((x + (sx + 0.5) / SAMPLES) / size, (y + (sy + 0.5) / SAMPLES) / size);
+          const c = colorAt(
+            (x + (sx + 0.5) / SAMPLES) / size,
+            (y + (sy + 0.5) / SAMPLES) / size,
+          );
           for (let ch = 0; ch < 3; ch++) sum[ch] += c[ch];
         }
       }
       const o = y * stride + 1 + x * 3;
-      for (let ch = 0; ch < 3; ch++) raw[o + ch] = Math.round(sum[ch] / (SAMPLES * SAMPLES));
+      for (let ch = 0; ch < 3; ch++)
+        raw[o + ch] = Math.round(sum[ch] / (SAMPLES * SAMPLES));
     }
   }
   const ihdr = Buffer.alloc(13);

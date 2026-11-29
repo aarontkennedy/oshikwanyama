@@ -2,7 +2,8 @@
 // and email links where there's no share sheet. Nothing is sent by the app itself.
 
 export const SHARE_TITLE = 'Oshikwanyama';
-export const SHARE_TEXT = 'Learn Oshikwanyama on your phone with the Hai ti! beginner’s guide: every chapter, with quizzes. No ads or accounts, and it works offline.';
+export const SHARE_TEXT =
+  'Learn Oshikwanyama on your phone with the Hai ti! beginner’s guide: every chapter, with quizzes. No ads or accounts, and it works offline.';
 const EMAIL_SUBJECT = 'An Oshikwanyama app for your phone';
 
 /** The app's address, without any chapter in the URL. */

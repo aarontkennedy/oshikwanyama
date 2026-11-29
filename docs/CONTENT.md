@@ -1,6 +1,6 @@
 # The book and how it was adapted
 
-Source: *Hai ti! A Beginner's Guide to Oshikwanyama*, © 2004 Thera Crane, Karl
+Source: _Hai ti! A Beginner's Guide to Oshikwanyama_, © 2004 Thera Crane, Karl
 Lindgren-Streicher and Andy Wingo, CC BY-SA 2.0 (once at schoolnet.na/language). The
 adaptation in `src/book/` is CC BY-SA 4.0 (allowed by section 4b of the 2.0 licence: "a later
 version of this License with the same License Elements"). The About page credits the
@@ -11,7 +11,7 @@ authors and links both licences.
 The text was taken from the book's PDF and checked against page images wherever the PDF's
 text came out in the wrong order (tables, two-column exercises, the Grammar Reference).
 Oshikwanyama spellings are left exactly as printed, including ones that vary between pages
-(for example *omulongi ouliyambi* in the chapter 3 dialogue and *omulongi omuliyambi* in its
+(for example _omulongi ouliyambi_ in the chapter 3 dialogue and _omulongi omuliyambi_ in its
 word list), since they may be dialect or the authors' choice.
 
 ## Changes from the book
@@ -57,7 +57,7 @@ word list), since they may be dialect or the authors' choice.
   - Chapter 10's Adjectives starts with the list of common adjectives and its sentence.
   - Chapter 9's national holidays, after Telling Time in the book, are a chapter of their own,
     "Holidays".
-- **English summaries** of each chapter's title (such as "Greetings" for *Wa lele po?*) are
+- **English summaries** of each chapter's title (such as "Greetings" for _Wa lele po?_) are
   the app's.
 - **Quizzes** are the app's: they're made from the book's word lists and tables, so every
   answer is the book's.

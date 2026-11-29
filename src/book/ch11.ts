@@ -127,7 +127,10 @@ export const ch11: Chapter = {
             ['Can I paint my room?', 'Nandi painde onduda yange?'],
             ['What’s wrong?', 'Oshike sha puka?'],
             ['Can I help you?', 'Nandi ku kwafe?'],
-            ['Where can I plant a garden?', 'Openi handi dulu okuninga oshikunino?'],
+            [
+              'Where can I plant a garden?',
+              'Openi handi dulu okuninga oshikunino?',
+            ],
           ],
         },
       ],
@@ -155,8 +158,14 @@ export const ch11: Chapter = {
           type: 'examples',
           from: 'oshikwanyama',
           rows: [
-            ['Ondi wete ovamati tava kombo.', 'I see the boys [who are] sweeping.'],
-            ['oMaria a teleka oukuki.', 'It is Maria who cooked the fat cakes.'],
+            [
+              'Ondi wete ovamati tava kombo.',
+              'I see the boys [who are] sweeping.',
+            ],
+            [
+              'oMaria a teleka oukuki.',
+              'It is Maria who cooked the fat cakes.',
+            ],
             ['Olye ta imbi?', 'Who is singing? (It is who that is singing?)'],
           ],
         },
@@ -168,12 +177,27 @@ export const ch11: Chapter = {
       subtitle: 'Mo, po and ko as the subject of a sentence',
       grammar: true,
       blocks: [
-        { type: 'text', text: 'When _mo_, _po_, and _ko_ are used in the subject of a sentence, they have their own subject concords.' },
+        {
+          type: 'text',
+          text: 'When _mo_, _po_, and _ko_ are used in the subject of a sentence, they have their own subject concords.',
+        },
         {
           type: 'table',
-          head: ['Pronoun of place', 'Past Active', 'Present Active', 'Future Active', 'Present Stative'],
+          head: [
+            'Pronoun of place',
+            'Past Active',
+            'Present Active',
+            'Future Active',
+            'Present Stative',
+          ],
           rows: [
-            ['po (pu-)', 'opa / opwa', 'otapu / otapa', 'otapu ka / otapa ka', 'opu / ope'],
+            [
+              'po (pu-)',
+              'opa / opwa',
+              'otapu / otapa',
+              'otapu ka / otapa ka',
+              'opu / ope',
+            ],
             ['ko (ku-)', 'okwa', 'otaku', 'otaku ka', 'oku'],
             ['mo (mu-)', 'omwa', 'otamu', 'otamu ka', 'omu'],
           ],
@@ -190,11 +214,33 @@ export const ch11: Chapter = {
             ['Omu na ovanhu mongeleka.', 'There are people in the church.'],
           ],
         },
-        { type: 'text', text: 'Be careful not to confuse these concords with the subject concords for people.' },
-        { type: 'examples', from: 'oshikwanyama', rows: [['[Mongulu] omwa kaka.', 'It is dirty [in the room]. (NOT “You all are dirty”)']] },
-        { type: 'text', text: '_Mo_, _po_, and _ko_ are also used frequently in fixed expressions:' },
-        { type: 'examples', from: 'oshikwanyama', rows: [['Johanna omo e li?', 'Is Johanna in there?']] },
-        { type: 'text', text: 'You will undoubtedly discover many more as you listen to native speakers.' },
+        {
+          type: 'text',
+          text: 'Be careful not to confuse these concords with the subject concords for people.',
+        },
+        {
+          type: 'examples',
+          from: 'oshikwanyama',
+          rows: [
+            [
+              '[Mongulu] omwa kaka.',
+              'It is dirty [in the room]. (NOT “You all are dirty”)',
+            ],
+          ],
+        },
+        {
+          type: 'text',
+          text: '_Mo_, _po_, and _ko_ are also used frequently in fixed expressions:',
+        },
+        {
+          type: 'examples',
+          from: 'oshikwanyama',
+          rows: [['Johanna omo e li?', 'Is Johanna in there?']],
+        },
+        {
+          type: 'text',
+          text: 'You will undoubtedly discover many more as you listen to native speakers.',
+        },
         {
           type: 'text',
           text: '_Po_ is also useful for expressing the ideas of “just” and “about to.” For example, _Opo nda lya / Opo nda li_ means “I just ate”, and _Otu li pokumana_ means “We’re about to finish, yo.”',
@@ -212,7 +258,10 @@ export const ch11: Chapter = {
           type: 'examples',
           rows: [
             ['I want you to go to school.', 'Onda hala u ye kofikola.'],
-            ['The teachers want the learners to stand up.', 'Ovalongi ova hala ovanafikola va fikame.'],
+            [
+              'The teachers want the learners to stand up.',
+              'Ovalongi ova hala ovanafikola va fikame.',
+            ],
             ['I don’t want her to talk.', 'Inandi hala a popye.'],
           ],
         },
@@ -241,8 +290,19 @@ export const ch11: Chapter = {
           type: 'text',
           text: 'Thus, the sentence “Do you want me to eat?” is translated as _Owa hala ndi lye?_ “Rebecca wants Johanna to pound mahangu.” is _Rebecca okwa hala Johanna a twe omahangu._',
         },
-        { type: 'text', text: 'For other kinds of nouns, use the object pronoun as the subjunctive concord:' },
-        { type: 'examples', rows: [['Meme Foibe wants the goats to get out.', 'Meme Foibe okwa hala oikombo i dje ko.']] },
+        {
+          type: 'text',
+          text: 'For other kinds of nouns, use the object pronoun as the subjunctive concord:',
+        },
+        {
+          type: 'examples',
+          rows: [
+            [
+              'Meme Foibe wants the goats to get out.',
+              'Meme Foibe okwa hala oikombo i dje ko.',
+            ],
+          ],
+        },
         {
           type: 'text',
           text: 'English words like “let” and “should” often indicate a desire that something occur: “Let’s go”, “Should we buy?”, etc. Again, in Oshikwanyama, we use the subjunctive voice. The prefix _na-_ is often added to the concord for emphasis.',
@@ -282,8 +342,10 @@ export const ch11: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 2',
-          instruction: 'Translate the following sentences into Oshikwanyama. Use correct subjunctive forms.',
-          example: 'I want you to buy me a beer → Onda hala u landele nge obiila.',
+          instruction:
+            'Translate the following sentences into Oshikwanyama. Use correct subjunctive forms.',
+          example:
+            'I want you to buy me a beer → Onda hala u landele nge obiila.',
           items: [
             'The principal wants the learners to pass (pita).',
             'He does not want them to fail. (dopa).',
@@ -308,10 +370,30 @@ export const ch11: Chapter = {
           type: 'table',
           head: ['Extension', 'Meaning', 'English', 'Oshikwanyama'],
           rows: [
-            ['-afana', '... each other', 'We saw each other.', 'Otwa monafana.'],
-            ['-ela', '... for / on behalf of', 'I bought some sweets for her.', 'Onde mu landela ouleke.'],
-            ['-ifa', 'to make ...', 'Don’t make me angry.', 'Ino handukifa nge.'],
-            ['li-', '... itself / each other', 'Did you wash yourself?', 'Owe likosha?'],
+            [
+              '-afana',
+              '... each other',
+              'We saw each other.',
+              'Otwa monafana.',
+            ],
+            [
+              '-ela',
+              '... for / on behalf of',
+              'I bought some sweets for her.',
+              'Onde mu landela ouleke.',
+            ],
+            [
+              '-ifa',
+              'to make ...',
+              'Don’t make me angry.',
+              'Ino handukifa nge.',
+            ],
+            [
+              'li-',
+              '... itself / each other',
+              'Did you wash yourself?',
+              'Owe likosha?',
+            ],
           ],
         },
       ],

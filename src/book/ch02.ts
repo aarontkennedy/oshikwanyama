@@ -17,7 +17,10 @@ export const ch02: Chapter = {
             ['I’m thirsty.', 'Onda fya enota.'],
             ['I’m full.', 'Onda kuta.'],
             ['I’m finished.', 'Onda mana.'],
-            ['I’m tired, I want to go to sleep.', 'Onda loloka, onda hala okukofa.'],
+            [
+              'I’m tired, I want to go to sleep.',
+              'Onda loloka, onda hala okukofa.',
+            ],
             ['Where is the water?', 'Omeva oku li peni?'],
             ['I don’t eat meat.', 'Ihandi li ombelela.'],
             ['I don’t understand...', 'Kandi udite ko...'],

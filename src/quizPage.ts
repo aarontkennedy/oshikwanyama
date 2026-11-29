@@ -1,9 +1,23 @@
 // A quiz, one question at a time: answer, Check, see if it was right, Next. At the end, the
 // score, saved if it's a chapter's best. The same page runs a chapter's quiz and the Review.
 import { lessonLabel, type Lesson } from './book';
-import type { FillBlank, Matching, MultipleChoice, Ordering, Question } from './data';
+import type {
+  FillBlank,
+  Matching,
+  MultipleChoice,
+  Ordering,
+  Question,
+} from './data';
 import { backLink, esc } from './html';
-import { inOrder, instruction, mixedUp, quizQuestions, reviewQuestions, shuffle, typedRight } from './quiz';
+import {
+  inOrder,
+  instruction,
+  mixedUp,
+  quizQuestions,
+  reviewQuestions,
+  shuffle,
+  typedRight,
+} from './quiz';
 import { bestScore, saveScore } from './progress';
 
 /** What a quiz page asks, and where it leads. */
@@ -34,8 +48,10 @@ export const reviewQuiz = (lessons: readonly Lesson[]): QuizSet => ({
   questions: (random) => reviewQuestions(lessons, random),
 });
 
-const UP = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
-const DOWN = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+const UP =
+  '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>';
+const DOWN =
+  '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
 
 export class QuizPage {
   private questions: Question[] = [];
@@ -50,7 +66,8 @@ export class QuizPage {
   private picked: { side: 'word' | 'meaning'; i: number } | null = null;
   private matched = new Set<number>();
   private missed = false;
-  private readonly q = <T extends HTMLElement = HTMLElement>(sel: string) => this.root.querySelector<T>(sel)!;
+  private readonly q = <T extends HTMLElement = HTMLElement>(sel: string) =>
+    this.root.querySelector<T>(sel)!;
 
   constructor(
     private readonly root: HTMLElement,
@@ -82,7 +99,10 @@ export class QuizPage {
     const q = this.question;
     if (q.type === 'ordering') this.order = mixedUp(q.items, this.random);
     const n = this.questions.length;
-    const hint = q.type === 'fill-blank' && q.hint.trim() ? `<p class="hint">Hint: ${esc(q.hint)}</p>` : '';
+    const hint =
+      q.type === 'fill-blank' && q.hint.trim()
+        ? `<p class="hint">Hint: ${esc(q.hint)}</p>`
+        : '';
     this.root.innerHTML = `${backLink(this.set.back.href, this.set.back.label)}
 <main class="page quiz">
   <p class="eyebrow">${esc(this.set.eyebrow)}</p>
@@ -97,14 +117,18 @@ export class QuizPage {
 </main>`;
     this.wire(q);
     this.setAction();
-    if (q.type === 'fill-blank') this.q<HTMLInputElement>('[data-input]').focus({ preventScroll: true });
+    if (q.type === 'fill-blank')
+      this.q<HTMLInputElement>('[data-input]').focus({ preventScroll: true });
   }
 
   private answerHtml(q: Question): string {
     switch (q.type) {
       case 'multiple-choice':
         return `<div class="options" role="group" aria-label="Answers">${q.options
-          .map((o, i) => `<button type="button" class="option"${q.optionsLang ? ` lang="${q.optionsLang}"` : ''} data-option="${i}" aria-pressed="false">${esc(o.trim())}</button>`)
+          .map(
+            (o, i) =>
+              `<button type="button" class="option"${q.optionsLang ? ` lang="${q.optionsLang}"` : ''} data-option="${i}" aria-pressed="false">${esc(o.trim())}</button>`,
+          )
           .join('')}</div>`;
       case 'fill-blank':
         return `<input class="text-answer" data-input type="text" aria-label="Your answer" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" />`;
@@ -122,10 +146,16 @@ export class QuizPage {
     );
     return `<div class="match">
   <div class="match-col" role="group" aria-label="Oshikwanyama">${q.pairs
-    .map((p, i) => `<button type="button" class="tile" lang="kj" data-word="${i}" aria-pressed="false">${esc(p.Oshikwanyama.trim())}</button>`)
+    .map(
+      (p, i) =>
+        `<button type="button" class="tile" lang="kj" data-word="${i}" aria-pressed="false">${esc(p.Oshikwanyama.trim())}</button>`,
+    )
     .join('')}</div>
   <div class="match-col" role="group" aria-label="English">${meanings
-    .map((i) => `<button type="button" class="tile" data-meaning="${i}" aria-pressed="false">${esc(q.pairs[i].English.trim())}</button>`)
+    .map(
+      (i) =>
+        `<button type="button" class="tile" data-meaning="${i}" aria-pressed="false">${esc(q.pairs[i].English.trim())}</button>`,
+    )
     .join('')}</div>
 </div>`;
   }
@@ -133,14 +163,18 @@ export class QuizPage {
   private wire(q: Question): void {
     this.q('[data-action]').addEventListener('click', () => this.act());
     if (q.type === 'multiple-choice') {
-      this.root.querySelectorAll<HTMLButtonElement>('[data-option]').forEach((b) =>
-        b.addEventListener('click', () => {
-          if (this.answered) return;
-          this.chosen = q.options[Number(b.dataset.option)];
-          this.root.querySelectorAll('[data-option]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-          this.setAction();
-        }),
-      );
+      this.root
+        .querySelectorAll<HTMLButtonElement>('[data-option]')
+        .forEach((b) =>
+          b.addEventListener('click', () => {
+            if (this.answered) return;
+            this.chosen = q.options[Number(b.dataset.option)];
+            this.root
+              .querySelectorAll('[data-option]')
+              .forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+            this.setAction();
+          }),
+        );
     } else if (q.type === 'fill-blank') {
       const input = this.q<HTMLInputElement>('[data-input]');
       input.addEventListener('input', () => this.setAction());
@@ -148,7 +182,9 @@ export class QuizPage {
         if (e.key === 'Enter' && input.value.trim()) this.act();
       });
     } else if (q.type === 'matching') {
-      this.root.querySelectorAll<HTMLButtonElement>('.tile').forEach((b) => b.addEventListener('click', () => this.pick(q, b)));
+      this.root
+        .querySelectorAll<HTMLButtonElement>('.tile')
+        .forEach((b) => b.addEventListener('click', () => this.pick(q, b)));
     } else {
       this.drawOrder();
     }
@@ -164,10 +200,12 @@ export class QuizPage {
     } else {
       if (this.picked.i === i) {
         this.matched.add(i);
-        this.root.querySelectorAll(`[data-word="${i}"], [data-meaning="${i}"]`).forEach((t) => {
-          t.classList.add('matched');
-          t.setAttribute('aria-disabled', 'true');
-        });
+        this.root
+          .querySelectorAll(`[data-word="${i}"], [data-meaning="${i}"]`)
+          .forEach((t) => {
+            t.classList.add('matched');
+            t.setAttribute('aria-disabled', 'true');
+          });
         this.say('');
       } else {
         this.missed = true;
@@ -180,8 +218,18 @@ export class QuizPage {
     }
     this.root.querySelectorAll('.tile').forEach((t) => {
       const el = t as HTMLElement;
-      const me = el.dataset.word !== undefined ? { side: 'word', i: Number(el.dataset.word) } : { side: 'meaning', i: Number(el.dataset.meaning) };
-      el.setAttribute('aria-pressed', String(!!this.picked && this.picked.side === me.side && this.picked.i === me.i));
+      const me =
+        el.dataset.word !== undefined
+          ? { side: 'word', i: Number(el.dataset.word) }
+          : { side: 'meaning', i: Number(el.dataset.meaning) };
+      el.setAttribute(
+        'aria-pressed',
+        String(
+          !!this.picked &&
+            this.picked.side === me.side &&
+            this.picked.i === me.i,
+        ),
+      );
     });
     if (this.matched.size === q.pairs.length) this.mark(!this.missed);
   }
@@ -191,7 +239,10 @@ export class QuizPage {
     const n = this.order.length;
     list.innerHTML = this.order
       .map(
-        (item, i) => `<li class="order-item"><span class="order-text">${esc(item)}</span>
+        (
+          item,
+          i,
+        ) => `<li class="order-item"><span class="order-text">${esc(item)}</span>
   <button type="button" class="move" data-move="${i}" data-by="-1" aria-label="Move ${esc(item)} up"${i === 0 ? ' disabled' : ''}>${UP}</button>
   <button type="button" class="move" data-move="${i}" data-by="1" aria-label="Move ${esc(item)} down"${i === n - 1 ? ' disabled' : ''}>${DOWN}</button>
 </li>`,
@@ -205,8 +256,15 @@ export class QuizPage {
         [this.order[from], this.order[to]] = [this.order[to], this.order[from]];
         this.drawOrder();
         // Keep the finger's place: focus the same button on the item's new row, or its other one.
-        const again = list.querySelector<HTMLButtonElement>(`[data-move="${to}"][data-by="${b.dataset.by}"]:not(:disabled)`);
-        (again ?? list.querySelector<HTMLButtonElement>(`[data-move="${to}"]:not(:disabled)`))?.focus();
+        const again = list.querySelector<HTMLButtonElement>(
+          `[data-move="${to}"][data-by="${b.dataset.by}"]:not(:disabled)`,
+        );
+        (
+          again ??
+          list.querySelector<HTMLButtonElement>(
+            `[data-move="${to}"]:not(:disabled)`,
+          )
+        )?.focus();
       }),
     );
   }
@@ -216,7 +274,8 @@ export class QuizPage {
     const button = this.q<HTMLButtonElement>('[data-action]');
     const q = this.question;
     if (this.answered) {
-      button.textContent = this.index === this.questions.length - 1 ? 'See your score' : 'Next';
+      button.textContent =
+        this.index === this.questions.length - 1 ? 'See your score' : 'Next';
       button.disabled = false;
       button.hidden = false;
       return;
@@ -225,7 +284,9 @@ export class QuizPage {
     // Matching marks itself when every pair is found.
     button.hidden = q.type === 'matching';
     button.disabled =
-      (q.type === 'multiple-choice' && this.chosen === null) || (q.type === 'fill-blank' && !this.q<HTMLInputElement>('[data-input]').value.trim());
+      (q.type === 'multiple-choice' && this.chosen === null) ||
+      (q.type === 'fill-blank' &&
+        !this.q<HTMLInputElement>('[data-input]').value.trim());
   }
 
   private act(): void {
@@ -243,12 +304,14 @@ export class QuizPage {
   private checkChoice(q: MultipleChoice): void {
     if (this.chosen === null) return;
     const right = this.chosen === q.correct;
-    this.root.querySelectorAll<HTMLButtonElement>('[data-option]').forEach((b) => {
-      const option = q.options[Number(b.dataset.option)];
-      if (option === q.correct) b.classList.add('right');
-      else if (option === this.chosen) b.classList.add('wrong');
-      b.setAttribute('aria-disabled', 'true');
-    });
+    this.root
+      .querySelectorAll<HTMLButtonElement>('[data-option]')
+      .forEach((b) => {
+        const option = q.options[Number(b.dataset.option)];
+        if (option === q.correct) b.classList.add('right');
+        else if (option === this.chosen) b.classList.add('wrong');
+        b.setAttribute('aria-disabled', 'true');
+      });
     this.mark(right, right ? '' : q.correct, q.explanation);
   }
 
@@ -263,7 +326,9 @@ export class QuizPage {
 
   private checkOrder(q: Ordering): void {
     const right = inOrder(this.order, q.items);
-    this.root.querySelectorAll<HTMLButtonElement>('[data-move]').forEach((b) => (b.disabled = true));
+    this.root
+      .querySelectorAll<HTMLButtonElement>('[data-move]')
+      .forEach((b) => (b.disabled = true));
     this.q('[data-order]').classList.add(right ? 'right' : 'wrong');
     this.mark(right, right ? '' : q.items.join(', '));
   }
@@ -304,7 +369,12 @@ export class QuizPage {
     const id = this.set.scoreId;
     const before = id ? bestScore(id) : undefined;
     const best = id ? saveScore(id, { correct: this.right, total }) : false;
-    const message = this.right === total ? 'Every one right. Well done!' : this.right >= total * 0.7 ? 'Nicely done.' : this.set.lookOver;
+    const message =
+      this.right === total
+        ? 'Every one right. Well done!'
+        : this.right >= total * 0.7
+          ? 'Nicely done.'
+          : this.set.lookOver;
     const { href, label } = this.set.back;
     this.root.innerHTML = `${backLink(href, label)}
 <main class="page quiz done">

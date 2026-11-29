@@ -96,7 +96,11 @@ export const ch05: Chapter = {
         },
         {
           type: 'table',
-          head: ['Noun class', 'Prefix of singular nouns', 'Prefix of plural nouns'],
+          head: [
+            'Noun class',
+            'Prefix of singular nouns',
+            'Prefix of plural nouns',
+          ],
           rows: [
             ['1*', 'omu-', 'ova-'],
             ['1a**', '(none)', 'oo-'],
@@ -124,9 +128,21 @@ export const ch05: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 1',
-          instruction: 'Translate the following Oshikwanyama words into English, then form their plural in Oshikwanyama.',
+          instruction:
+            'Translate the following Oshikwanyama words into English, then form their plural in Oshikwanyama.',
           example: 'Omumwameme → Sibling → Ovamwameme',
-          items: ['Omumwamemekadona', 'Tate', 'Omushiinda', 'Kaume', 'Omumwaina', 'Etanga', 'Okayaxa', 'Omulongo', 'Ongobe', 'Oshikombo'],
+          items: [
+            'Omumwamemekadona',
+            'Tate',
+            'Omushiinda',
+            'Kaume',
+            'Omumwaina',
+            'Etanga',
+            'Okayaxa',
+            'Omulongo',
+            'Ongobe',
+            'Oshikombo',
+          ],
         },
       ],
     },
@@ -151,7 +167,10 @@ export const ch05: Chapter = {
             ['Which?', '-lipi?'],
           ],
         },
-        { type: 'text', text: 'Questions are formed in two ways. The first way is to put the question word at the end of the sentence:' },
+        {
+          type: 'text',
+          text: 'Questions are formed in two ways. The first way is to put the question word at the end of the sentence:',
+        },
         {
           type: 'examples',
           rows: [
@@ -232,7 +251,10 @@ export const ch05: Chapter = {
             ['ee- (group 5 plural)', 'd-'],
           ],
         },
-        { type: 'text', text: 'To form a possessive pronoun, select the proper prefix from the chart above and combine it with the root of the person you want:' },
+        {
+          type: 'text',
+          text: 'To form a possessive pronoun, select the proper prefix from the chart above and combine it with the root of the person you want:',
+        },
         {
           type: 'table',
           head: ['English', 'Oshikwanyama person', 'Possessive Root'],
@@ -261,12 +283,14 @@ export const ch05: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 3',
-          instruction: 'a. Draw up your own family tree. Present it to a friend. b. Ask who the members of an Owambo family are and how they relate to each other. Then draw up their family tree. Good lucky!',
+          instruction:
+            'a. Draw up your own family tree. Present it to a friend. b. Ask who the members of an Owambo family are and how they relate to each other. Then draw up their family tree. Good lucky!',
         },
         {
           type: 'practice',
           title: 'Exercise 4',
-          instruction: 'Match each noun with the correct possessive concord: loye, wange, vaye, yange, yavo, yoye, ange, yoye, koye, ketu, letu, yavo, kaye, deni, avo.',
+          instruction:
+            'Match each noun with the correct possessive concord: loye, wange, vaye, yange, yavo, yoye, ange, yoye, koye, ketu, letu, yavo, kaye, deni, avo.',
           items: [
             'meme (my)',
             'ongobe (your)',
@@ -301,8 +325,18 @@ export const ch05: Chapter = {
           title: 'Oshikundu Shetu',
           note: 'By Papa François',
           verses: [
-            ['Oshikundu shetu', 'Omalodu etu', 'Omaongo etu', 'Oikulya yo moNamibia'],
-            ['Oshifima shetu', 'Omungome wetu', 'Omahola etu', 'Oikulya yo moNamibia'],
+            [
+              'Oshikundu shetu',
+              'Omalodu etu',
+              'Omaongo etu',
+              'Oikulya yo moNamibia',
+            ],
+            [
+              'Oshifima shetu',
+              'Omungome wetu',
+              'Omahola etu',
+              'Oikulya yo moNamibia',
+            ],
           ],
         },
       ],

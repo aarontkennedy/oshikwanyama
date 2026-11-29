@@ -8,8 +8,11 @@ import { bestScore, saveScore } from './progress';
 
 let stop = () => {};
 const root = () => document.getElementById('app')!;
-const $ = <T extends HTMLElement = HTMLElement>(sel: string) => root().querySelector<T>(sel)!;
-const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => [...root().querySelectorAll<T>(sel)];
+const $ = <T extends HTMLElement = HTMLElement>(sel: string) =>
+  root().querySelector<T>(sel)!;
+const $$ = <T extends HTMLElement = HTMLElement>(sel: string) => [
+  ...root().querySelectorAll<T>(sel),
+];
 const click = (sel: string) => $(sel).click();
 const go = (hash: string) => {
   location.hash = hash;
@@ -44,22 +47,44 @@ describe('the contents', () => {
     expect(text('main h1')).toBe('Oshikwanyama');
     expect($('main h1').getAttribute('lang')).toBe('kj');
     expect($('.topbar h1')).toBeNull();
-    expect($$('.topbar .top-icon').map((el) => el.getAttribute('aria-label'))).toEqual(['Search the words', 'Share', 'Settings', 'About']);
-    expect($('[aria-label="Search the words"]').getAttribute('href')).toBe('#/words');
-    expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual(['#/chapter/1', '#/chapter/2', '#/chapter/3']);
-    expect(cards.slice(0, LESSONS.length).map((a) => a.querySelector('.card-num')!.textContent)).toEqual(LESSONS.map((_, i) => String(i + 1)));
+    expect(
+      $$('.topbar .top-icon').map((el) => el.getAttribute('aria-label')),
+    ).toEqual(['Search the words', 'Share', 'Settings', 'About']);
+    expect($('[aria-label="Search the words"]').getAttribute('href')).toBe(
+      '#/words',
+    );
+    expect(cards.slice(0, 3).map((a) => a.getAttribute('href'))).toEqual([
+      '#/chapter/1',
+      '#/chapter/2',
+      '#/chapter/3',
+    ]);
+    expect(
+      cards
+        .slice(0, LESSONS.length)
+        .map((a) => a.querySelector('.card-num')!.textContent),
+    ).toEqual(LESSONS.map((_, i) => String(i + 1)));
     // The appendices are chapters like the rest, at the end.
     expect(cards[LESSONS.length - 3].textContent).toContain('In the classroom');
-    expect(cards[LESSONS.length - 1].querySelector('.card-title')!.textContent).toBe('Dealing with unwanted suitors');
+    expect(
+      cards[LESSONS.length - 1].querySelector('.card-title')!.textContent,
+    ).toBe('Dealing with unwanted suitors');
     expect(cards[0].textContent).toContain('Greetings');
     // A subtitle says what a chapter covers where the title doesn't; Grammar Corners aren't marked.
-    expect(cards[1].querySelector('.card-title')!.textContent).toBe('Personal Pronouns');
-    expect(cards[1].querySelector('.card-sub')!.textContent).toBe('I, you, he or she, we, you all and they');
+    expect(cards[1].querySelector('.card-title')!.textContent).toBe(
+      'Personal Pronouns',
+    );
+    expect(cards[1].querySelector('.card-sub')!.textContent).toBe(
+      'I, you, he or she, we, you all and they',
+    );
     expect(cards[0].querySelector('.card-sub')).toBeNull();
-    expect(cards[1].querySelector('.card-best')!.textContent).toBe('Best quiz score: 8 of 10');
+    expect(cards[1].querySelector('.card-best')!.textContent).toBe(
+      'Best quiz score: 8 of 10',
+    );
     expect(cards[3].getAttribute('href')).toBe('#/chapter/4');
     expect(cards[3].textContent).toContain('Food, needs and polite requests');
-    expect(cards.slice(-1).map((a) => a.getAttribute('href'))).toEqual(['#/proverbs']);
+    expect(cards.slice(-1).map((a) => a.getAttribute('href'))).toEqual([
+      '#/proverbs',
+    ]);
   });
 
   it('keeps a Review button at the bottom, once a chapter’s quiz is done', () => {
@@ -71,7 +96,9 @@ describe('the contents', () => {
     expect($('.review-bar a').getAttribute('href')).toBe('#/review');
     expect(text('.review-bar')).toBe('Review');
     // Last on the page, so it stays at the bottom of the screen.
-    expect($('main').lastElementChild!.classList.contains('review-bar')).toBe(true);
+    expect($('main').lastElementChild!.classList.contains('review-bar')).toBe(
+      true,
+    );
   });
 
   it('opens the Review, or says there’s nothing to review yet', () => {
@@ -97,7 +124,10 @@ describe('the contents', () => {
 
   it('opens the phone’s share sheet when there is one', async () => {
     const share = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: share,
+    });
     stop = startApp(root());
     click('[data-share]');
     await vi.waitFor(() => expect(share).toHaveBeenCalled());
@@ -125,7 +155,9 @@ describe('a chapter', () => {
     expect(document.title).toBe('Verbs - Oshikwanyama');
     expect(text('.eyebrow')).toBe('Chapter 6');
     expect(text('h1')).toBe('Verbs');
-    expect(text('.summary')).toBe('Concord tables and common active and stative verbs');
+    expect(text('.summary')).toBe(
+      'Concord tables and common active and stative verbs',
+    );
     // Where it is in the book is behind the (i).
     const info = $<HTMLButtonElement>('[data-book-ref]');
     expect(info.getAttribute('aria-label')).toBe('Where this is in the book');
@@ -138,12 +170,18 @@ describe('a chapter', () => {
     expect($('#book-ref').hidden).toBe(true);
     expect(info.getAttribute('aria-expanded')).toBe('false');
     expect($$('.pager a').map((a) => a.textContent)).toEqual(['Back', 'Next']);
-    expect($$('.pager a').map((a) => a.getAttribute('aria-label'))).toEqual(['Back: Chapter 5', 'Next: Chapter 7']);
+    expect($$('.pager a').map((a) => a.getAttribute('aria-label'))).toEqual([
+      'Back: Chapter 5',
+      'Next: Chapter 7',
+    ]);
     expect($('.book-ref [lang="kj"]').textContent).toBe('Owa dja peni?');
     expect($('.toc')).toBeNull();
     expect($('.quiz-bar a').getAttribute('href')).toBe('#/quiz/6');
     expect($('.best')).toBeNull();
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/5', '#/chapter/7']);
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual([
+      '#/chapter/5',
+      '#/chapter/7',
+    ]);
     go('#/chapter/5');
     expect(text('.eyebrow')).toBe('Chapter 5');
   });
@@ -151,7 +189,9 @@ describe('a chapter', () => {
   it('puts the word lists before the dialogues that use them', () => {
     stop = startApp(root());
     go('#/chapter/1');
-    const kinds = $$('main > table.vocab, main > dl.dialogue').map((el) => el.tagName);
+    const kinds = $$('main > table.vocab, main > dl.dialogue').map(
+      (el) => el.tagName,
+    );
     expect(kinds[0]).toBe('TABLE');
     expect(kinds).toContain('DL');
   });
@@ -178,8 +218,15 @@ describe('a chapter', () => {
     const ame = table.querySelector('tbody th')!;
     expect(ame.textContent).toBe('Ame');
     expect(ame.getAttribute('rowspan')).toBe('2');
-    expect(table.querySelector('.sign')!.getAttribute('aria-label')).toBe('Yes');
-    expect(table.querySelectorAll('tbody tr')[1].querySelector('.sign')!.getAttribute('aria-label')).toBe('Not');
+    expect(table.querySelector('.sign')!.getAttribute('aria-label')).toBe(
+      'Yes',
+    );
+    expect(
+      table
+        .querySelectorAll('tbody tr')[1]
+        .querySelector('.sign')!
+        .getAttribute('aria-label'),
+    ).toBe('Not');
   });
 
   it('shows the best quiz score, and no back link on the first chapter', () => {
@@ -187,16 +234,24 @@ describe('a chapter', () => {
     stop = startApp(root());
     go('#/chapter/1');
     expect(text('.best')).toBe('Best score: 4 of 5');
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/2']);
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual([
+      '#/chapter/2',
+    ]);
     go('#/chapter/47');
     expect(text('.eyebrow')).toBe('Chapter 47');
     expect(text('.book-ref')).toBe('In Hai ti!: Efe nge! (page 83)');
     // The last chapter: nothing after it.
-    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual(['#/chapter/46']);
+    expect($$('.pager a').map((a) => a.getAttribute('href'))).toEqual([
+      '#/chapter/46',
+    ]);
     expect($('.pager a').getAttribute('aria-label')).toBe('Back: Chapter 46');
     go('#/chapter/10');
-    expect(text('.summary')).toBe('Saying what you usually do, with its concord table');
-    expect(text('table.grid caption, main h2')).toBe('Subject Concords for Habitual Actions');
+    expect(text('.summary')).toBe(
+      'Saying what you usually do, with its concord table',
+    );
+    expect(text('table.grid caption, main h2')).toBe(
+      'Subject Concords for Habitual Actions',
+    );
     go('#/chapter/1');
     expect($('.summary')).toBeNull(); // no subtitle
   });
@@ -207,31 +262,119 @@ describe('a chapter', () => {
       div.innerHTML = blockHtml(b);
       return div;
     };
-    expect(html({ type: 'text', text: 'Say _Ehee_.' }).querySelector('em[lang="kj"]')!.textContent).toBe('Ehee');
-    expect(html({ type: 'heading', text: 'Ngeno' }).querySelector('h2')).not.toBeNull();
-    expect(html({ type: 'reading', title: 'Recipe', paragraphs: ['Tula omeva.'] }).querySelector('.reading p[lang="kj"]')).not.toBeNull();
-    const dialogue = html({ type: 'dialogue', lines: [['A', 'Ehee.'], ['', '(driving)']] });
+    expect(
+      html({ type: 'text', text: 'Say _Ehee_.' }).querySelector(
+        'em[lang="kj"]',
+      )!.textContent,
+    ).toBe('Ehee');
+    expect(
+      html({ type: 'heading', text: 'Ngeno' }).querySelector('h2'),
+    ).not.toBeNull();
+    expect(
+      html({
+        type: 'reading',
+        title: 'Recipe',
+        paragraphs: ['Tula omeva.'],
+      }).querySelector('.reading p[lang="kj"]'),
+    ).not.toBeNull();
+    const dialogue = html({
+      type: 'dialogue',
+      lines: [
+        ['A', 'Ehee.'],
+        ['', '(driving)'],
+      ],
+    });
     expect(dialogue.querySelector('dd[lang="kj"]')!.textContent).toBe('Ehee.');
     expect(dialogue.querySelector('.stage')!.textContent).toBe('(driving)');
-    const words = html({ type: 'words', title: 'Days', rows: [['Monday', 'Omaandaxa']], notes: ['A _note_.'] });
+    const words = html({
+      type: 'words',
+      title: 'Days',
+      rows: [['Monday', 'Omaandaxa']],
+      notes: ['A _note_.'],
+    });
     expect(words.querySelector('td[lang="kj"]')!.textContent).toBe('Omaandaxa');
     expect(words.querySelector('.notes em')!.textContent).toBe('note');
-    expect(html({ type: 'examples', rows: [['a', 'b']] }).querySelector('li span:last-child')!.getAttribute('lang')).toBe('kj');
-    expect(html({ type: 'examples', from: 'oshikwanyama', rows: [['a', 'b']] }).querySelector('li span')!.getAttribute('lang')).toBe('kj');
-    expect(html({ type: 'examples', from: 'both', rows: [['a', 'b']] }).querySelectorAll('[lang="kj"]')).toHaveLength(2);
-    expect(html({ type: 'list', items: ['one'] }).querySelectorAll('li')).toHaveLength(1);
-    expect(html({ type: 'tip', title: 'Quick Tip', blocks: [{ type: 'text', text: 'x' }] }).querySelector('.tip h2')!.textContent).toBe('Quick Tip');
-    expect(html({ type: 'culture', items: ['Greet first.'] }).querySelector('.culture li')!.textContent).toBe('Greet first.');
-    expect(html({ type: 'proverb', oshikwanyama: 'Okuti kwa dala.', english: 'x', meaning: 'y' }).querySelector('blockquote')!.getAttribute('lang')).toBe('kj');
-    const practice = html({ type: 'practice', title: 'Exercise 1', instruction: 'Do it.', example: 'e', items: ['a'], dialogue: [['A', 'b']] });
-    expect(practice.querySelector('summary')!.textContent).toBe('Practice: Exercise 1');
+    expect(
+      html({ type: 'examples', rows: [['a', 'b']] })
+        .querySelector('li span:last-child')!
+        .getAttribute('lang'),
+    ).toBe('kj');
+    expect(
+      html({ type: 'examples', from: 'oshikwanyama', rows: [['a', 'b']] })
+        .querySelector('li span')!
+        .getAttribute('lang'),
+    ).toBe('kj');
+    expect(
+      html({
+        type: 'examples',
+        from: 'both',
+        rows: [['a', 'b']],
+      }).querySelectorAll('[lang="kj"]'),
+    ).toHaveLength(2);
+    expect(
+      html({ type: 'list', items: ['one'] }).querySelectorAll('li'),
+    ).toHaveLength(1);
+    expect(
+      html({
+        type: 'tip',
+        title: 'Quick Tip',
+        blocks: [{ type: 'text', text: 'x' }],
+      }).querySelector('.tip h2')!.textContent,
+    ).toBe('Quick Tip');
+    expect(
+      html({ type: 'culture', items: ['Greet first.'] }).querySelector(
+        '.culture li',
+      )!.textContent,
+    ).toBe('Greet first.');
+    expect(
+      html({
+        type: 'proverb',
+        oshikwanyama: 'Okuti kwa dala.',
+        english: 'x',
+        meaning: 'y',
+      })
+        .querySelector('blockquote')!
+        .getAttribute('lang'),
+    ).toBe('kj');
+    const practice = html({
+      type: 'practice',
+      title: 'Exercise 1',
+      instruction: 'Do it.',
+      example: 'e',
+      items: ['a'],
+      dialogue: [['A', 'b']],
+    });
+    expect(practice.querySelector('summary')!.textContent).toBe(
+      'Practice: Exercise 1',
+    );
     expect(practice.querySelector('.example')!.textContent).toBe('Example: e');
     expect(practice.querySelector('.dialogue')).not.toBeNull();
-    expect(html({ type: 'practice', title: 'Exercise 2', instruction: '' }).querySelector('.instruction-text')).toBeNull();
-    const song = html({ type: 'song', title: 'Owambo', note: 'Sing it.', verses: [['a', 'b']] });
+    expect(
+      html({
+        type: 'practice',
+        title: 'Exercise 2',
+        instruction: '',
+      }).querySelector('.instruction-text'),
+    ).toBeNull();
+    const song = html({
+      type: 'song',
+      title: 'Owambo',
+      note: 'Sing it.',
+      verses: [['a', 'b']],
+    });
     expect(song.querySelector('p[lang="kj"]')!.innerHTML).toBe('a<br>b');
-    expect(html({ type: 'song', title: 'x', verses: [['a']] }).querySelector('.note')).toBeNull();
-    expect(html({ type: 'table', head: ['', 'x'], rows: [['a', 'b']] }).querySelector('.visually-hidden')).not.toBeNull();
+    expect(
+      html({ type: 'song', title: 'x', verses: [['a']] }).querySelector(
+        '.note',
+      ),
+    ).toBeNull();
+    expect(
+      html({
+        type: 'table',
+        head: ['', 'x'],
+        rows: [['a', 'b']],
+      }).querySelector('.visually-hidden'),
+    ).not.toBeNull();
   });
 });
 
@@ -258,8 +401,12 @@ describe('the look-up pages', () => {
     input.value = 'grandmother';
     input.dispatchEvent(new Event('input'));
     expect(text('[data-count]')).toBe('1 match');
-    expect(shown()[0].querySelector('a')!.getAttribute('href')).toBe('#/chapter/13');
-    expect(shown()[0].querySelector('.w-where')!.textContent).toBe('Chapter 13');
+    expect(shown()[0].querySelector('a')!.getAttribute('href')).toBe(
+      '#/chapter/13',
+    );
+    expect(shown()[0].querySelector('.w-where')!.textContent).toBe(
+      'Chapter 13',
+    );
   });
 
   it('lists every proverb, with no links back to the chapters', () => {
@@ -278,7 +425,9 @@ describe('Settings and About', () => {
     expect(document.title).toBe('Settings - Oshikwanyama');
     click('[data-appearance="dark"]');
     expect(document.documentElement.dataset.theme).toBe('dark');
-    expect($('[data-appearance="auto"]').getAttribute('aria-pressed')).toBe('false');
+    expect($('[data-appearance="auto"]').getAttribute('aria-pressed')).toBe(
+      'false',
+    );
     click('[data-appearance="auto"]');
     expect(document.documentElement.dataset.theme).toBeUndefined();
   });
@@ -292,8 +441,21 @@ describe('Settings and About', () => {
 });
 
 describe('a quiz', () => {
-  const choice: Question = { type: 'multiple-choice', prompt: 'Morning', options: ['Ongula', 'Oufiku', 'Onguloshi'], correct: 'Ongula', explanation: 'Ongula is morning.', optionsLang: 'kj' };
-  const typed: Question = { type: 'fill-blank', prompt: 'Seven', answer: 'Heyali', hint: 'It starts with H', promptLang: 'kj' };
+  const choice: Question = {
+    type: 'multiple-choice',
+    prompt: 'Morning',
+    options: ['Ongula', 'Oufiku', 'Onguloshi'],
+    correct: 'Ongula',
+    explanation: 'Ongula is morning.',
+    optionsLang: 'kj',
+  };
+  const typed: Question = {
+    type: 'fill-blank',
+    prompt: 'Seven',
+    answer: 'Heyali',
+    hint: 'It starts with H',
+    promptLang: 'kj',
+  };
   const match: Question = {
     type: 'matching',
     prompt: '',
@@ -302,15 +464,22 @@ describe('a quiz', () => {
       { English: 'You', Oshikwanyama: 'Ove' },
     ],
   };
-  const order: Question = { type: 'ordering', prompt: '', items: ['Imwe', 'Mbali', 'Nhatu'] };
+  const order: Question = {
+    type: 'ordering',
+    prompt: '',
+    items: ['Imwe', 'Mbali', 'Nhatu'],
+  };
 
-  const quiz = (questions: Question[]) => new QuizPage(root(), chapterQuiz(findLesson('4')!), Math.random, questions);
+  const quiz = (questions: Question[]) =>
+    new QuizPage(root(), chapterQuiz(findLesson('4')!), Math.random, questions);
   const action = () => $<HTMLButtonElement>('[data-action]');
 
   it('starts from the chapter, and comes back to it', () => {
     stop = startApp(root());
     go('#/quiz/4');
-    expect(document.title).toBe('Quiz: Food, needs and polite requests - Oshikwanyama');
+    expect(document.title).toBe(
+      'Quiz: Food, needs and polite requests - Oshikwanyama',
+    );
     expect(text('.eyebrow')).toBe('Quiz: Food, needs and polite requests');
     expect(text('.progress-text')).toBe('Question 1 of 10');
     expect($('.back').getAttribute('href')).toBe('#/chapter/4');
@@ -328,7 +497,9 @@ describe('a quiz', () => {
     action().click();
     expect($('[data-option="0"]').classList.contains('right')).toBe(true);
     expect($('[data-option="2"]').classList.contains('wrong')).toBe(true);
-    expect(text('[data-feedback]')).toBe('Not quite. The answer is: Ongula Ongula is morning.');
+    expect(text('[data-feedback]')).toBe(
+      'Not quite. The answer is: Ongula Ongula is morning.',
+    );
     click('[data-option="0"]'); // too late to change
     expect($('[data-option="0"]').getAttribute('aria-pressed')).toBe('false');
     action().click();
@@ -414,7 +585,9 @@ describe('a quiz', () => {
     expect(text('[data-feedback]')).toBe('Right!');
     action().click();
     action().click();
-    expect(text('[data-feedback]')).toBe('Not quite. The answer is: Imwe, Mbali, Nhatu');
+    expect(text('[data-feedback]')).toBe(
+      'Not quite. The answer is: Imwe, Mbali, Nhatu',
+    );
   });
 
   it('cheers a perfect score, notes a new best, and starts again', () => {
@@ -423,7 +596,9 @@ describe('a quiz', () => {
     click('[data-option="0"]');
     action().click();
     action().click();
-    expect(text('.summary')).toBe('Every one right. Well done! That’s your best score yet.');
+    expect(text('.summary')).toBe(
+      'Every one right. Well done! That’s your best score yet.',
+    );
     click('[data-again]');
     expect(text('.progress-text')).toBe('Question 1 of 1');
   });

@@ -78,13 +78,17 @@ export const ch06: Chapter = {
               type: 'text',
               text: 'To ask how much something costs, you ask how much it has. Thus, “How much is the soap?” is _Ofewa oi na ingapi?_ See chapter seven for more information on stative subject concords.',
             },
-            { type: 'text', text: 'People will also understand you if you just name the item and say, “_Ingapi?_”' },
+            {
+              type: 'text',
+              text: 'People will also understand you if you just name the item and say, “_Ingapi?_”',
+            },
           ],
         },
         {
           type: 'practice',
           title: 'Exercise 1',
-          instruction: 'Answer the following questions about the dialogue in complete sentences, in the language of the question.',
+          instruction:
+            'Answer the following questions about the dialogue in complete sentences, in the language of the question.',
           items: [
             'Okwa landa shike kofitola?',
             'Ofewa oi na ingapi?',
@@ -116,7 +120,8 @@ export const ch06: Chapter = {
         {
           type: 'proverb',
           oshikwanyama: 'Onghulungubu hai pwa makiya.',
-          english: 'An old briar fence always has thorns (even if you try to remove it).',
+          english:
+            'An old briar fence always has thorns (even if you try to remove it).',
           meaning: 'Old people always have wise things to say.',
         },
       ],
@@ -153,7 +158,10 @@ export const ch06: Chapter = {
             ['ee- (group 5 plural)', 'use normal numbers'],
           ],
         },
-        { type: 'text', text: 'Match the appropriate prefix with the suffix of the number you want to form the numerical concord of a noun:' },
+        {
+          type: 'text',
+          text: 'Match the appropriate prefix with the suffix of the number you want to form the numerical concord of a noun:',
+        },
         {
           type: 'table',
           head: ['Number', 'Numerical suffix'],
@@ -193,7 +201,8 @@ export const ch06: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 4',
-          instruction: 'Translate the following English phrases into Oshikwanyama.',
+          instruction:
+            'Translate the following English phrases into Oshikwanyama.',
           items: [
             'I want to buy four loaves of bread.',
             'We need to buy three beers.',
@@ -210,8 +219,14 @@ export const ch06: Chapter = {
               type: 'text',
               text: 'We already know how to ask “how much” for money: _oimaliwa ingapi_. To ask “how much” or “how many” for other things, use _-ngapi_ with the counting prefix: _ovamwameme vangapi_, _eengobe ngapi_.',
             },
-            { type: 'text', text: 'To ask “which”, put the counting prefix before _-lipi_.' },
-            { type: 'text', text: '_Takamifa! Ngeenge owa eenyofi, oto ka xuxwila pombete yoye._' },
+            {
+              type: 'text',
+              text: 'To ask “which”, put the counting prefix before _-lipi_.',
+            },
+            {
+              type: 'text',
+              text: '_Takamifa! Ngeenge owa eenyofi, oto ka xuxwila pombete yoye._',
+            },
           ],
         },
         {
@@ -231,10 +246,22 @@ export const ch06: Chapter = {
           type: 'text',
           text: 'Now we know how to talk about specific quantities of things. It is also practical to be able to refer to “some”, “each”, or “all” of something.',
         },
-        { type: 'text', text: '“Some” is formed with the singular suffix _-mwe_ and the plural counting prefix:' },
-        { type: 'examples', rows: [['Some frogs', 'Omafuma a+mwe → Omafuma amwe']] },
-        { type: 'text', text: 'Nouns with the prefixes _omi-_ and _-ee_, which you count using normal numbers, are exceptions. They use the prefix _di-_:' },
-        { type: 'examples', rows: [['Some cattle', 'Eengobe di+mwe → Eengobe dimwe']] },
+        {
+          type: 'text',
+          text: '“Some” is formed with the singular suffix _-mwe_ and the plural counting prefix:',
+        },
+        {
+          type: 'examples',
+          rows: [['Some frogs', 'Omafuma a+mwe → Omafuma amwe']],
+        },
+        {
+          type: 'text',
+          text: 'Nouns with the prefixes _omi-_ and _-ee_, which you count using normal numbers, are exceptions. They use the prefix _di-_:',
+        },
+        {
+          type: 'examples',
+          rows: [['Some cattle', 'Eengobe di+mwe → Eengobe dimwe']],
+        },
         {
           type: 'text',
           text: 'To say “each” or “every”, simply put the word _keshe_ in front of the singular noun. To say “each one” of a specific thing, use _keshe_ with the word for one of that thing:',
@@ -246,7 +273,10 @@ export const ch06: Chapter = {
             ['Every day', 'Keshe efiku → Keshe limwe'],
           ],
         },
-        { type: 'text', text: 'To talk about “all” of something, insert the counting prefix betwen _a-_ and _-she_. An _a_ in the counting prefix changes to an _e_.' },
+        {
+          type: 'text',
+          text: 'To talk about “all” of something, insert the counting prefix betwen _a-_ and _-she_. An _a_ in the counting prefix changes to an _e_.',
+        },
         {
           type: 'examples',
           rows: [

@@ -15,7 +15,8 @@ export default defineConfig({
       manifest: {
         name: 'Oshikwanyama',
         short_name: 'Oshikwanyama',
-        description: 'A companion to Hai ti!, a beginner’s guide to Oshikwanyama: every chapter, with quizzes. Works offline.',
+        description:
+          'A companion to Hai ti!, a beginner’s guide to Oshikwanyama: every chapter, with quizzes. Works offline.',
         theme_color: '#0a1120',
         background_color: '#0a1120',
         display: 'standalone',
@@ -26,7 +27,12 @@ export default defineConfig({
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          {
+            src: 'icons/icon-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'maskable',
+          },
         ],
       },
       workbox: {

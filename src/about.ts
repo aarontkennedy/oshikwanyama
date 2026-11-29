@@ -100,7 +100,8 @@ export function mountAbout(main: HTMLElement): void {
       notices.textContent = await res.text();
       loaded = true;
     } catch {
-      notices.textContent = 'Couldn’t load the notices. Connect to the internet once and try again.';
+      notices.textContent =
+        'Couldn’t load the notices. Connect to the internet once and try again.';
     }
   });
 }

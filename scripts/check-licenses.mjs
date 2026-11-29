@@ -25,15 +25,18 @@ export const ALLOWED = new Set([
  * Each needs a reason. Only build/test tools belong here, never shipped code.
  */
 export const EXCEPTIONS = {
-  'caniuse-lite': 'CC-BY-4.0 browser data, used only at build time, not shipped',
+  'caniuse-lite':
+    'CC-BY-4.0 browser data, used only at build time, not shipped',
 };
 
 /** Evaluates simple SPDX expressions like "MIT", "(MIT OR Apache-2.0)", "MIT AND ISC". */
 export function isAllowed(expression, allowed = ALLOWED) {
   if (typeof expression !== 'string' || !expression) return false;
   const expr = expression.replace(/[()]/g, '').trim();
-  if (expr.includes(' OR ')) return expr.split(' OR ').some((part) => isAllowed(part, allowed));
-  if (expr.includes(' AND ')) return expr.split(' AND ').every((part) => isAllowed(part, allowed));
+  if (expr.includes(' OR '))
+    return expr.split(' OR ').some((part) => isAllowed(part, allowed));
+  if (expr.includes(' AND '))
+    return expr.split(' AND ').every((part) => isAllowed(part, allowed));
   return allowed.has(expr);
 }
 
@@ -55,21 +58,32 @@ export function collectPackages(lock, rootDir) {
     const manifest = join(rootDir, path, 'package.json');
     if (!existsSync(manifest)) continue;
     const pkg = JSON.parse(readFileSync(manifest, 'utf8'));
-    const name = path.slice(path.lastIndexOf('node_modules/') + 'node_modules/'.length);
+    const name = path.slice(
+      path.lastIndexOf('node_modules/') + 'node_modules/'.length,
+    );
     packages.push({ name, version: pkg.version, license: licenseOf(pkg) });
   }
   return packages;
 }
 
 /** Returns packages whose license is not allowed and not excepted. */
-export function findViolations(packages, allowed = ALLOWED, exceptions = EXCEPTIONS) {
+export function findViolations(
+  packages,
+  allowed = ALLOWED,
+  exceptions = EXCEPTIONS,
+) {
   return packages
-    .filter((p) => !Object.hasOwn(exceptions, p.name) && !isAllowed(p.license, allowed))
+    .filter(
+      (p) =>
+        !Object.hasOwn(exceptions, p.name) && !isAllowed(p.license, allowed),
+    )
     .map((p) => ({ ...p, license: p.license ?? 'UNKNOWN' }));
 }
 
 export function main(rootDir = '.', log = console.log) {
-  const lock = JSON.parse(readFileSync(join(rootDir, 'package-lock.json'), 'utf8'));
+  const lock = JSON.parse(
+    readFileSync(join(rootDir, 'package-lock.json'), 'utf8'),
+  );
   const packages = collectPackages(lock, rootDir);
   const violations = findViolations(packages);
   if (violations.length === 0) {
@@ -81,6 +95,9 @@ export function main(rootDir = '.', log = console.log) {
   return 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (
+  process.argv[1] &&
+  import.meta.url === pathToFileURL(process.argv[1]).href
+) {
   process.exitCode = main();
 }

@@ -1,5 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { APPEARANCE_KEY, applyAppearance, BAR_COLORS, getAppearance, setAppearance } from './theme';
+import {
+  APPEARANCE_KEY,
+  applyAppearance,
+  BAR_COLORS,
+  getAppearance,
+  setAppearance,
+} from './theme';
 
 beforeEach(() => {
   document.head.innerHTML =
@@ -11,7 +17,10 @@ afterEach(() => {
   document.head.innerHTML = '';
 });
 
-const bars = () => [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((m) => m.content);
+const bars = () =>
+  [
+    ...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]'),
+  ].map((m) => m.content);
 
 describe('appearance', () => {
   it('follows the phone until a choice is made', () => {

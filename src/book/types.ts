@@ -17,18 +17,35 @@ export type Block =
   /** A conversation. Lines are [speaker, words]. */
   | { type: 'dialogue'; title?: string; lines: [string, string][] }
   /** A word list, English first. Quizzed unless quiz is false. */
-  | { type: 'words'; title?: string; rows: Pair[]; quiz?: false; notes?: string[] }
+  | {
+      type: 'words';
+      title?: string;
+      rows: Pair[];
+      quiz?: false;
+      notes?: string[];
+    }
   /**
    * Worked examples shown as "English → Oshikwanyama", the other way round, or Oshikwanyama on
    * both sides (how a form is built).
    */
-  | { type: 'examples'; rows: [string, string][]; from?: 'oshikwanyama' | 'both' }
+  | {
+      type: 'examples';
+      rows: [string, string][];
+      from?: 'oshikwanyama' | 'both';
+    }
   /**
    * A grammar table. Rows whose first cell repeats the row above are joined (as with
    * + and − rows for each person). With drill, the quiz asks for cells: the first
    * `labels` columns name the row.
    */
-  | { type: 'table'; title?: string; head: string[]; rows: string[][]; notes?: string[]; drill?: { labels: number } }
+  | {
+      type: 'table';
+      title?: string;
+      head: string[];
+      rows: string[][];
+      notes?: string[];
+      drill?: { labels: number };
+    }
   /** A bulleted list. */
   | { type: 'list'; items: string[] }
   /** A Quick Tip box. */
@@ -38,7 +55,14 @@ export type Block =
   /** "Omukwanyama ta ti": a proverb, what it says, and what it means. */
   | { type: 'proverb'; oshikwanyama: string; english: string; meaning: string }
   /** One of the book's exercises, to try on your own or with a speaker (not checked). */
-  | { type: 'practice'; title: string; instruction: string; example?: string; items?: string[]; dialogue?: [string, string][] }
+  | {
+      type: 'practice';
+      title: string;
+      instruction: string;
+      example?: string;
+      items?: string[];
+      dialogue?: [string, string][];
+    }
   /** A song or poem: verses of lines. */
   | { type: 'song'; title: string; note?: string; verses: string[][] };
 

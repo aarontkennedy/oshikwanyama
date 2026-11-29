@@ -58,7 +58,12 @@ export const ch10: Chapter = {
         {
           type: 'tip',
           title: 'Quick Tip',
-          blocks: [{ type: 'text', text: 'For Americans: “Pants” means “underwear” in Namibian English. Say “trousers” to refer to the things you wear on your legs.' }],
+          blocks: [
+            {
+              type: 'text',
+              text: 'For Americans: “Pants” means “underwear” in Namibian English. Say “trousers” to refer to the things you wear on your legs.',
+            },
+          ],
         },
         {
           type: 'words',
@@ -84,7 +89,10 @@ export const ch10: Chapter = {
       subtitle: 'Good, bad, small, hot, with the adjective prefix table',
       grammar: true,
       blocks: [
-        { type: 'text', text: 'Some common adjectives, other than the colors, include the following:' },
+        {
+          type: 'text',
+          text: 'Some common adjectives, other than the colors, include the following:',
+        },
         {
           type: 'words',
           rows: [
@@ -170,12 +178,23 @@ export const ch10: Chapter = {
             ['bedroom (sleep room)', 'ondunda yokunangala'],
           ],
         },
-        { type: 'text', text: 'The dress is for _oomeme_, so we use the possessive prefix to link the two nouns together.' },
+        {
+          type: 'text',
+          text: 'The dress is for _oomeme_, so we use the possessive prefix to link the two nouns together.',
+        },
         {
           type: 'practice',
           title: 'Exercise 2',
-          instruction: 'Translate the following phrases from English into Oshikwanyama.',
-          items: ['nice red shirt', 'school books', 'stupid goats', 'blue trousers', 'difficult exam', 'cold water'],
+          instruction:
+            'Translate the following phrases from English into Oshikwanyama.',
+          items: [
+            'nice red shirt',
+            'school books',
+            'stupid goats',
+            'blue trousers',
+            'difficult exam',
+            'cold water',
+          ],
         },
       ],
     },
@@ -197,17 +216,35 @@ export const ch10: Chapter = {
           type: 'examples',
           rows: [
             ['I am happier than Rebecca.', 'Onda hafa ndi dule Rebecca.'],
-            ['You pound mahangu better than I do.', 'Oho tu omahangu u dule nge.'],
-            ['Beef is tastier than goat meat.', 'Ombelela yongobe oiwa i dule yoshikombo.'],
-            ['He is stronger than you. (“He surpasses you in strength.”)', 'Oku ku dule eenghono.'],
+            [
+              'You pound mahangu better than I do.',
+              'Oho tu omahangu u dule nge.',
+            ],
+            [
+              'Beef is tastier than goat meat.',
+              'Ombelela yongobe oiwa i dule yoshikombo.',
+            ],
+            [
+              'He is stronger than you. (“He surpasses you in strength.”)',
+              'Oku ku dule eenghono.',
+            ],
           ],
         },
-        { type: 'text', text: 'The superlative form is similar to the comparative. Just add the word for “all”.' },
+        {
+          type: 'text',
+          text: 'The superlative form is similar to the comparative. Just add the word for “all”.',
+        },
         {
           type: 'examples',
           rows: [
-            ['I am the happiest person. (“I am happier than all.”)', 'Onda hafa ndi dule aveshe.'],
-            ['Beef is the best meat.', 'Ombelela ongobe oi dule ombelela aishe.'],
+            [
+              'I am the happiest person. (“I am happier than all.”)',
+              'Onda hafa ndi dule aveshe.',
+            ],
+            [
+              'Beef is the best meat.',
+              'Ombelela ongobe oi dule ombelela aishe.',
+            ],
           ],
         },
         {
@@ -222,8 +259,15 @@ export const ch10: Chapter = {
             ['She runs like a cheetah.', 'Oha tondoka a fa etotono.'],
           ],
         },
-        { type: 'text', text: 'Note the need for the subordinate subject concords in many of the above examples.' },
-        { type: 'practice', title: 'Exercise 3', instruction: 'Lombwele nge, oto djala shike nena?' },
+        {
+          type: 'text',
+          text: 'Note the need for the subordinate subject concords in many of the above examples.',
+        },
+        {
+          type: 'practice',
+          title: 'Exercise 3',
+          instruction: 'Lombwele nge, oto djala shike nena?',
+        },
       ],
     },
   ],

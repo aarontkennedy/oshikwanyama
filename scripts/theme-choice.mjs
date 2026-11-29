@@ -15,7 +15,8 @@ export const DARK = "[data-theme='dark']";
 /** Scopes one selector to a theme condition on the root element. */
 export function scope(selector, condition) {
   const sel = selector.trim();
-  if (/^(:root|html)(?![\w-])/.test(sel)) return sel.replace(/^(:root|html)/, `$1${condition}`);
+  if (/^(:root|html)(?![\w-])/.test(sel))
+    return sel.replace(/^(:root|html)/, `$1${condition}`);
   return `:root${condition} ${sel}`;
 }
 
@@ -25,7 +26,8 @@ export function themeChoice() {
     postcssPlugin: 'theme-choice',
     AtRule: {
       media(atRule) {
-        if (!DARK_QUERY.test(atRule.params.trim()) || atRule.raws.themeChoice) return;
+        if (!DARK_QUERY.test(atRule.params.trim()) || atRule.raws.themeChoice)
+          return;
         atRule.raws.themeChoice = true;
         const forced = [];
         atRule.walkRules((rule) => {

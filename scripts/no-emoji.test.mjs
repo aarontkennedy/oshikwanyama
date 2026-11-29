@@ -9,7 +9,12 @@ const SRC = join(ROOT, 'src');
 
 const sources = readdirSync(SRC, { recursive: true })
   .map(String)
-  .filter((f) => /\.(ts|css|html)$/.test(f) && !f.endsWith('.test.ts') && !f.startsWith('test/'));
+  .filter(
+    (f) =>
+      /\.(ts|css|html)$/.test(f) &&
+      !f.endsWith('.test.ts') &&
+      !f.startsWith('test/'),
+  );
 
 describe('no emoji in the app', () => {
   it('finds the source files to check', () => {

@@ -96,7 +96,13 @@ export const ch09: Chapter = {
         },
         {
           type: 'table',
-          head: ['Word', 'Noun Class', 'Pres. Subj. Conc.', 'Past Subj. Conc.', '“This”'],
+          head: [
+            'Word',
+            'Noun Class',
+            'Pres. Subj. Conc.',
+            'Past Subj. Conc.',
+            '“This”',
+          ],
           rows: [
             ['Omaandaxa', 'Oma-', 'otaa', '(okw)a', 'aa'],
             ['Etivali', 'E-', 'otali', 'ola', 'eli'],
@@ -108,7 +114,9 @@ export const ch09: Chapter = {
             ['Oshivike', 'Oshi-', 'otashi', 'osha', 'eshi'],
             ['Omwedi*', 'Omu-', 'otau', 'owa', 'ou'],
           ],
-          notes: ['* Even though the prefix of _omwedi_ is _omu-_, its plural is _eemwedi_.'],
+          notes: [
+            '* Even though the prefix of _omwedi_ is _omu-_, its plural is _eemwedi_.',
+          ],
         },
         {
           type: 'practice',
@@ -125,7 +133,8 @@ export const ch09: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 2',
-          instruction: 'Translate the following statements from Oshikwanyama to English:',
+          instruction:
+            'Translate the following statements from Oshikwanyama to English:',
           items: [
             'Oshivike sha dja ko, onda li handi vele medimo.',
             'Ondi na edalo omwedi tau uya.',
@@ -145,7 +154,10 @@ export const ch09: Chapter = {
           type: 'text',
           text: 'In chapter six, we learned how to count in Oshikwanyama. To tell time, we just need to add some phrases like “thirty minutes past”.',
         },
-        { type: 'text', text: 'To tell the hour, just say the number with an _o-_ in front of it, e.g. _Ombali_ means “It’s two o’clock”.' },
+        {
+          type: 'text',
+          text: 'To tell the hour, just say the number with an _o-_ in front of it, e.g. _Ombali_ means “It’s two o’clock”.',
+        },
         {
           type: 'text',
           text: 'The easiest way to tell time with minutes is to state the hour first, followed by “past”, then the minutes. 8:30 is _hetatu ya pita omilongo nhatu_, and 6:15 is said _hamano ya pita omulongo nanhano_. Here, _ya pita_ means “past”.',
@@ -158,7 +170,10 @@ export const ch09: Chapter = {
           type: 'text',
           text: 'A second way to tell time is to say 8:30 as “half till nine”, _etata lomuwoi_. Broken into pieces, this is _etata lo-omugoyi_, but the first _o_ is elided. Likewise, 10:30 is said _etata lomulongo na imwe_.',
         },
-        { type: 'text', text: 'The same things happens with other times: 1:30 becomes _etata lombali_ (_etata lo-mbali_) and 5:30 is said as _etata lohamano_.' },
+        {
+          type: 'text',
+          text: 'The same things happens with other times: 1:30 becomes _etata lombali_ (_etata lo-mbali_) and 5:30 is said as _etata lohamano_.',
+        },
         {
           type: 'examples',
           rows: [
@@ -175,7 +190,8 @@ export const ch09: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 3',
-          instruction: 'Look at Jane’s program for the day below, and say what she did during the day and what time she did those activities, in Oshikwanyama.',
+          instruction:
+            'Look at Jane’s program for the day below, and say what she did during the day and what time she did those activities, in Oshikwanyama.',
           items: [
             '5:30 – woke up',
             '5:45 – bathed',
@@ -190,12 +206,14 @@ export const ch09: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 4',
-          instruction: 'Create a program about your typical day, starting with the time you wake up until the time that you go to bed, in Oshikwanyama.',
+          instruction:
+            'Create a program about your typical day, starting with the time you wake up until the time that you go to bed, in Oshikwanyama.',
         },
         {
           type: 'proverb',
           oshikwanyama: 'Kaxuxwena, hadela nyoko. Nyoko onale e ku hadele.',
-          english: 'Young chick, scratch for your mother. Your mother has already scratched for you.',
+          english:
+            'Young chick, scratch for your mother. Your mother has already scratched for you.',
           meaning: 'Help your parents; they helped you as a baby.',
         },
         {
@@ -235,7 +253,11 @@ export const ch09: Chapter = {
             ['', 'Ascension Day', 'Efiku lelondo'],
             ['25 May', 'Africa Day', 'Efiku laAfrika'],
             ['26 August', 'Hero’s Day', 'Efiku lomapendafule'],
-            ['28 September', 'Namibia Children’s Day', 'Efiku lokanona okaNamibia'],
+            [
+              '28 September',
+              'Namibia Children’s Day',
+              'Efiku lokanona okaNamibia',
+            ],
             ['10 December', 'Human Rights Day', 'Efiku loufembawomunhu'],
             ['25 December', 'Christmas', 'Okrismesa'],
             ['26 December', 'Family Day', 'Efiku lovaneumbo'],

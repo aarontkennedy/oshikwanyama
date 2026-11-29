@@ -64,7 +64,9 @@ describe('licenseOf', () => {
   });
 
   it('reads the legacy array form as alternatives', () => {
-    expect(licenseOf({ licenses: [{ type: 'MIT' }, 'Apache-2.0'] })).toBe('MIT OR Apache-2.0');
+    expect(licenseOf({ licenses: [{ type: 'MIT' }, 'Apache-2.0'] })).toBe(
+      'MIT OR Apache-2.0',
+    );
   });
 
   it('returns undefined when no license is declared', () => {
@@ -108,26 +110,33 @@ describe('findViolations', () => {
   });
 
   it('accepts a custom allowlist and exceptions', () => {
-    expect(findViolations(packages, ALLOWED, { bad: 'reviewed', none: 'reviewed' })).toEqual([
+    expect(
+      findViolations(packages, ALLOWED, { bad: 'reviewed', none: 'reviewed' }),
+    ).toEqual([
       { name: 'caniuse-lite', version: '1.0.1', license: 'CC-BY-4.0' },
     ]);
   });
 
   it('documents a reason for every exception', () => {
-    for (const reason of Object.values(EXCEPTIONS)) expect(reason.length).toBeGreaterThan(10);
+    for (const reason of Object.values(EXCEPTIONS))
+      expect(reason.length).toBeGreaterThan(10);
   });
 });
 
 describe('main', () => {
   it('returns 0 and reports the count when all licenses pass', () => {
-    const { root } = fakeProject({ 'node_modules/x': { version: '1.0.0', license: 'MIT' } });
+    const { root } = fakeProject({
+      'node_modules/x': { version: '1.0.0', license: 'MIT' },
+    });
     const lines = [];
     expect(main(root, (l) => lines.push(l))).toBe(0);
     expect(lines).toEqual(['Licenses OK (1 packages checked).']);
   });
 
   it('returns 1 and lists violations', () => {
-    const { root } = fakeProject({ 'node_modules/x': { version: '1.0.0', license: 'GPL-3.0' } });
+    const { root } = fakeProject({
+      'node_modules/x': { version: '1.0.0', license: 'GPL-3.0' },
+    });
     const lines = [];
     expect(main(root, (l) => lines.push(l))).toBe(1);
     expect(lines[1]).toBe('  x@1.0.0: GPL-3.0');

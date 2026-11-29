@@ -97,11 +97,20 @@ export const appendixB: Chapter = {
         {
           type: 'words',
           rows: [
-            ['We came to this meeting to ...', 'Otwe ya poshihongi eshi sho ...'],
+            [
+              'We came to this meeting to ...',
+              'Otwe ya poshihongi eshi sho ...',
+            ],
             ['Thank you for the opportunity ...', 'Tangi kompito ...'],
             ['Where can we get ...?', 'Openi hatu dulu okumona ...?'],
-            ['Is there someone who can give us ...?', 'Opu na omunhu umwe ta dulu oku tu pa ...?'],
-            ['What does this community need?', 'Ovanhu vomomukunda ova pumbwa shike?'],
+            [
+              'Is there someone who can give us ...?',
+              'Opu na omunhu umwe ta dulu oku tu pa ...?',
+            ],
+            [
+              'What does this community need?',
+              'Ovanhu vomomukunda ova pumbwa shike?',
+            ],
             ['Opens at ...', 'Otashi patulula po ...'],
             ['Closes at ...', 'Otashi pata po ...'],
             ['I train teachers.', 'Ohandi deula ovalongi.'],
@@ -109,7 +118,10 @@ export const appendixB: Chapter = {
           ],
         },
         { type: 'heading', text: 'Eshiivo loshongalele' },
-        { type: 'text', text: 'An invitation to a meeting. (Modify this letter for your own purposes.)' },
+        {
+          type: 'text',
+          text: 'An invitation to a meeting. (Modify this letter for your own purposes.)',
+        },
         {
           type: 'reading',
           paragraphs: [
@@ -138,15 +150,24 @@ export const appendixC: Chapter = {
       slug: 'efe-nge',
       title: 'Efe nge!',
       blocks: [
-        { type: 'text', text: 'Some useful expressions for women dealing with unwanted suitors:' },
+        {
+          type: 'text',
+          text: 'Some useful expressions for women dealing with unwanted suitors:',
+        },
         {
           type: 'words',
           rows: [
-            ['I don’t want you. (works well and gets a laugh from all)', 'Inandi hala. / Inandi ku hala.'],
+            [
+              'I don’t want you. (works well and gets a laugh from all)',
+              'Inandi hala. / Inandi ku hala.',
+            ],
             ['Let go of me. / Leave me alone.', 'Efe nge!'],
             ['He is bothering me.', 'Ota hepeke nge.'],
             ['I am already married.', 'Onda hombolwa nale.'],
-            ['I already have a man; I don’t want two.', 'Ondi na omusamane nale; inandi hala vavali.'],
+            [
+              'I already have a man; I don’t want two.',
+              'Ondi na omusamane nale; inandi hala vavali.',
+            ],
           ],
         },
         {

@@ -106,7 +106,8 @@ export const ch01: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 2',
-          instruction: 'Fill in the missing words in the following conversation:',
+          instruction:
+            'Fill in the missing words in the following conversation:',
           dialogue: [
             ['A', 'Wa ... po Meme ...?'],
             ['B', '...'],
@@ -120,7 +121,8 @@ export const ch01: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 3',
-          instruction: 'Fill in the missing words in the following conversation:',
+          instruction:
+            'Fill in the missing words in the following conversation:',
           dialogue: [
             ['A', 'Wa ... po Meme ...?'],
             ['B', '...'],
@@ -134,7 +136,8 @@ export const ch01: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 4',
-          instruction: 'Have a friend greet you for all of the times of day. Practice until you can do it without thinking.',
+          instruction:
+            'Have a friend greet you for all of the times of day. Practice until you can do it without thinking.',
         },
         {
           type: 'proverb',
@@ -179,8 +182,20 @@ export const ch01: Chapter = {
             ['They', 'Vo'],
           ],
         },
-        { type: 'text', text: 'Oshikwanyama makes no distinction between “he” and “she” – they are both referred to as _ye_.' },
-        { type: 'tip', title: 'Quick Tip', blocks: [{ type: 'text', text: '_Ngaa_ and _tuu_ are used quite often for emphasis and carry a meaning similar to “really” or “rather”.' }] },
+        {
+          type: 'text',
+          text: 'Oshikwanyama makes no distinction between “he” and “she” – they are both referred to as _ye_.',
+        },
+        {
+          type: 'tip',
+          title: 'Quick Tip',
+          blocks: [
+            {
+              type: 'text',
+              text: '_Ngaa_ and _tuu_ are used quite often for emphasis and carry a meaning similar to “really” or “rather”.',
+            },
+          ],
+        },
         {
           type: 'proverb',
           oshikwanyama: 'Okuti kwa dala.',
@@ -195,7 +210,10 @@ export const ch01: Chapter = {
       subtitle: 'Counting from one to two thousand',
       grammar: true,
       blocks: [
-        { type: 'text', text: 'Here are the counting numbers in Oshikwanyama.' },
+        {
+          type: 'text',
+          text: 'Here are the counting numbers in Oshikwanyama.',
+        },
         {
           type: 'words',
           rows: [

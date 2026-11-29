@@ -21,7 +21,12 @@ export const ch04: Chapter = {
           head: ['English', 'Past', 'Present', 'Future'],
           drill: { labels: 1 },
           rows: [
-            ['Put (in/on/...)', 'Tula (mo/po/...)', 'Tula (mo/po/...)', 'Tula (mo/po/...)'],
+            [
+              'Put (in/on/...)',
+              'Tula (mo/po/...)',
+              'Tula (mo/po/...)',
+              'Tula (mo/po/...)',
+            ],
             ['Boil', 'Fulukifa', 'Fulukifa', 'Fulukifa'],
             ['Stir', 'Pilula', 'Pilula', 'Pilula'],
             ['Wait', 'Teelela', 'Teelele', 'Teelela'],
@@ -83,8 +88,10 @@ export const ch04: Chapter = {
         },
         {
           type: 'proverb',
-          oshikwanyama: 'Lya odididi u didilike. Lya okadila u diladile. Lya omhuku u pukuluke. Lya ongungu u ngungumane.',
-          english: 'Eat an ant and remember. Eat a bird and think. Eat a mouse and be alert. Eat a bulb and be calm.',
+          oshikwanyama:
+            'Lya odididi u didilike. Lya okadila u diladile. Lya omhuku u pukuluke. Lya ongungu u ngungumane.',
+          english:
+            'Eat an ant and remember. Eat a bird and think. Eat a mouse and be alert. Eat a bulb and be calm.',
           meaning: 'It is important to remember, think, be alert, and be calm.',
         },
       ],
@@ -96,7 +103,10 @@ export const ch04: Chapter = {
       grammar: true,
       blocks: [
         { type: 'heading', text: 'Infinitives' },
-        { type: 'text', text: 'Recall the verbs we saw in Chapter 2, Exercise 1:' },
+        {
+          type: 'text',
+          text: 'Recall the verbs we saw in Chapter 2, Exercise 1:',
+        },
         {
           type: 'words',
           quiz: false,
@@ -119,7 +129,10 @@ export const ch04: Chapter = {
           text: 'By now, you’ve probably noticed that the past and future forms of verbs (not the subject concords) are always the same. Often the present tense is the same as the past and future: _Onda kofa, ohandi kofa, ohandi ka kofa_. Because this is the case, we will stop writing verbs in past / present / future tables, and just write (in this case) _kofa_. For verbs like “eat”, we will write _lya (li)_: _Onda lya, ohandi li, ohandi ka lya_. The present form is put in parentheses.',
         },
         { type: 'heading', text: 'Commands' },
-        { type: 'text', text: 'To form a command in Oshikwanyama, just say the past / future tense of the verb without a subject concord:' },
+        {
+          type: 'text',
+          text: 'To form a command in Oshikwanyama, just say the past / future tense of the verb without a subject concord:',
+        },
         {
           type: 'examples',
           rows: [
@@ -137,15 +150,24 @@ export const ch04: Chapter = {
             ['Come!', 'Ila!'],
           ],
         },
-        { type: 'text', text: 'If you are talking to a group of people, take off the last _a_ and put on _-eni_:' },
+        {
+          type: 'text',
+          text: 'If you are talking to a group of people, take off the last _a_ and put on _-eni_:',
+        },
         {
           type: 'examples',
           rows: [
             ['Come (many people)', 'Ileni!'],
-            ['Stay well (many people)', 'Kaleni po nawa. (Also said: Kalii po nawa.)'],
+            [
+              'Stay well (many people)',
+              'Kaleni po nawa. (Also said: Kalii po nawa.)',
+            ],
           ],
         },
-        { type: 'text', text: 'To make a negative command, put _ino_ or _inamu_ before the command:' },
+        {
+          type: 'text',
+          text: 'To make a negative command, put _ino_ or _inamu_ before the command:',
+        },
         {
           type: 'examples',
           rows: [
@@ -250,7 +272,10 @@ export const ch04: Chapter = {
         {
           type: 'words',
           rows: [
-            ['How do you say ... in Oshikwanyama?', '... otashi ti ngaipi mOshikwanyama?'],
+            [
+              'How do you say ... in Oshikwanyama?',
+              '... otashi ti ngaipi mOshikwanyama?',
+            ],
             ['What does ... mean?', '... otashi ti ngaipi?'],
             ['Word', 'Oshitya'],
             ['What is this/that?', 'Eshi / Osho oshike?'],
@@ -270,7 +295,16 @@ export const ch04: Chapter = {
             ['What did he/she/they say?', 'Okwa ti ngaipi?'],
           ],
         },
-        { type: 'tip', title: 'Quick Tip', blocks: [{ type: 'text', text: '_Va ti_ (literally, “they said”) can also carry the sense of “supposedly” or “allegedly”.' }] },
+        {
+          type: 'tip',
+          title: 'Quick Tip',
+          blocks: [
+            {
+              type: 'text',
+              text: '_Va ti_ (literally, “they said”) can also carry the sense of “supposedly” or “allegedly”.',
+            },
+          ],
+        },
         {
           type: 'practice',
           title: 'Exercise 3',
@@ -288,7 +322,10 @@ export const ch04: Chapter = {
             ['Friend', 'Ohandi landifa eengodi dopeke. (cell phones)'],
             ['Meekulu', 'Okwa ti ngaipi?'],
             ['You', '...'],
-            ['Meekulu', 'Ooooooh, oho landifa eengodi dopeke. Owa kala mo efimbo li fike peni?'],
+            [
+              'Meekulu',
+              'Ooooooh, oho landifa eengodi dopeke. Owa kala mo efimbo li fike peni?',
+            ],
             ['Friend', 'Onda kala mo eedula nhano.'],
             ['Meekulu', 'Okwa ti ngaipi?'],
             ['You', '...'],
@@ -312,7 +349,10 @@ export const ch04: Chapter = {
           type: 'text',
           text: 'Perhaps after reading the recipe for oshifima you are wondering what _mombiya_ means. _Ombiya_ is “pot”, but _mombiya_? Two things to note:',
         },
-        { type: 'text', text: '1. There are three important prepositions of place in Oshikwanyama, _mo_, _po_, and _ko_. These can be roughly translated as follows:' },
+        {
+          type: 'text',
+          text: '1. There are three important prepositions of place in Oshikwanyama, _mo_, _po_, and _ko_. These can be roughly translated as follows:',
+        },
         {
           type: 'words',
           rows: [

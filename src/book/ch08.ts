@@ -67,12 +67,18 @@ export const ch08: Chapter = {
         {
           type: 'words',
           rows: [
-            ['What part of you is hurting? / How are you sick?', 'Oto vele shike/peni?'],
+            [
+              'What part of you is hurting? / How are you sick?',
+              'Oto vele shike/peni?',
+            ],
             ['When did you get sick?', 'Owa tameka okuvela naini?'],
             ['Can you call ... for me?', 'Kwafe nge u dengele ...?'],
             ['I want to go to the hospital.', 'Onda hala okuya koshipangelo.'],
             ['I want to see the doctor.', 'Onda hala okumona Ndokotola.'],
-            ['The doctor said I have to go to Windhoek.', 'Ndokotola okwa ti ondi na okuya kOvenduka.'],
+            [
+              'The doctor said I have to go to Windhoek.',
+              'Ndokotola okwa ti ondi na okuya kOvenduka.',
+            ],
             ['I need a condom.', 'Onda pumbwa okondoma.'],
             ['Use a condom.', 'Longifa okondoma.'],
             ['Take some condoms.', 'Kufa(mo) eekondoma.'],
@@ -117,7 +123,8 @@ export const ch08: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 2',
-          instruction: 'Read the dialogue. Answer the following questions in Oshikwanyama.',
+          instruction:
+            'Read the dialogue. Answer the following questions in Oshikwanyama.',
           items: [
             'Jeff oku li ngaipi? Omolwashike?',
             'Jeff ota vele peni?',
@@ -156,7 +163,10 @@ export const ch08: Chapter = {
           type: 'text',
           text: 'The past tense of these verbs is similar to that of stative verbs: “I wanted a beer” is said as _onda li nda hala obiila_. “He was angry” is _okwa li a handuka_.',
         },
-        { type: 'text', text: 'Here are some examples of the sort of verb that is used in this manner:' },
+        {
+          type: 'text',
+          text: 'Here are some examples of the sort of verb that is used in this manner:',
+        },
         {
           type: 'words',
           rows: [
@@ -176,13 +186,15 @@ export const ch08: Chapter = {
           type: 'practice',
           title: 'Exercise 3',
           instruction: 'How are you feeling today? Why?',
-          example: 'I am hungry because I did not eat today → Onda fya ondjala shaashi inandi lya nena.',
+          example:
+            'I am hungry because I did not eat today → Onda fya ondjala shaashi inandi lya nena.',
         },
         {
           type: 'proverb',
           oshikwanyama: 'Etembo olufo.',
           english: 'Moving (eg to another house) is chance.',
-          meaning: 'Have sympathy for someone in difficult times – next time it might be you.',
+          meaning:
+            'Have sympathy for someone in difficult times – next time it might be you.',
         },
       ],
     },
@@ -209,24 +221,61 @@ export const ch08: Chapter = {
             ['Probably', 'Pamwe'],
           ],
         },
-        { type: 'text', text: 'Some of these words are used differently than they are in English, so we should look at them one-by-one.' },
+        {
+          type: 'text',
+          text: 'Some of these words are used differently than they are in English, so we should look at them one-by-one.',
+        },
         { type: 'heading', text: 'Ngeenge' },
-        { type: 'text', text: 'For positive statements, the conditional part of the sentence is placed in the past tense, but the verb is in the present-tense form:' },
-        { type: 'examples', rows: [['If I eat meat, I will be sick.', 'Ngeenge onda li ombelela, ohandi vele.']] },
-        { type: 'text', text: 'For negative statements, the verb is also in the past tense:' },
-        { type: 'examples', rows: [['If I do not speak, it is okay.', 'Ngeenge inandi popya, oshi li nawa.']] },
-        { type: 'heading', text: 'Ngeno' },
-        { type: 'text', text: '_Ngeno_ is used to talk about unreal or improbable situations. You have to put the word _ngeno_ in both parts of the sentence.' },
+        {
+          type: 'text',
+          text: 'For positive statements, the conditional part of the sentence is placed in the past tense, but the verb is in the present-tense form:',
+        },
         {
           type: 'examples',
           rows: [
-            ['If you had studied, you wouldn’t have failed.', 'Ngeno owa leshele, ngeno ino dopa.'],
-            ['If it were me (ie if I were you), I would...', 'Ngeno aame, ngeno ohandi...'],
+            [
+              'If I eat meat, I will be sick.',
+              'Ngeenge onda li ombelela, ohandi vele.',
+            ],
+          ],
+        },
+        {
+          type: 'text',
+          text: 'For negative statements, the verb is also in the past tense:',
+        },
+        {
+          type: 'examples',
+          rows: [
+            [
+              'If I do not speak, it is okay.',
+              'Ngeenge inandi popya, oshi li nawa.',
+            ],
+          ],
+        },
+        { type: 'heading', text: 'Ngeno' },
+        {
+          type: 'text',
+          text: '_Ngeno_ is used to talk about unreal or improbable situations. You have to put the word _ngeno_ in both parts of the sentence.',
+        },
+        {
+          type: 'examples',
+          rows: [
+            [
+              'If you had studied, you wouldn’t have failed.',
+              'Ngeno owa leshele, ngeno ino dopa.',
+            ],
+            [
+              'If it were me (ie if I were you), I would...',
+              'Ngeno aame, ngeno ohandi...',
+            ],
           ],
         },
         { type: 'heading', text: 'Mbela' },
         { type: 'text', text: 'Used as in English.' },
-        { type: 'examples', rows: [['Maybe we will be rained on.', 'Mbela ohatu ka lokwa.']] },
+        {
+          type: 'examples',
+          rows: [['Maybe we will be rained on.', 'Mbela ohatu ka lokwa.']],
+        },
         { type: 'heading', text: 'Otashi dulika / Otashi shiiva' },
         { type: 'text', text: 'Also used as in English:' },
         {
@@ -236,8 +285,14 @@ export const ch08: Chapter = {
             ['It’s possible.', 'Otashi shiiva.'],
           ],
         },
-        { type: 'text', text: 'If you want to say it’s possible that something will happen, you have to use the subjunctive voice (see Grammar Corner: Subjunctive Verbs).' },
-        { type: 'examples', rows: [['It’s possible that I’ll go.', 'Otashi shiiva ndi ye.']] },
+        {
+          type: 'text',
+          text: 'If you want to say it’s possible that something will happen, you have to use the subjunctive voice (see Grammar Corner: Subjunctive Verbs).',
+        },
+        {
+          type: 'examples',
+          rows: [['It’s possible that I’ll go.', 'Otashi shiiva ndi ye.']],
+        },
         { type: 'heading', text: 'Kombinga' },
         {
           type: 'text',
@@ -251,10 +306,19 @@ export const ch08: Chapter = {
             ['We are talking about Tate.', 'Ohatu popi kombinga yaTate.'],
           ],
         },
-        { type: 'text', text: 'Also used in the sense of “this side” or “that side”:' },
-        { type: 'examples', rows: [['I stay somewhere that side.', 'Ohandi kala kombinga kwii.']] },
+        {
+          type: 'text',
+          text: 'Also used in the sense of “this side” or “that side”:',
+        },
+        {
+          type: 'examples',
+          rows: [['I stay somewhere that side.', 'Ohandi kala kombinga kwii.']],
+        },
         { type: 'heading', text: 'Konima' },
-        { type: 'text', text: 'Same as _kombinga_, this one is literally “to the back”:' },
+        {
+          type: 'text',
+          text: 'Same as _kombinga_, this one is literally “to the back”:',
+        },
         {
           type: 'examples',
           rows: [
@@ -263,7 +327,10 @@ export const ch08: Chapter = {
           ],
         },
         { type: 'heading', text: 'Komesho' },
-        { type: 'text', text: 'The opposite of _kombinga_ with regards to space, but not used for time. Literally, “to the eyes”.' },
+        {
+          type: 'text',
+          text: 'The opposite of _kombinga_ with regards to space, but not used for time. Literally, “to the eyes”.',
+        },
         {
           type: 'examples',
           rows: [
@@ -279,25 +346,44 @@ export const ch08: Chapter = {
         {
           type: 'examples',
           rows: [
-            ['I went home before I went to Ondangwa.', 'Onda ya keumbo manga inandi ya kOndangwa.'],
-            ['I bathe before I go to school.', 'Ohandi likosho manga inandi ya kofikola.'],
+            [
+              'I went home before I went to Ondangwa.',
+              'Onda ya keumbo manga inandi ya kOndangwa.',
+            ],
+            [
+              'I bathe before I go to school.',
+              'Ohandi likosho manga inandi ya kofikola.',
+            ],
           ],
         },
         { type: 'heading', text: 'Shaashi / Osheeshi' },
-        { type: 'text', text: 'These are used as they are in English (see exercise 3).' },
+        {
+          type: 'text',
+          text: 'These are used as they are in English (see exercise 3).',
+        },
         { type: 'heading', text: 'Ndee (But / Then) / Ashike' },
-        { type: 'text', text: 'Used as in English. Sometimes the Afrikaans-derived _maala_ (but) is used instead. See exercise 4.' },
+        {
+          type: 'text',
+          text: 'Used as in English. Sometimes the Afrikaans-derived _maala_ (but) is used instead. See exercise 4.',
+        },
         {
           type: 'examples',
           rows: [
-            ['I wanted to go, but I didn’t get the money.', 'Okwa li nda hala okuya, ndee inandi mona oimaliwa'],
-            ['I went to Endola, then I went to Oshakati.', 'Onda ya kEndola ndee onda ya kOshakati.'],
+            [
+              'I wanted to go, but I didn’t get the money.',
+              'Okwa li nda hala okuya, ndee inandi mona oimaliwa',
+            ],
+            [
+              'I went to Endola, then I went to Oshakati.',
+              'Onda ya kEndola ndee onda ya kOshakati.',
+            ],
           ],
         },
         {
           type: 'practice',
           title: 'Exercise 4',
-          instruction: 'Hafeni just came home and is telling you about a problem he has. Translate what he is saying into English.',
+          instruction:
+            'Hafeni just came home and is telling you about a problem he has. Translate what he is saying into English.',
           items: [
             '“Ooooh, meme. Ohai ku lombwele kombinga yokakadona kange. Okwa hala tu hombolwe, ndee ame onda hala okuya kOmbaye ndi ka kale novakulunhu vange. Uuh, onda tila, man. Otashi shiiva ina hala okuya naame nondi mu hole unene. Mbela ohandi ka kala apa, ngeenge ina hala okuya.”',
           ],
@@ -316,7 +402,10 @@ export const ch08: Chapter = {
       subtitle: 'Me, you, him, her, us and them, with a table',
       grammar: true,
       blocks: [
-        { type: 'text', text: 'Like in English, personal pronouns have special object pronouns:' },
+        {
+          type: 'text',
+          text: 'Like in English, personal pronouns have special object pronouns:',
+        },
         {
           type: 'words',
           rows: [
@@ -368,7 +457,10 @@ export const ch08: Chapter = {
           type: 'text',
           text: 'As we see from the first examples, the object pronoun goes between the subject concord and the verb. If the last vowel in the subject concord is _a_, it changes to _e_. For example, _ota_ changes to _ote_ in _ote shi mono_ (he/she sees it).',
         },
-        { type: 'text', text: 'For commands, the object pronoun goes before the verb:' },
+        {
+          type: 'text',
+          text: 'For commands, the object pronoun goes before the verb:',
+        },
         {
           type: 'examples',
           rows: [
@@ -376,7 +468,10 @@ export const ch08: Chapter = {
             ['Bring it! (a thing)', 'Shi eta! (oshinima)'],
           ],
         },
-        { type: 'text', text: '_Nge_, as a special case, is always put after the verb, even for commands.' },
+        {
+          type: 'text',
+          text: '_Nge_, as a special case, is always put after the verb, even for commands.',
+        },
         {
           type: 'examples',
           rows: [
@@ -384,7 +479,10 @@ export const ch08: Chapter = {
             ['Don’t accuse me!', 'Ino lundila nge!'],
           ],
         },
-        { type: 'text', text: 'For positive commands with _nge_, the last _a_ in the verb changes to an _e_.' },
+        {
+          type: 'text',
+          text: 'For positive commands with _nge_, the last _a_ in the verb changes to an _e_.',
+        },
         {
           type: 'examples',
           rows: [
@@ -427,7 +525,10 @@ export const ch08: Chapter = {
             ['ku **', 'oku', 'oko', 'kwiinya / kwii'],
             ['mu **', 'omo', 'omo', 'mwiinya / mwii'],
           ],
-          notes: ['* The second version of “yonder” is used for extra emphasis.', '** _Pa / pu_, _ku_, and _mu_ are not prefixes, but actual nouns.'],
+          notes: [
+            '* The second version of “yonder” is used for extra emphasis.',
+            '** _Pa / pu_, _ku_, and _mu_ are not prefixes, but actual nouns.',
+          ],
         },
         { type: 'text', text: 'A few examples might be necessary:' },
         {
@@ -447,7 +548,8 @@ export const ch08: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 5',
-          instruction: 'Fill in the demonstratives (this, that, yonder) for these words. The first one has been completed for you: People, Ovanhu → Ava, Ovo, Venya.',
+          instruction:
+            'Fill in the demonstratives (this, that, yonder) for these words. The first one has been completed for you: People, Ovanhu → Ava, Ovo, Venya.',
           items: [
             'Things',
             'Eengobe',
@@ -473,13 +575,22 @@ export const ch08: Chapter = {
           type: 'practice',
           title: 'Exercise 6',
           instruction: 'Translate the following sentences into Oshikwanyama.',
-          items: ['What is this?', 'Who is that?', 'Did you see that goat?', 'I want those books over there.', 'This porridge is delicious.', 'I love you.', 'I want it (the thing).'],
+          items: [
+            'What is this?',
+            'Who is that?',
+            'Did you see that goat?',
+            'I want those books over there.',
+            'This porridge is delicious.',
+            'I love you.',
+            'I want it (the thing).',
+          ],
         },
         {
           type: 'proverb',
           oshikwanyama: 'Waa na mutanda ku na ngombe.',
           english: 'If you don’t have a calf, you don’t have a cow.',
-          meaning: 'You must plan for the future. / If you don’t have children, you have no nation.',
+          meaning:
+            'You must plan for the future. / If you don’t have children, you have no nation.',
         },
       ],
     },
@@ -494,18 +605,30 @@ export const ch08: Chapter = {
           type: 'examples',
           rows: [
             ['Koto is greeting Ndahafa.', 'Koto ota popifa Ndahafa.'],
-            ['Ndahafa is being greeted by Koto.', 'Ndahafa ota popifwa ku Koto.'],
+            [
+              'Ndahafa is being greeted by Koto.',
+              'Ndahafa ota popifwa ku Koto.',
+            ],
             ['Sylvia told me.', 'Sylvia okwa lombwela nge.'],
             ['I was told by Sylvia.', 'Onda lombwelwa ku Sylvia.'],
-            ['The boys are going to ask the teacher.', 'Ovamati otava ka pula omulongi.'],
-            ['The teacher is going to be asked by the boys.', 'Omulongi ota ka pulwa kovamati.'],
+            [
+              'The boys are going to ask the teacher.',
+              'Ovamati otava ka pula omulongi.',
+            ],
+            [
+              'The teacher is going to be asked by the boys.',
+              'Omulongi ota ka pulwa kovamati.',
+            ],
           ],
         },
         {
           type: 'text',
           text: 'The second statement in each pair is in the passive voice. The subject of those sentences is the person or thing being acted upon. For most Oshikwanyama verbs, simply take off the final vowel and add _-wa_ to form the passive voice. Thus, _pula_ (ask) becomes _pulwa_ (be asked).',
         },
-        { type: 'text', text: 'For one syllable verbs, add the ending _-wa_ to the present form of the verb. For example, _pe_ (give) becomes _pewa_ (be given):' },
+        {
+          type: 'text',
+          text: 'For one syllable verbs, add the ending _-wa_ to the present form of the verb. For example, _pe_ (give) becomes _pewa_ (be given):',
+        },
         {
           type: 'examples',
           rows: [

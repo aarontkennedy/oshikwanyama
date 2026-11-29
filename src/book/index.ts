@@ -29,15 +29,30 @@ export const BOOK = {
   licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
 };
 
-export const CHAPTERS: Chapter[] = [ch01, ch02, ch03, ch04, ch05, ch06, ch07, ch08, ch09, ch10, ch11, ch12];
+export const CHAPTERS: Chapter[] = [
+  ch01,
+  ch02,
+  ch03,
+  ch04,
+  ch05,
+  ch06,
+  ch07,
+  ch08,
+  ch09,
+  ch10,
+  ch11,
+  ch12,
+];
 export const APPENDICES: Chapter[] = [appendixA, appendixB, appendixC];
 /** Every chapter and appendix, in the book's order. */
 export const ALL: Chapter[] = [...CHAPTERS, ...APPENDICES];
 
-export const findChapter = (id: string): Chapter | undefined => ALL.find((c) => c.id === id);
+export const findChapter = (id: string): Chapter | undefined =>
+  ALL.find((c) => c.id === id);
 
 /** "Chapter 3" or "Appendix B". */
-export const chapterLabel = (c: Chapter): string => (/^\d+$/.test(c.id) ? `Chapter ${c.id}` : `Appendix ${c.id.toUpperCase()}`);
+export const chapterLabel = (c: Chapter): string =>
+  /^\d+$/.test(c.id) ? `Chapter ${c.id}` : `Appendix ${c.id.toUpperCase()}`;
 
 /** Every block in a list of blocks, including those inside Quick Tips. */
 export function* allBlocks(blocks: readonly Block[]): Generator<Block> {
@@ -68,7 +83,8 @@ export interface Lesson {
   questions?: Question[];
 }
 
-const isExample = (b: Block) => b.type === 'dialogue' || b.type === 'reading' || b.type === 'examples';
+const isExample = (b: Block) =>
+  b.type === 'dialogue' || b.type === 'reading' || b.type === 'examples';
 
 /**
  * Word lists go before the dialogues, readings and examples that use them: each one that comes
@@ -79,13 +95,19 @@ export function wordsFirst(blocks: readonly Block[]): Block[] {
   if (first < 0) return [...blocks];
   const before = blocks.slice(0, first);
   const after = blocks.slice(first);
-  return [...before, ...after.filter((b) => b.type === 'words'), ...after.filter((b) => b.type !== 'words')];
+  return [
+    ...before,
+    ...after.filter((b) => b.type === 'words'),
+    ...after.filter((b) => b.type !== 'words'),
+  ];
 }
 
 const QUESTIONS = questions as Record<string, Question[]>;
 
 /** Every part of the book, in its order, numbered from 1. */
-export const LESSONS: Lesson[] = ALL.flatMap((chapter) => chapter.parts.map((part) => ({ chapter, part }))).map(({ chapter, part }, i) => {
+export const LESSONS: Lesson[] = ALL.flatMap((chapter) =>
+  chapter.parts.map((part) => ({ chapter, part })),
+).map(({ chapter, part }, i) => {
   const id = String(i + 1);
   return {
     id,
@@ -99,13 +121,15 @@ export const LESSONS: Lesson[] = ALL.flatMap((chapter) => chapter.parts.map((par
   };
 });
 
-export const findLesson = (id: string): Lesson | undefined => LESSONS.find((l) => l.id === id);
+export const findLesson = (id: string): Lesson | undefined =>
+  LESSONS.find((l) => l.id === id);
 
 /** "Chapter 7". */
 export const lessonLabel = (l: Lesson): string => `Chapter ${l.id}`;
 
 /** The app's chapters made from one book chapter. */
-export const lessonsOf = (c: Chapter): Lesson[] => LESSONS.filter((l) => l.chapter === c);
+export const lessonsOf = (c: Chapter): Lesson[] =>
+  LESSONS.filter((l) => l.chapter === c);
 
 /** Every block in a lesson, including those inside Quick Tips. */
 export const lessonBlocks = (l: Lesson): Block[] => [...allBlocks(l.blocks)];
@@ -117,7 +141,9 @@ export interface WordEntry {
 
 /** Every row of every word list in the book. */
 export const WORDS: WordEntry[] = LESSONS.flatMap((lesson) =>
-  lessonBlocks(lesson).flatMap((block) => (block.type === 'words' ? block.rows.map((pair) => ({ pair, lesson })) : [])),
+  lessonBlocks(lesson).flatMap((block) =>
+    block.type === 'words' ? block.rows.map((pair) => ({ pair, lesson })) : [],
+  ),
 );
 
 export interface ProverbEntry {
@@ -129,5 +155,16 @@ export interface ProverbEntry {
 
 /** "Omukwanyama ta ti": every proverb in the book, in order. */
 export const PROVERBS: ProverbEntry[] = LESSONS.flatMap((lesson) =>
-  lessonBlocks(lesson).flatMap((block) => (block.type === 'proverb' ? [{ oshikwanyama: block.oshikwanyama, english: block.english, meaning: block.meaning, lesson }] : [])),
+  lessonBlocks(lesson).flatMap((block) =>
+    block.type === 'proverb'
+      ? [
+          {
+            oshikwanyama: block.oshikwanyama,
+            english: block.english,
+            meaning: block.meaning,
+            lesson,
+          },
+        ]
+      : [],
+  ),
 );

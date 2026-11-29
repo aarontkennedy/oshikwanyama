@@ -100,7 +100,10 @@ export const ch07: Chapter = {
       subtitle: 'Come, go, come back, go back and arrive',
       grammar: true,
       blocks: [
-        { type: 'text', text: '“To come” and “to go” are expressed with similar verbs:' },
+        {
+          type: 'text',
+          text: '“To come” and “to go” are expressed with similar verbs:',
+        },
         {
           type: 'words',
           rows: [
@@ -108,20 +111,36 @@ export const ch07: Chapter = {
             ['Go', 'Ya (I)'],
           ],
         },
-        { type: 'text', text: 'For the first person _ame_, it is written as follows:' },
+        {
+          type: 'text',
+          text: 'For the first person _ame_, it is written as follows:',
+        },
         {
           type: 'table',
           head: ['', 'Past', 'Present', 'Future'],
           rows: [
-            ['To go', 'Onda ya – I went', 'Ohandi i – I am going', 'Ohandi ka ya – I will go'],
-            ['To come', 'Onde uya – I came, or I am coming (familiar)', 'Ohandi uya – I am coming', 'Ohandi ke uya – I will come'],
+            [
+              'To go',
+              'Onda ya – I went',
+              'Ohandi i – I am going',
+              'Ohandi ka ya – I will go',
+            ],
+            [
+              'To come',
+              'Onde uya – I came, or I am coming (familiar)',
+              'Ohandi uya – I am coming',
+              'Ohandi ke uya – I will come',
+            ],
           ],
         },
         {
           type: 'text',
           text: 'In all tenses, for “to come”, if the last vowel of the subject concord is an _a_, it changes to an _e_. Thus, “He is coming” is said _Ote ya_ and “He is going” is said _Ota i_. “He will come” is _Ote ke uya_. The _u_ in _uya_ is often left off, both in speech and in modern writing (_Onde ya_).',
         },
-        { type: 'text', text: 'In addition, there are some more going-and-coming verbs:' },
+        {
+          type: 'text',
+          text: 'In addition, there are some more going-and-coming verbs:',
+        },
         {
           type: 'words',
           rows: [
@@ -131,7 +150,10 @@ export const ch07: Chapter = {
             ['Arrive', 'Fika (Fiki)'],
           ],
         },
-        { type: 'text', text: 'In English, the word “return” can be used for both “go back” and “come back”, but in Oshikwanyama you must be specific.' },
+        {
+          type: 'text',
+          text: 'In English, the word “return” can be used for both “go back” and “come back”, but in Oshikwanyama you must be specific.',
+        },
         {
           type: 'practice',
           title: 'Exercise 2',
@@ -165,7 +187,12 @@ export const ch07: Chapter = {
         },
         {
           type: 'table',
-          head: ['Noun prefix', 'Past Subject Concord', 'Present Subject Concord', 'Future Subject Concord'],
+          head: [
+            'Noun prefix',
+            'Past Subject Concord',
+            'Present Subject Concord',
+            'Future Subject Concord',
+          ],
           drill: { labels: 1 },
           rows: [
             ['omu- (person)', 'okwa', 'ota', 'ota ka'],
@@ -185,10 +212,18 @@ export const ch07: Chapter = {
             ['ee- (group 5 plural)', 'oda', 'otadi', 'otadi ka'],
           ],
         },
-        { type: 'text', text: 'There are also subject concords for stative verbs:' },
+        {
+          type: 'text',
+          text: 'There are also subject concords for stative verbs:',
+        },
         {
           type: 'table',
-          head: ['Noun prefix', 'Past Subject Concord', 'Present Subject Concord', 'Future Subject Concord'],
+          head: [
+            'Noun prefix',
+            'Past Subject Concord',
+            'Present Subject Concord',
+            'Future Subject Concord',
+          ],
           rows: [
             ['omu- (person)', 'okwa li e', 'oku', 'ota ka kala e'],
             ['ova-', 'ova li ve', 'ove', 'otava ka kala ve'],
@@ -203,7 +238,12 @@ export const ch07: Chapter = {
             ['ou- (plural)', 'ova li ve', 'ove', 'otava ka kala ve'],
             ['ou- (singular)', 'owa li u', 'ou', 'otau ka kala u'],
             ['oku-', 'okwa li ku', 'oku', 'otaku ka kala ku'],
-            ['o- (anything else – group 5 singular)', 'oya li i', 'oi', 'otai ka kala i'],
+            [
+              'o- (anything else – group 5 singular)',
+              'oya li i',
+              'oi',
+              'otai ka kala i',
+            ],
             ['ee- (group 5 plural)', 'oda li di', 'odi', 'otadi ka kala di'],
           ],
         },

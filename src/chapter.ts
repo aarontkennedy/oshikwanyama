@@ -1,6 +1,14 @@
 // The book's pages: a chapter (its blocks, then its quiz button), and the pages that gather
 // things from every chapter (all the words, and the proverbs).
-import { LESSONS, lessonLabel, PROVERBS, WORDS, type Block, type Chapter, type Lesson } from './book';
+import {
+  LESSONS,
+  lessonLabel,
+  PROVERBS,
+  WORDS,
+  type Block,
+  type Chapter,
+  type Lesson,
+} from './book';
 import { backLink, breakable, esc, osh, rich } from './html';
 import { INFO_ICON } from './icons';
 import { bestScore } from './progress';
@@ -34,8 +42,11 @@ function tableHtml(head: string[], rows: string[][]): string {
             .map((cell, c) => {
               if (hidden[r][c]) return '';
               const rs = span[r][c] > 1 ? ` rowspan="${span[r][c]}"` : '';
-              if (cell === '+' || cell === '−') return `<td class="sign"${rs} aria-label="${cell === '+' ? 'Yes' : 'Not'}">${cell}</td>`;
-              return c === 0 ? `<th scope="row"${rs}>${breakable(cell)}</th>` : `<td${rs}>${breakable(cell)}</td>`;
+              if (cell === '+' || cell === '−')
+                return `<td class="sign"${rs} aria-label="${cell === '+' ? 'Yes' : 'Not'}">${cell}</td>`;
+              return c === 0
+                ? `<th scope="row"${rs}>${breakable(cell)}</th>`
+                : `<td${rs}>${breakable(cell)}</td>`;
             })
             .join('')}</tr>`,
       )
@@ -43,12 +54,19 @@ function tableHtml(head: string[], rows: string[][]): string {
   </table></div>`;
 }
 
-const notesHtml = (notes?: string[]) => (notes?.length ? `<div class="notes">${notes.map((n) => `<p>${rich(n)}</p>`).join('')}</div>` : '');
+const notesHtml = (notes?: string[]) =>
+  notes?.length
+    ? `<div class="notes">${notes.map((n) => `<p>${rich(n)}</p>`).join('')}</div>`
+    : '';
 const title = (t?: string) => (t ? `<h2>${rich(t)}</h2>` : '');
 
 const dialogueHtml = (lines: [string, string][]) =>
   `<dl class="dialogue">${lines
-    .map(([who, words]) => (who ? `<dt>${esc(who)}</dt><dd lang="kj">${esc(words)}</dd>` : `<dd class="stage">${esc(words)}</dd>`))
+    .map(([who, words]) =>
+      who
+        ? `<dt>${esc(who)}</dt><dd lang="kj">${esc(words)}</dd>`
+        : `<dd class="stage">${esc(words)}</dd>`,
+    )
     .join('')}</dl>`;
 
 export function blockHtml(b: Block): string {
@@ -67,8 +85,14 @@ export function blockHtml(b: Block): string {
     <tbody>${b.rows.map(([en, os]) => `<tr><td>${esc(en)}</td>${osh(os, 'td')}</tr>`).join('')}</tbody>
   </table>${notesHtml(b.notes)}`;
     case 'examples': {
-      const [left, right] = b.from === 'both' ? ['kj', 'kj'] : b.from === 'oshikwanyama' ? ['kj', ''] : ['', 'kj'];
-      const span = (lang: string, s: string) => `<span${lang ? ` lang="${lang}"` : ''}>${esc(s)}</span>`;
+      const [left, right] =
+        b.from === 'both'
+          ? ['kj', 'kj']
+          : b.from === 'oshikwanyama'
+            ? ['kj', '']
+            : ['', 'kj'];
+      const span = (lang: string, s: string) =>
+        `<span${lang ? ` lang="${lang}"` : ''}>${esc(s)}</span>`;
       return `<ul class="examples">${b.rows.map(([a, z]) => `<li>${span(left, a)}${ARROW}${span(right, z)}</li>`).join('')}</ul>`;
     }
     case 'table':
@@ -96,8 +120,8 @@ export function blockHtml(b: Block): string {
 }
 
 /** Where a chapter is in the book, by the book's own title for it: "In Hai ti!: Owa dja peni? (page 13)". */
-export const fromBook = (c: Chapter): string => `In <cite>Hai ti!</cite>: ${osh(c.title, 'span')} (page ${c.page})`;
-
+export const fromBook = (c: Chapter): string =>
+  `In <cite>Hai ti!</cite>: ${osh(c.title, 'span')} (page ${c.page})`;
 
 export function lessonHtml(l: Lesson): string {
   const best = bestScore(l.id);
@@ -164,7 +188,9 @@ export function setUpWords(root: HTMLElement): void {
       li.hidden = !!q && !li.dataset.key!.includes(q);
       if (!li.hidden) shown++;
     }
-    count.textContent = q ? `${shown} ${shown === 1 ? 'match' : 'matches'}` : `${items.length} words and phrases`;
+    count.textContent = q
+      ? `${shown} ${shown === 1 ? 'match' : 'matches'}`
+      : `${items.length} words and phrases`;
   };
   input.addEventListener('input', filter);
   filter();
@@ -183,4 +209,3 @@ export function proverbsHtml(): string {
   ).join('')}</ul>
 </main>`;
 }
-

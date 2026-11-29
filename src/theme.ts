@@ -35,8 +35,12 @@ export function applyAppearance(choice: Appearance = getAppearance()): void {
   if (choice === 'auto') delete root.dataset.theme;
   else root.dataset.theme = choice;
   // index.html has one bar color per phone mode; a choice paints both the same.
-  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach((meta) => {
-    const phoneMode = meta.getAttribute('media')?.includes('dark') ? 'dark' : 'light';
-    meta.content = BAR_COLORS[choice === 'auto' ? phoneMode : choice];
-  });
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
+    .forEach((meta) => {
+      const phoneMode = meta.getAttribute('media')?.includes('dark')
+        ? 'dark'
+        : 'light';
+      meta.content = BAR_COLORS[choice === 'auto' ? phoneMode : choice];
+    });
 }

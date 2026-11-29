@@ -26,10 +26,19 @@ export const ch12: Chapter = {
             ['B', 'Eeno, uunona owu li nawa.'],
             ['A', 'Oto ningi shike mouKwanyama?'],
             ['B', 'Otandi longo osikola.'],
-            ['A', 'Ooh, ove omulongifikola... Owa tambulwa nawa momukunda wetu.'],
+            [
+              'A',
+              'Ooh, ove omulongifikola... Owa tambulwa nawa momukunda wetu.',
+            ],
             ['B', 'Iyaloo, Kuku.'],
-            ['A', 'Natu lyeni oikulya yoshikwanyama...oshifima nevanda. Natango ope na ombelela yoxuxwa.'],
-            ['B', 'Ooh, ekaka nonyama yondjuhwa! Iikulya iiwanawa! Onda panda, Kuku!'],
+            [
+              'A',
+              'Natu lyeni oikulya yoshikwanyama...oshifima nevanda. Natango ope na ombelela yoxuxwa.',
+            ],
+            [
+              'B',
+              'Ooh, ekaka nonyama yondjuhwa! Iikulya iiwanawa! Onda panda, Kuku!',
+            ],
           ],
         },
       ],
@@ -77,16 +86,36 @@ export const ch12: Chapter = {
           title: 'Okanona kameme (mOshindonga)',
           note: 'Okwiimba: the same song in Oshindonga and in Oshikwanyama.',
           verses: [
-            ['Okanona ka meme', 'Egumbo olyo ndyo', 'Ohandi zi po paife', 'Takamitha ayihe'],
-            ['Egumbo, egumbo', 'Egumbo olyo ndyo', 'Ohandi zi po paife', 'Takamitha ayihe'],
+            [
+              'Okanona ka meme',
+              'Egumbo olyo ndyo',
+              'Ohandi zi po paife',
+              'Takamitha ayihe',
+            ],
+            [
+              'Egumbo, egumbo',
+              'Egumbo olyo ndyo',
+              'Ohandi zi po paife',
+              'Takamitha ayihe',
+            ],
           ],
         },
         {
           type: 'song',
           title: 'Okaana kameme (mOshikwanyama)',
           verses: [
-            ['Okaana ka meme', 'Eumbo olo lo', 'Ohai di po paife', 'Takamifa aishe'],
-            ['Eumbo, eumbo', 'Eumbo olo lo', 'Ohai di po paife', 'Takamifa aishe'],
+            [
+              'Okaana ka meme',
+              'Eumbo olo lo',
+              'Ohai di po paife',
+              'Takamifa aishe',
+            ],
+            [
+              'Eumbo, eumbo',
+              'Eumbo olo lo',
+              'Ohai di po paife',
+              'Takamifa aishe',
+            ],
           ],
         },
         {
@@ -160,11 +189,17 @@ export const ch12: Chapter = {
           ],
         },
         { type: 'heading', text: 'Numbers' },
-        { type: 'text', text: 'For groups with prefixes _o-_, _ee-_, and _omi-_, the numbers have no prefixes. For the other ones, the object pronoun is the prefix.' },
+        {
+          type: 'text',
+          text: 'For groups with prefixes _o-_, _ee-_, and _omi-_, the numbers have no prefixes. For the other ones, the object pronoun is the prefix.',
+        },
         {
           type: 'examples',
           rows: [
-            ['eight cows', 'eengobe *+hetatu → eengobe hetatu (often eengobe di li hetatu)'],
+            [
+              'eight cows',
+              'eengobe *+hetatu → eengobe hetatu (often eengobe di li hetatu)',
+            ],
             ['seven children', 'ounona va+heyali → ounona vaheyali'],
             ['six goats', 'oikombo i+hamano → oikombo ihamano'],
           ],
@@ -200,7 +235,10 @@ export const ch12: Chapter = {
           ],
         },
         { type: 'heading', text: 'Subject concords: future action' },
-        { type: 'text', text: 'Add _ka_ to the end of the present subject concord, as a separate word.' },
+        {
+          type: 'text',
+          text: 'Add _ka_ to the end of the present subject concord, as a separate word.',
+        },
         {
           type: 'examples',
           from: 'both',
@@ -250,7 +288,10 @@ export const ch12: Chapter = {
             ['these people', 'ovanhu a+va → ovanhu ava'],
           ],
         },
-        { type: 'text', text: 'For “that”: Add an _o_ at the beginning and end, dropping the final vowel. Drop _-i_ or change it to _y_.' },
+        {
+          type: 'text',
+          text: 'For “that”: Add an _o_ at the beginning and end, dropping the final vowel. Drop _-i_ or change it to _y_.',
+        },
         {
           type: 'examples',
           rows: [
@@ -259,7 +300,10 @@ export const ch12: Chapter = {
             ['that cow', 'ongobe o+i→y+o → ongobe oyo'],
           ],
         },
-        { type: 'text', text: 'For “yonder”: Just add _-nya_ / _-inya_, changing _a_ to _e_.' },
+        {
+          type: 'text',
+          text: 'For “yonder”: Just add _-nya_ / _-inya_, changing _a_ to _e_.',
+        },
         {
           type: 'examples',
           rows: [

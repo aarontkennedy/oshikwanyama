@@ -11,7 +11,14 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts', 'scripts/check-licenses.mjs'],
-      exclude: ['src/**/*.test.ts', 'src/**/test-fixtures.ts', 'src/test/**', 'src/main.ts', 'src/dev.ts', 'src/**/*.d.ts'],
+      exclude: [
+        'src/**/*.test.ts',
+        'src/**/test-fixtures.ts',
+        'src/test/**',
+        'src/main.ts',
+        'src/dev.ts',
+        'src/**/*.d.ts',
+      ],
       reporter: ['text', 'html'],
       // Standard: see docs/TESTING.md. Do not lower these.
       thresholds: { lines: 95, branches: 95, functions: 95, statements: 95 },

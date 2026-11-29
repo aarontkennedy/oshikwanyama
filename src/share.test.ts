@@ -1,5 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { SHARE_TEXT, SHARE_TITLE, appUrl, openShareSheet, shareLinks } from './share';
+import {
+  SHARE_TEXT,
+  SHARE_TITLE,
+  appUrl,
+  openShareSheet,
+  shareLinks,
+} from './share';
 
 afterEach(() => {
   Reflect.deleteProperty(navigator, 'share');
@@ -13,21 +19,37 @@ describe('sharing', () => {
 
   it('builds text and email links with the message and address filled in', () => {
     const { text, email } = shareLinks('https://example.com/oshikwanyama/');
-    const body = encodeURIComponent(`${SHARE_TEXT} https://example.com/oshikwanyama/`);
+    const body = encodeURIComponent(
+      `${SHARE_TEXT} https://example.com/oshikwanyama/`,
+    );
     expect(text).toBe(`sms:?&body=${body}`);
-    expect(email).toBe(`mailto:?subject=${encodeURIComponent('An Oshikwanyama app for your phone')}&body=${body}`);
+    expect(email).toBe(
+      `mailto:?subject=${encodeURIComponent('An Oshikwanyama app for your phone')}&body=${body}`,
+    );
   });
 
   it('opens the share sheet when there is one', async () => {
     const share = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: share,
+    });
     expect(await openShareSheet('https://example.com/')).toBe(true);
-    expect(share).toHaveBeenCalledWith({ title: SHARE_TITLE, text: SHARE_TEXT, url: 'https://example.com/' });
+    expect(share).toHaveBeenCalledWith({
+      title: SHARE_TITLE,
+      text: SHARE_TEXT,
+      url: 'https://example.com/',
+    });
   });
 
   it('is fine when the share sheet is closed without sharing', async () => {
-    const share = vi.fn().mockRejectedValue(new DOMException('Cancelled', 'AbortError'));
-    Object.defineProperty(navigator, 'share', { configurable: true, value: share });
+    const share = vi
+      .fn()
+      .mockRejectedValue(new DOMException('Cancelled', 'AbortError'));
+    Object.defineProperty(navigator, 'share', {
+      configurable: true,
+      value: share,
+    });
     expect(await openShareSheet()).toBe(true);
   });
 

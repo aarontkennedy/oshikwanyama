@@ -3,24 +3,14 @@
     {
       "type": "multiple-choice",
       "prompt": "Good",
-      "options": [
-        "Onawa",
-        "Nai",
-        "Eewa",
-        "ooKaume"
-      ],
+      "options": ["Onawa", "Nai", "Eewa", "ooKaume"],
       "correct": "Onawa",
       "explanation": ""
     },
     {
       "type": "multiple-choice",
       "prompt": "Morning",
-      "options": [
-        "Ongula",
-        "Omutenya",
-        "Komatango",
-        "Onguloshi"
-      ],
+      "options": ["Ongula", "Omutenya", "Komatango", "Onguloshi"],
       "correct": "Ongula",
       "explanation": ""
     },
@@ -99,12 +89,7 @@
     {
       "type": "multiple-choice",
       "prompt": "What is always the correct response to a greeting?",
-      "options": [
-        "ooKaume",
-        "Ehee",
-        "Ahowe",
-        "Ongaipi"
-      ],
+      "options": ["ooKaume", "Ehee", "Ahowe", "Ongaipi"],
       "correct": "Ehee",
       "explanation": ""
     },
@@ -155,12 +140,7 @@
     {
       "type": "multiple-choice",
       "prompt": "You",
-      "options": [
-        "Ove",
-        "Ye",
-        "Fye",
-        "Nye"
-      ],
+      "options": ["Ove", "Ye", "Fye", "Nye"],
       "correct": "Ove",
       "explanation": ""
     },
@@ -187,14 +167,7 @@
     {
       "type": "ordering",
       "prompt": "",
-      "items": [
-        "Imwe",
-        "Mbali",
-        "Nhatu",
-        "Nhee",
-        "Nhano",
-        "Hamano"
-      ]
+      "items": ["Imwe", "Mbali", "Nhatu", "Nhee", "Nhano", "Hamano"]
     },
     {
       "type": "fill-blank",
@@ -217,12 +190,7 @@
     {
       "type": "multiple-choice",
       "prompt": "Omulongo",
-      "options": [
-        "1",
-        "10",
-        "100",
-        "1,000"
-      ],
+      "options": ["1", "10", "100", "1,000"],
       "correct": "10",
       "explanation": ""
     },
@@ -319,12 +287,7 @@
     {
       "type": "multiple-choice",
       "prompt": "Meat",
-      "options": [
-        "Ombelela",
-        "Obiila",
-        "Omeva",
-        "Ekwafo"
-      ],
+      "options": ["Ombelela", "Obiila", "Omeva", "Ekwafo"],
       "correct": "Ombelela",
       "explanation": ""
     },

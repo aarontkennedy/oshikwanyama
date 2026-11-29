@@ -1,7 +1,7 @@
 # Oshikwanyama
 
-An offline phone web app that goes with the book *Hai ti! A Beginner's Guide to
-Oshikwanyama* by Thera Crane, Karl Lindgren-Streicher and Andy Wingo (2004, CC BY-SA 2.0):
+An offline phone web app that goes with the book _Hai ti! A Beginner's Guide to
+Oshikwanyama_ by Thera Crane, Karl Lindgren-Streicher and Andy Wingo (2004, CC BY-SA 2.0):
 the whole book in 47 short chapters laid out for a phone (each part of one of the book's
 chapters, Grammar Corners and appendices included, numbered 1 to 47), a quiz for each, a
 searchable list of every word, and the proverbs. It was a React Native (Expo) app

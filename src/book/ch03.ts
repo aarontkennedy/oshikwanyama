@@ -24,9 +24,18 @@ export const ch03: Chapter = {
             ['I am a teacher trainer.', 'Ohandi deula ovalongi.'],
             ['I am an IT volunteer.', 'Ohandi longo eekompiuta.'],
             ['What will you teach here?', 'Oto ka longa shike apa?'],
-            ['I will teach maths, English, and science.', 'Ohandi ka longa omwaalu, noshiingilisa, nounongoni.'],
-            ['For how long will you be here?', 'Oto ka kala mo efimbo li fike peni?'],
-            ['I will be here for two years.', 'Ohandi ka kala mo eedula mbali.'],
+            [
+              'I will teach maths, English, and science.',
+              'Ohandi ka longa omwaalu, noshiingilisa, nounongoni.',
+            ],
+            [
+              'For how long will you be here?',
+              'Oto ka kala mo efimbo li fike peni?',
+            ],
+            [
+              'I will be here for two years.',
+              'Ohandi ka kala mo eedula mbali.',
+            ],
             ['See you later, friend.', 'Oshi liwete nale, kaume.'],
             ['How old are you?', 'Ou na eedula ngapi?'],
             ['I am ... years old.', 'Ondi na eedula ...'],
@@ -69,7 +78,10 @@ export const ch03: Chapter = {
           type: 'text',
           text: 'There are two sets of subject concords, one for the so-called “active verbs” and one for the “stative verbs”. In addition, there are different subject concords for positive and negative statements: _ame ohandi nu_ (I am drinking) versus _ame itandi nu_ (I am not drinking).',
         },
-        { type: 'text', text: 'The negative subject concords are listed below their positive counterparts in the following tables.' },
+        {
+          type: 'text',
+          text: 'The negative subject concords are listed below their positive counterparts in the following tables.',
+        },
         {
           type: 'table',
           title: 'Subject Concords for Active Verbs',
@@ -150,7 +162,10 @@ export const ch03: Chapter = {
         {
           type: 'examples',
           rows: [
-            ['I am eating', '(I, present tense, active verbs) + (eating, present tense) = Ohandi + li = Ohandi li'],
+            [
+              'I am eating',
+              '(I, present tense, active verbs) + (eating, present tense) = Ohandi + li = Ohandi li',
+            ],
             ['I ate', 'Onda lya'],
             ['I ate meat', 'Onda lya ombelela'],
             ['I am not working', 'Itandi longo'],
@@ -167,7 +182,10 @@ export const ch03: Chapter = {
             ['I do not know Afrikaans.', 'Kandi shi shii Oshimbulu.'],
           ],
         },
-        { type: 'text', text: 'You might have noticed a few patterns in the subject concords:' },
+        {
+          type: 'text',
+          text: 'You might have noticed a few patterns in the subject concords:',
+        },
         {
           type: 'list',
           items: [
@@ -175,7 +193,10 @@ export const ch03: Chapter = {
             'For active verbs, the negative present concords are the same as the positive concords, but with the first O changed to an I.',
           ],
         },
-        { type: 'text', text: 'There are a number of other patterns to the charts. Naming them all is left as an exercise for the reader.' },
+        {
+          type: 'text',
+          text: 'There are a number of other patterns to the charts. Naming them all is left as an exercise for the reader.',
+        },
       ],
     },
     {
@@ -197,18 +218,32 @@ export const ch03: Chapter = {
           type: 'practice',
           title: 'Exercise 1',
           instruction: 'Translate the following sentences to Oshikwanyama:',
-          items: ['I will sleep.', 'We love to eat meat.', 'I am studying Oshikwanyama.', 'She will go to Oshakati.', 'They drank water.'],
+          items: [
+            'I will sleep.',
+            'We love to eat meat.',
+            'I am studying Oshikwanyama.',
+            'She will go to Oshakati.',
+            'They drank water.',
+          ],
         },
         {
           type: 'practice',
           title: 'Exercise 2',
-          instruction: 'Fill in the blanks with the appropriate present-tense stative subject concords.',
-          items: ['[Ame] ... na epulo.', '[Vo] ... wete oshikombo.', '[Ye] ... hole okulonga mepya.', '[Ove] ... hole okulonga mepya.', '[Fye] ... li moNamibia.'],
+          instruction:
+            'Fill in the blanks with the appropriate present-tense stative subject concords.',
+          items: [
+            '[Ame] ... na epulo.',
+            '[Vo] ... wete oshikombo.',
+            '[Ye] ... hole okulonga mepya.',
+            '[Ove] ... hole okulonga mepya.',
+            '[Fye] ... li moNamibia.',
+          ],
         },
         {
           type: 'practice',
           title: 'Exercise 3',
-          instruction: 'Change the following sentences to the indicated tenses.',
+          instruction:
+            'Change the following sentences to the indicated tenses.',
           items: [
             'Ame ohandi nyola. (past, future)',
             'Onda lesha embo. (present, future)',
@@ -220,19 +255,33 @@ export const ch03: Chapter = {
         {
           type: 'practice',
           title: 'Exercise 4',
-          instruction: 'Fill in the missing words in the following conversation:',
-          items: ['Edina lange oJuliusa. ... loye olye?', 'Edina ... oHileni.', 'Onda ... kEtilashi. Ove owa dja peni?', '... dja kOnanghulo.'],
+          instruction:
+            'Fill in the missing words in the following conversation:',
+          items: [
+            'Edina lange oJuliusa. ... loye olye?',
+            'Edina ... oHileni.',
+            'Onda ... kEtilashi. Ove owa dja peni?',
+            '... dja kOnanghulo.',
+          ],
         },
         {
           type: 'practice',
           title: 'Exercise 5',
-          instruction: 'Translate the following questions to Oshikwanyama and answer in complete sentences:',
-          items: ['What is your name?', 'Where are you from?', 'For how long will you be in Namibia?', 'What will you do in Namibia?', 'How old are you?'],
+          instruction:
+            'Translate the following questions to Oshikwanyama and answer in complete sentences:',
+          items: [
+            'What is your name?',
+            'Where are you from?',
+            'For how long will you be in Namibia?',
+            'What will you do in Namibia?',
+            'How old are you?',
+          ],
         },
         {
           type: 'practice',
           title: 'Exercise 6',
-          instruction: 'Correspond phrases in English to Oshikwanyama and vice-versa.',
+          instruction:
+            'Correspond phrases in English to Oshikwanyama and vice-versa.',
           items: [
             'Owa dja peni?',
             'What is your name?',
@@ -257,8 +306,18 @@ export const ch03: Chapter = {
           title: 'Eimbilo lovaliyambi',
           note: 'Okwiimba: this song was written for American volunteer teachers. It is sung to the tune of “My Darling Clementine”. It’s fun to sing and can easily be adapted to your situation.',
           verses: [
-            ['Fy’ovalongi valiyambi', '’Twa dja koAmerika', 'Tu kwafele Namibia', 'Ehongo li xume ko'],
-            ['vaNamibia vaholike', 'Tu longeni nombili', 'Tu kwafele Namibia', 'Ehongo li xume ko'],
+            [
+              'Fy’ovalongi valiyambi',
+              '’Twa dja koAmerika',
+              'Tu kwafele Namibia',
+              'Ehongo li xume ko',
+            ],
+            [
+              'vaNamibia vaholike',
+              'Tu longeni nombili',
+              'Tu kwafele Namibia',
+              'Ehongo li xume ko',
+            ],
           ],
         },
         {
@@ -275,7 +334,10 @@ export const ch03: Chapter = {
           type: 'tip',
           title: 'Quicker Tip',
           blocks: [
-            { type: 'text', text: 'Putting _ha_ in front of a word negates that word.' },
+            {
+              type: 'text',
+              text: 'Putting _ha_ in front of a word negates that word.',
+            },
             {
               type: 'examples',
               from: 'oshikwanyama',
@@ -286,7 +348,10 @@ export const ch03: Chapter = {
                 ['okuhaimba', 'not to sing'],
               ],
             },
-            { type: 'text', text: 'This is frequently used in the expression _Hasho?_ → Is it not so?, answerable by _Osho._ → It is so.' },
+            {
+              type: 'text',
+              text: 'This is frequently used in the expression _Hasho?_ → Is it not so?, answerable by _Osho._ → It is so.',
+            },
           ],
         },
         {

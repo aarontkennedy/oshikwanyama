@@ -2,7 +2,7 @@
 
 Conservative guidelines, not legal advice.
 
-- **Lesson content** comes from *Hai ti!* (CC BY-SA 2.0). Anything taken or adapted from it
+- **Lesson content** comes from _Hai ti!_ (CC BY-SA 2.0). Anything taken or adapted from it
   must credit Thera Crane, Karl Lindgren-Streicher and Andy Wingo, say it's adapted, and be
   shared under CC BY-SA (this app uses 4.0). Keep `src/about.ts`, `LICENSE` and
   `docs/CONTENT.md` in step when content changes.

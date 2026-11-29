@@ -1,13 +1,31 @@
 // The app: the book's contents, each chapter and its quiz, and the pages that gather things
 // from every chapter (words, proverbs). Pages are picked by the address after
 // # so the back button and links just work.
-import { findChapter, findLesson, LESSONS, lessonsOf, type Lesson } from './book';
-import { lessonHtml, proverbsHtml, setUpLesson, setUpWords, wordsHtml } from './chapter';
+import {
+  findChapter,
+  findLesson,
+  LESSONS,
+  lessonsOf,
+  type Lesson,
+} from './book';
+import {
+  lessonHtml,
+  proverbsHtml,
+  setUpLesson,
+  setUpWords,
+  wordsHtml,
+} from './chapter';
 import { backLink, esc } from './html';
 import { chapterQuiz, QuizPage, reviewQuiz } from './quizPage';
 import { bestScore } from './progress';
 import { mountAbout } from './about';
-import { BACK_ICON, GEAR_ICON, INFO_ICON, SEARCH_ICON, SHARE_ICON } from './icons';
+import {
+  BACK_ICON,
+  GEAR_ICON,
+  INFO_ICON,
+  SEARCH_ICON,
+  SHARE_ICON,
+} from './icons';
 import { openShareSheet, shareLinks } from './share';
 import { getAppearance, setAppearance, type Appearance } from './theme';
 
@@ -16,11 +34,12 @@ const lessonCard = (l: Lesson) => {
   return `<li><a class="card link-card" href="#/chapter/${l.id}">
     <span class="card-num" aria-hidden="true">${l.id}</span>
     <span class="card-text"><span class="card-title">${esc(l.title)}</span>${l.subtitle ? `<span class="card-sub">${esc(l.subtitle)}</span>` : ''}${
-      best ? `<span class="card-best">Best quiz score: ${best.correct} of ${best.total}</span>` : ''
+      best
+        ? `<span class="card-best">Best quiz score: ${best.correct} of ${best.total}</span>`
+        : ''
     }</span>
   </a></li>`;
 };
-
 
 const moreCard = (href: string, titleText: string, sub: string) =>
   `<li><a class="card link-card" href="${href}"><span class="card-text"><span class="card-title">${titleText}</span><span class="card-sub">${sub}</span></span></a></li>`;
@@ -51,7 +70,10 @@ function homeHtml(): string {
 const finished = (): Lesson[] => LESSONS.filter((l) => bestScore(l.id));
 
 /** The Review button, kept at the bottom of the screen; there only once a chapter's quiz is done. */
-const reviewBar = (): string => (finished().length ? '<div class="quiz-bar review-bar"><a class="btn" href="#/review">Review</a></div>' : '');
+const reviewBar = (): string =>
+  finished().length
+    ? '<div class="quiz-bar review-bar"><a class="btn" href="#/review">Review</a></div>'
+    : '';
 
 const nothingToReviewHtml = () => `${backLink('#/', 'Contents')}
 <main class="page">
@@ -80,14 +102,21 @@ function showAbout(root: HTMLElement): void {
 }
 
 function showSettings(root: HTMLElement): void {
-  const choices: [Appearance, string][] = [['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']];
+  const choices: [Appearance, string][] = [
+    ['auto', 'Automatic'],
+    ['light', 'Light'],
+    ['dark', 'Dark'],
+  ];
   const now = getAppearance();
   root.innerHTML = `${subHeader('Settings')}
 <main class="page">
   <section class="setting">
     <h2>Appearance</h2>
     <div class="segmented" role="group" aria-label="Appearance">${choices
-      .map(([id, label]) => `<button type="button" data-appearance="${id}" aria-pressed="${id === now}">${label}</button>`)
+      .map(
+        ([id, label]) =>
+          `<button type="button" data-appearance="${id}" aria-pressed="${id === now}">${label}</button>`,
+      )
       .join('')}</div>
     <p class="setting-note">Automatic follows your phone’s light or dark mode.</p>
   </section>
@@ -111,7 +140,8 @@ function movedTo(hash: string): Lesson | undefined {
     const from = findChapter(book);
     return from && lessonsOf(from).find((l) => l.slug === slug);
   }
-  const [, chapter, part] = /^#\/lesson\/([a-z0-9]+)(?:\.(\d+))?$/.exec(hash) ?? [];
+  const [, chapter, part] =
+    /^#\/lesson\/([a-z0-9]+)(?:\.(\d+))?$/.exec(hash) ?? [];
   const from = chapter ? findChapter(chapter) : undefined;
   return from ? lessonsOf(from)[Number(part ?? 1) - 1] : undefined;
 }
@@ -162,4 +192,3 @@ export function startApp(root: HTMLElement): () => void {
   show();
   return () => window.removeEventListener('hashchange', show);
 }
-
