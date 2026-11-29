@@ -9,7 +9,7 @@ export type Appearance = 'auto' | 'light' | 'dark';
 export const APPEARANCE_KEY = 'oshikwanyama:appearance';
 
 /** The browser bar color for each theme: the page background (src/style.css --bg). */
-export const BAR_COLORS = { light: '#f6f2ec', dark: '#15110e' } as const;
+export const BAR_COLORS = { light: '#f3f5f9', dark: '#0a1120' } as const;
 
 export function getAppearance(): Appearance {
   try {

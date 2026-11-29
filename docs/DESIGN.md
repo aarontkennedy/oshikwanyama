@@ -9,7 +9,7 @@ framework), an offline PWA on GitHub Pages.
   `src/design.test.ts`.
 - **Thumb-sized.** Every button, link card and answer is at least 44px tall (`--tap`).
 - **Flat.** No emoji (checked by `scripts/no-emoji.test.mjs`); icons are drawn as SVG.
-- **Light and dark.** Warm earth colors: sand, clay and thatch. Settings can override the
+- **Light and dark.** Colors from the Namibian flag: royal blue, with its green, red and gold for answers and highlights. Settings can override the
   phone's mode (`scripts/theme-choice.mjs`).
 - **Oshikwanyama text is marked** `lang="kj"`, so screen readers and translators know it.
 

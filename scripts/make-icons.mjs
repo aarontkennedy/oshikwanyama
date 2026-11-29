@@ -1,12 +1,13 @@
-// Generates the app icons as PNGs with no dependencies. Flat design: a cream speech bubble
-// with three dots on a clay background. Run with `npm run icons`.
+// Generates the app icons as PNGs with no dependencies. Flat design: a white speech bubble
+// with three dots in the Namibian flag's blue, red and green, on the flag's blue. Run with `npm run icons`.
 import { deflateSync } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 
 const OUT = new URL('../public/icons/', import.meta.url);
-const BG = [0xa3, 0x46, 0x1f];
-const BUBBLE = [0xf6, 0xf2, 0xec];
-const DOT = [0xa3, 0x46, 0x1f];
+const BG = [0x00, 0x35, 0x80];
+const BUBBLE = [0xff, 0xff, 0xff];
+// The flag's blue, red and green.
+const DOT_COLORS = [[0x00, 0x35, 0x80], [0xd2, 0x10, 0x34], [0x00, 0x95, 0x43]];
 const SAMPLES = 4; // supersampling per axis for clean edges
 
 // Kept inside the central 60% so it survives maskable cropping.
@@ -28,7 +29,8 @@ function inTriangle(u, v, [ax, ay], [bx, by], [cx, cy]) {
 }
 
 function colorAt(u, v) {
-  if (DOTS.some((x) => Math.hypot(u - x, v - CY) <= DOT_R)) return DOT;
+  const dot = DOTS.findIndex((x) => Math.hypot(u - x, v - CY) <= DOT_R);
+  if (dot >= 0) return DOT_COLORS[dot];
   const inBubble = ((u - CX) / RX) ** 2 + ((v - CY) / RY) ** 2 <= 1;
   const inTail = inTriangle(u, v, [0.36, 0.58], [0.47, 0.62], [0.33, 0.73]);
   return inBubble || inTail ? BUBBLE : BG;

@@ -3,23 +3,28 @@
 :root {
   color-scheme: light dark;
 
-  /* Warm earth colors: sand, clay and thatch. */
-  --bg: #f6f2ec;
+  /* The Namibian flag: royal blue, with its green, red and gold sun for answers and highlights. */
+  --bg: #f3f5f9;
   --surface: #ffffff;
-  --border: #e0d6c8;
-  --text: #221a14;
-  --muted: #645547;
-  --accent: #a3461f;
+  --border: #d3dbe7;
+  --text: #0d1726;
+  --muted: #4a5872;
+  --accent: #003580;
   --on-accent: #ffffff;
-  --tint: #f1e1d4;
-  --on-tint: #6b2b10;
-  --link: #9a3f1a;
-  --right: #23704a;
-  --right-bg: #dcefe3;
-  --wrong: #b02a1f;
-  --wrong-bg: #f8dfdb;
-  --pick: #c98a17;
-  --pick-bg: #fbefd2;
+  --tint: #e0e8f5;
+  --on-tint: #002a66;
+  --link: #0a47a3;
+  --right: #006a35;
+  --right-bg: #dbf0e3;
+  --wrong: #b50d2c;
+  --wrong-bg: #fbe1e6;
+  --pick: #a87f00;
+  --pick-bg: #fff3c4;
+  /* The flag's own colors, for the stripe across the top only. */
+  --flag-blue: #003580;
+  --flag-red: #d21034;
+  --flag-green: #009543;
+  --flag-white: #ffffff;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -46,22 +51,22 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --bg: #15110e;
-    --surface: #211b16;
-    --border: #3d332a;
-    --text: #f5eee7;
-    --muted: #bba997;
-    --accent: #f09162;
-    --on-accent: #2a1206;
-    --tint: #35261c;
-    --on-tint: #f8d0b8;
-    --link: #f5a476;
-    --right: #82d6a2;
-    --right-bg: #163321;
-    --wrong: #ff9d92;
-    --wrong-bg: #401c18;
-    --pick: #f0c463;
-    --pick-bg: #3a2d10;
+    --bg: #0a1120;
+    --surface: #131c2f;
+    --border: #2b3752;
+    --text: #eef2f8;
+    --muted: #a7b3c9;
+    --accent: #7fb0ff;
+    --on-accent: #001a40;
+    --tint: #1a2948;
+    --on-tint: #cfe0ff;
+    --link: #8fbfff;
+    --right: #6edb9a;
+    --right-bg: #0e2f1f;
+    --wrong: #ff8d9d;
+    --wrong-bg: #3c1420;
+    --pick: #ffd633;
+    --pick-bg: #3a3008;
   }
 }
 
@@ -92,6 +97,22 @@ body {
 #app {
   min-height: 100dvh;
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* A thin stripe of the Namibian flag across the top of every page: blue, a red band edged in
+   white, then green, slanted as on the flag. Decoration only. */
+#app::before {
+  content: '';
+  display: block;
+  height: 6px;
+  background: linear-gradient(
+    100deg,
+    var(--flag-blue) 0 40%,
+    var(--flag-white) 40% 43%,
+    var(--flag-red) 43% 57%,
+    var(--flag-white) 57% 60%,
+    var(--flag-green) 60%
+  );
 }
 
 .topbar {
