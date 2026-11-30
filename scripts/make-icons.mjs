@@ -1,43 +1,84 @@
-// Generates the app icons as PNGs with no dependencies. Flat design: a white speech bubble
-// with three dots in the Namibian flag's blue, red and green, on the flag's blue. Run with `npm run icons`.
+// Generates the app icons as PNGs with no dependencies. Flat design: a speech bubble filled
+// with the Namibian flag's diagonal (a blue corner, a red band edged in white, a green
+// corner), outlined in white, on dark navy. Run with `npm run icons`.
 import { deflateSync } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 
 const OUT = new URL('../public/icons/', import.meta.url);
-const BG = [0x00, 0x35, 0x80];
-const BUBBLE = [0xff, 0xff, 0xff];
-// The flag's blue, red and green.
-const DOT_COLORS = [
-  [0x00, 0x35, 0x80],
-  [0xd2, 0x10, 0x34],
-  [0x00, 0x95, 0x43],
-];
+const NAVY = [0x0a, 0x11, 0x20];
+const BLUE = [0x00, 0x35, 0x80];
+const RED = [0xd2, 0x10, 0x34];
+const GREEN = [0x00, 0x95, 0x43];
+const WHITE = [0xff, 0xff, 0xff];
 const SAMPLES = 4; // supersampling per axis for clean edges
 
-// Kept inside the central 60% so it survives maskable cropping.
-const CX = 0.5;
-const CY = 0.47;
-const RX = 0.25;
-const RY = 0.19;
-const DOTS = [0.41, 0.5, 0.59];
-const DOT_R = 0.03;
+// Drawn in a 100 by 100 space, the bubble inside the middle 80% so it survives a phone
+// cropping the icon to a circle.
+const BOX = { x0: 16, y0: 24, x1: 84, y1: 70, r: 12 };
+// The tail: from two points along the box's bottom edge down to its tip.
+const TAIL = [
+  [32, 70],
+  [44, 70],
+  [26, 84],
+];
+const OUTLINE = 1.5; // half the white outline's width
+// The flag's band runs corner to corner through the bubble's middle (x + y = 97), 20 wide
+// in red and 30 with its white edges.
+const BAND = { at: 97, red: 10, white: 15 };
 
-/** Whether (u, v) is inside the triangle a, b, c. */
-function inTriangle(u, v, [ax, ay], [bx, by], [cx, cy]) {
-  const d1 = (u - bx) * (ay - by) - (ax - bx) * (v - by);
-  const d2 = (u - cx) * (by - cy) - (bx - cx) * (v - cy);
-  const d3 = (u - ax) * (cy - ay) - (cx - ax) * (v - ay);
-  const neg = d1 < 0 || d2 < 0 || d3 < 0;
-  const pos = d1 > 0 || d2 > 0 || d3 > 0;
-  return !(neg && pos);
+/** Signed distance from (x, y) to the rounded box: negative inside. */
+function toBox(x, y) {
+  const { x0, y0, x1, y1, r } = BOX;
+  const cx = (x0 + x1) / 2;
+  const cy = (y0 + y1) / 2;
+  const qx = Math.abs(x - cx) - ((x1 - x0) / 2 - r);
+  const qy = Math.abs(y - cy) - ((y1 - y0) / 2 - r);
+  return (
+    Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) +
+    Math.min(Math.max(qx, qy), 0) -
+    r
+  );
 }
 
+/** Distance from (x, y) to the line segment a to b. */
+function toSegment(x, y, [ax, ay], [bx, by]) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const t = Math.max(
+    0,
+    Math.min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)),
+  );
+  return Math.hypot(x - ax - t * dx, y - ay - t * dy);
+}
+
+/** Whether (x, y) is inside the triangle a, b, c. */
+function inTriangle(x, y, [a, b, c]) {
+  const side = (p, q) =>
+    (q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0]);
+  const s = [side(a, b), side(b, c), side(c, a)];
+  return s.every((v) => v >= 0) || s.every((v) => v <= 0);
+}
+
+/** The color at (u, v), each 0 to 1 across the icon. */
 function colorAt(u, v) {
-  const dot = DOTS.findIndex((x) => Math.hypot(u - x, v - CY) <= DOT_R);
-  if (dot >= 0) return DOT_COLORS[dot];
-  const inBubble = ((u - CX) / RX) ** 2 + ((v - CY) / RY) ** 2 <= 1;
-  const inTail = inTriangle(u, v, [0.36, 0.58], [0.47, 0.62], [0.33, 0.73]);
-  return inBubble || inTail ? BUBBLE : BG;
+  const x = u * 100;
+  const y = v * 100;
+  const box = toBox(x, y);
+  const tail = inTriangle(x, y, TAIL);
+  // Where the tail meets the box, neither outline shows: the bubble is one shape.
+  const join = x > TAIL[0][0] && x < TAIL[1][0] && y > BOX.y1 - OUTLINE * 2;
+  const boxEdge = Math.abs(box) <= OUTLINE && !(join && box > -OUTLINE * 2);
+  const tailEdge =
+    Math.min(
+      toSegment(x, y, TAIL[0], TAIL[2]),
+      toSegment(x, y, TAIL[1], TAIL[2]),
+    ) <= OUTLINE && box > -OUTLINE;
+  if (boxEdge || tailEdge) return WHITE;
+  if (box > 0 && !tail) return NAVY;
+  const across = Math.abs(x + y - BAND.at) / Math.SQRT2;
+  if (across <= BAND.red) return RED;
+  if (across <= BAND.white) return WHITE;
+  return x + y < BAND.at ? BLUE : GREEN;
 }
 
 const CRC_TABLE = Array.from({ length: 256 }, (_, n) => {
